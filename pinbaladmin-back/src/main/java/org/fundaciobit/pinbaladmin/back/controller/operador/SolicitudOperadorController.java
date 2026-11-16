@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -311,7 +312,7 @@ public abstract class SolicitudOperadorController extends SolicitudController {
         solicitudForm.addHiddenField(SolicitudFields.URLCONSENTIMENT);
         solicitudForm.addHiddenField(SolicitudFields.PORTAFIBID);
         solicitudForm.addHiddenField(SolicitudFields.FIRMATDOCSOLICITUD);
-        solicitudForm.addHiddenField(SolicitudFields.PRODUCCIO);
+//        solicitudForm.addHiddenField(SolicitudFields.PRODUCCIO);
         solicitudForm.addHiddenField(SolicitudFields.PINFO);
         // solicitudForm.addHiddenField(SolicitudFields.CONTACTETITULARID);
 
@@ -326,8 +327,8 @@ public abstract class SolicitudOperadorController extends SolicitudController {
                 SolicitudFields.ORGANID,
                 SolicitudFields.CODIDESCRIPTIU,
                 SolicitudFields.PROCEDIMENTTIPUS,
-                SolicitudFields.CODISIACONV
-                );
+                SolicitudFields.CODISIACONV,
+                SolicitudFields.PRODUCCIO);
 
         // Section contactes = new Section("info_contactes", "section.contactes",
         // SolicitudFields.CONTACTEPERSONAID,
@@ -378,19 +379,18 @@ public abstract class SolicitudOperadorController extends SolicitudController {
                 SolicitudFields.CONTACTEGESTAUTID);
 
         Section perEsborrar = new Section("per_esborrar", "Per esborrar",
-            SolicitudFields.CONTACTEPERSONAID,
-            SolicitudFields.CONTACTERESPONSABLEID, 
+                SolicitudFields.CONTACTEPERSONAID,
+                SolicitudFields.CONTACTERESPONSABLEID,
 
-            SolicitudFields.PERSONACONTACTEOLD, 
-            SolicitudFields.PERSONACONTACTEEMAILOLD,
+                SolicitudFields.PERSONACONTACTEOLD,
+                SolicitudFields.PERSONACONTACTEEMAILOLD,
 
-            SolicitudFields.RESPONSABLEPROCNOMOLD,
-            SolicitudFields.RESPONSABLEPROCEMAILOLD,
+                SolicitudFields.RESPONSABLEPROCNOMOLD,
+                SolicitudFields.RESPONSABLEPROCEMAILOLD,
 
-            SolicitudFields.TITULARFIRMANIFOLD,
-            SolicitudFields.TITULARFIRMANOMOLD,
-            SolicitudFields.TITULARFIRMAEMAILOLD
-            );
+                SolicitudFields.TITULARFIRMANIFOLD,
+                SolicitudFields.TITULARFIRMANOMOLD,
+                SolicitudFields.TITULARFIRMAEMAILOLD);
 
         solicitudForm.addSection(dadesSoli);
         solicitudForm.addSection(dadesConsentiment);
@@ -407,11 +407,11 @@ public abstract class SolicitudOperadorController extends SolicitudController {
 
         solicitudForm.addHiddenField(ORGANID);
         solicitudForm.addHiddenField(PINFO);
-//        solicitudForm.addHiddenField(SolicitudFields.PERSONACONTACTE);
-//        solicitudForm.addHiddenField(SolicitudFields.PERSONACONTACTEEMAIL);
-//
-//        solicitudForm.addHiddenField(SolicitudFields.RESPONSABLEPROCEMAIL);
-//        solicitudForm.addHiddenField(SolicitudFields.RESPONSABLEPROCNOM);
+        // solicitudForm.addHiddenField(SolicitudFields.PERSONACONTACTE);
+        // solicitudForm.addHiddenField(SolicitudFields.PERSONACONTACTEEMAIL);
+        //
+        // solicitudForm.addHiddenField(SolicitudFields.RESPONSABLEPROCEMAIL);
+        // solicitudForm.addHiddenField(SolicitudFields.RESPONSABLEPROCNOM);
 
         solicitudForm.addHiddenField(SolicitudFields.DENOMINACIO);
         solicitudForm.addHiddenField(SolicitudFields.DIR3);
@@ -1433,10 +1433,9 @@ public abstract class SolicitudOperadorController extends SolicitudController {
         SolicitudJPA s = this.findByPrimaryKey(request, solicitudID);
 
         log.info("AQUEST METODE JA NO S'HA D'UTILITZAR PERQUE ANAM AMB TAULA DE CONTACTES");
-        
-        
-//        s.setPersonaContacte(nom);
-//        s.setPersonaContacteEmail(email);
+
+        // s.setPersonaContacte(nom);
+        // s.setPersonaContacteEmail(email);
 
         try {
             this.update(request, s);
@@ -1641,12 +1640,14 @@ public abstract class SolicitudOperadorController extends SolicitudController {
         // return organRefList.getReferenceList(OrganFields.ORGANID, where);
     }
 
-    @Override
-    public List<StringKeyValue> getReferenceListForContacteTitularID(HttpServletRequest request, ModelAndView mav,
-            Where where)
-            throws I18NException {
+    public List<StringKeyValue> getReferenceListForContacte(Where where) throws I18NException {
+        return getReferenceListForContacte(where, false);
+    }
 
+    protected List<StringKeyValue> getReferenceListForContacte(Where where, boolean mostrarDetallado)
+            throws I18NException {
         List<StringKeyValue> __tmp = new java.util.ArrayList<StringKeyValue>();
+        Set<List<String>> contactesUnics = new HashSet<>();
 
         if (where != null) {
         }
@@ -1654,14 +1655,99 @@ public abstract class SolicitudOperadorController extends SolicitudController {
         List<Contacte> contactes = contacteLogicaEjb.select(where);
 
         for (Contacte cte : contactes) {
+            List<String> dadesNormalitzades = Arrays.asList(
+                    normalitzarDadaContacte(cte.getNif()),
+                    normalitzarDadaContacte(cte.getNombrecompleto()),
+                    normalitzarDadaContacte(cte.getMail()));
+            if (!contactesUnics.add(dadesNormalitzades)) {
+                continue;
+            }
 
-            String str = cte.getNif() + " | " + cte.getNom() + cte.getLlinatge1()
-                    + (cte.getLlinatge2() == null ? "" : cte.getLlinatge2()) + " | " + cte.getMail();
+            String str = mostrarDetallado ? getContacteDetallat(cte)
+                    : cte.getNif() + " | " + cte.getNombrecompleto() + " | " + cte.getMail();
             __tmp.add(new StringKeyValue(String.valueOf(cte.getContacteID()), str));
         }
 
         return __tmp;
         // return organRefList.getReferenceList(OrganFields.ORGANID, where);
+    }
+
+    private String getContacteDetallat(Contacte contacte) {
+        List<String> dades = new ArrayList<>();
+        String nombreCompleto = limpiarDadaContacte(contacte.getNombrecompleto());
+        if (nombreCompleto == null) {
+            List<String> nomICognoms = new ArrayList<>();
+            for (String part : Arrays.asList(contacte.getNom(), contacte.getLlinatge1(), contacte.getLlinatge2())) {
+                String partNeta = limpiarDadaContacte(part);
+                if (partNeta != null) {
+                    nomICognoms.add(partNeta);
+                }
+            }
+            if (!nomICognoms.isEmpty()) {
+                nombreCompleto = String.join(" ", nomICognoms);
+            }
+        }
+
+        String nif = limpiarDadaContacte(contacte.getNif());
+        if (nombreCompleto != null) {
+            dades.add(nombreCompleto + (nif == null ? "" : " (" + nif + ")"));
+        } else if (nif != null) {
+            dades.add(nif);
+        }
+        afegirDadaContacte(dades, contacte.getMail());
+        afegirDadaContacte(dades, contacte.getTelefon());
+        afegirDadaContacte(dades, contacte.getCarrec());
+        afegirDadaContacte(dades, contacte.getUsername());
+        return String.join(" | ", dades);
+    }
+
+    private void afegirDadaContacte(List<String> dades, String valor) {
+        String valorLimpio = limpiarDadaContacte(valor);
+        if (valorLimpio != null) {
+            dades.add(valorLimpio);
+        }
+    }
+
+    private String limpiarDadaContacte(String valor) {
+        if (valor == null) {
+            return null;
+        }
+        String valorLimpio = valor.trim();
+        return valorLimpio.isEmpty() || valorLimpio.matches("-+") ? null : valorLimpio;
+    }
+
+    private String normalitzarDadaContacte(String dada) {
+        return dada == null ? "" : dada.replaceAll("[\\s\\p{Z}]+", "").toLowerCase(Locale.ROOT);
+    }
+
+    @Override
+    public List<StringKeyValue> getReferenceListForContacteTitularID(HttpServletRequest request, ModelAndView mav,
+            Where where) throws I18NException {
+        return getReferenceListForContacte(where);
+    }
+
+    @Override
+    public List<StringKeyValue> getReferenceListForContacteAuditoriaID(HttpServletRequest request, ModelAndView mav,
+            SolicitudForm solicitudForm, Where where) throws I18NException {
+        return getReferenceListForContacte(where);
+    }
+
+    @Override
+    public List<StringKeyValue> getReferenceListForContacteGestAutID(HttpServletRequest request, ModelAndView mav,
+            SolicitudForm solicitudForm, Where where) throws I18NException {
+        return getReferenceListForContacte(where);
+    }
+
+    @Override
+    public List<StringKeyValue> getReferenceListForContacteSolicitantID(HttpServletRequest request, ModelAndView mav,
+            Where where) throws I18NException {
+        return getReferenceListForContacte(where);
+    }
+
+    @Override
+    public List<StringKeyValue> getReferenceListForContacteTecnicID(HttpServletRequest request, ModelAndView mav,
+            SolicitudForm solicitudForm, Where where) throws I18NException {
+        return getReferenceListForContacte(where);
     }
 
     /*
