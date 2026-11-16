@@ -372,9 +372,11 @@ public class PortafibUtils {
 		personToSign = new FirmaAsyncSimpleSigner();
 
 		try {
-			log.info("Cercant usuari intern a PortaFIB amb NIF: " + nif + ". Plugin UserInfo: " + TipusPluginUserInfo.OTAE);
+			TipusPluginUserInfo tipusPlugin = TipusPluginUserInfo.SOFFID;
+			
+			log.info("Cercant usuari intern a PortaFIB amb NIF: " + nif + ". Plugin UserInfo: " + tipusPlugin);
 			IUserInformationPlugin pluginUserInfo = PinbalAdminPluginsManager.getUserInformationPluginInstance(false,
-					TipusPluginUserInfo.OTAE);
+					tipusPlugin);
 
 			UserInfo usuari = pluginUserInfo.getUserInfoByAdministrationID(nif);
 

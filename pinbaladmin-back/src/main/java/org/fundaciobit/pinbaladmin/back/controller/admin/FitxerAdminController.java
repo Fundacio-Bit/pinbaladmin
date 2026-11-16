@@ -312,11 +312,11 @@ public class FitxerAdminController extends FitxerController {
 
 			fitxerFilterForm.addAdditionalButton(new AdditionalButton(icon, text, link, AdditionalButtonStyle.SUCCESS));
 			
-			icon  =IconUtils.ICON_TRASH;
-			text = "esborrarfitxers.bdsensefisic";
-			link = getContextWeb() + "/eliminarFitxersBD";
-			
-			fitxerFilterForm.addAdditionalButton(new AdditionalButton(icon, text, link, AdditionalButtonStyle.SUCCESS));
+//			icon  =IconUtils.ICON_TRASH;
+//			text = "esborrarfitxers.bdsensefisic";
+//			link = getContextWeb() + "/eliminarFitxersBD";
+//			
+//			fitxerFilterForm.addAdditionalButton(new AdditionalButton(icon, text, link, AdditionalButtonStyle.SUCCESS));
 		}
 
 		return fitxerFilterForm;
@@ -327,6 +327,8 @@ public class FitxerAdminController extends FitxerController {
 		log.info("eliminarFitxersFisic");
 
 		Map<Long, File> allFiles = FileSystemManager.getAllFiles();
+		
+		log.info("S'han trobat " + allFiles.size() + " fitxers físics al sistema de fitxers.");
 
 		Set<Long> fisicsPerEsborrar = new HashSet<>();
 
@@ -349,6 +351,10 @@ public class FitxerAdminController extends FitxerController {
 		} else {
 			log.info("No s'han trobat fitxers físics sense referència a BD.");
 		}
+		
+		//Log fitxers despres d'esborrat
+		allFiles = FileSystemManager.getAllFiles();
+		log.info("S'han trobat " + allFiles.size() + " fitxers físics al sistema de fitxers després d'esborrat.");
 
 		return "redirect:" + getContextWeb() + "/list/1";
 	}
@@ -362,12 +368,18 @@ public class FitxerAdminController extends FitxerController {
 
 		Set<Long> fitxersEsborrarBBDD = new HashSet<>();
 		
+		String in = "(";
 		for (Long fID : fitxersBBDD) {
 			if (!allFiles.containsKey(fID)) {
+				in += fID + ",";
+
 				fitxersEsborrarBBDD.add(fID);
 			}
 		}
+		
+		in += ")";
 
+		log.info(in);
 		log.info("S'han trobat " + fitxersEsborrarBBDD.size()
 				+ " fitxers a BD sense fitxer físic associat. S'eliminaran de BD.");
 		fitxerLogicaEjb.delete(FitxerFields.FITXERID.in(fitxersEsborrarBBDD));
