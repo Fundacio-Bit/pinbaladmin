@@ -162,7 +162,7 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
             mav.addObject("solicitudID", solicitud.getSolicitudID());
             mav.addObject("procedimentCodi", solicitud.getProcedimentCodi());
 
-            //Cercar si tenim info d'algun error:
+            // Cercar si tenim info d'algun error:
             String missatgeError = null;
             if (solicitud.getEstatSolicitud() == Constants.SOLI_ESTAT_ESMENES
                     || solicitud.getEstatSolicitud() == Constants.SOLI_ESTAT_ERROR_ENVIANT_MADRID) {
@@ -370,8 +370,7 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
      */
     @RequestMapping(value = "/generarserveis/{soliID}", method = RequestMethod.GET)
     public String generarServeisAndFormulari(HttpServletRequest request, HttpServletResponse response,
-            @PathVariable
-            Long soliID) {
+            @PathVariable Long soliID) {
 
         SolicitudJPA soli = solicitudLogicaEjb.findByPrimaryKey(soliID);
 
@@ -412,8 +411,7 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
 
     @RequestMapping(value = "/generarformularidirectorgeneral/{soliID}", method = RequestMethod.GET)
     public String generarFormulariDirectorGeneral(HttpServletRequest request,
-            @PathVariable
-            Long soliID) throws Exception {
+            @PathVariable Long soliID) throws Exception {
 
         log.info("Generant formulari Director General per la sol·licitud [" + soliID + "]");
 
@@ -465,7 +463,7 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
                 case "sí":
                 case "si":
                     consentiment = Constants.CONSENTIMENT_TIPUS_SI;
-                break;
+                    break;
 
                 case "nooposicio":
                 case "nooposicion":
@@ -482,11 +480,11 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
                 case "no_op":
                 case "no_opo":
                     consentiment = Constants.CONSENTIMENT_TIPUS_NOOP;
-                break;
+                    break;
                 case "llei":
                 case "ley":
                     consentiment = Constants.CONSENTIMENT_TIPUS_LLEI;
-                break;
+                    break;
             }
             log.info("Consentiment despues: " + consentiment);
 
@@ -620,8 +618,7 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
 
     @RequestMapping(value = "/afegirFormulariFirmat/{soliID}", method = RequestMethod.GET)
     public String afegirFormulariFirmat(HttpServletRequest request, HttpServletResponse response,
-            @PathVariable
-            Long soliID) throws I18NException {
+            @PathVariable Long soliID) throws I18NException {
 
         List<DocumentSolicitud> listDocumentsSolicitud = documentSolicitudEjb
                 .select(DocumentSolicitudFields.SOLICITUDID.equal(soliID));
@@ -638,8 +635,8 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
 
     @RequestMapping(value = "/rebreSolicitud/{solicitudID}", method = RequestMethod.GET)
     public String rebreSolicitud(
-            @PathVariable("solicitudID")
-            java.lang.Long solicitudID, HttpServletRequest request, HttpServletResponse response) throws I18NException {
+            @PathVariable("solicitudID") java.lang.Long solicitudID, HttpServletRequest request,
+            HttpServletResponse response) throws I18NException {
 
         log.info("rebreSolicitud de distribucio:: " + solicitudID);
 
@@ -656,8 +653,7 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
 
     @RequestMapping(value = "/enviarAFirmarTitular/{soliID}", method = RequestMethod.GET)
     public String enviarDocumentAFirmar(HttpServletRequest request, HttpServletResponse response,
-            @PathVariable
-            Long soliID) throws I18NException {
+            @PathVariable Long soliID) throws I18NException {
 
         try {
             log.info("Enviem a firmar la sol·licitud [" + soliID + "]");
@@ -677,8 +673,9 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
             Long entitatID = organ.getEntitatid();
             EntitatJPA entitat = entitatLogicaEjb.findByPrimaryKey(entitatID);
 
-            //Si l'entitat la gestiona Govern Digital, la solicitud s'envia al DG (com usuari intern de PortaFIB), si no, s'envia com a usuari extern.
-            
+            // Si l'entitat la gestiona Govern Digital, la solicitud s'envia al DG (com
+            // usuari intern de PortaFIB), si no, s'envia com a usuari extern.
+
             boolean enviarCom;
             if (entitat == null || entitat.getCIF() == null) {
                 enviarCom = ContactePortaFIB.ENVIAR_COM_USUARI_EXTERN;
@@ -694,7 +691,8 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
             String remitent = request.getRemoteUser();
             Contacte titular = contacteLogicaEjb.findByPrimaryKey(soli.getContacteTitularID());
 
-            ContactePortaFIB contactePortaFIB = new ContactePortaFIB(titular, enviarCom); // Indica que s'ha d'enviar com a usuari extern );
+            ContactePortaFIB contactePortaFIB = new ContactePortaFIB(titular, enviarCom); // Indica que s'ha d'enviar
+                                                                                          // com a usuari extern );
 
             solicitudLogicaEjb.enviarFormulariDGPortaFIB(soli, contactePortaFIB, remitent);
 
@@ -740,8 +738,7 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
 
     @RequestMapping(value = "/acceptarModificacio/{modSoliID}", method = RequestMethod.GET)
     public String acceptarModificacio(HttpServletRequest request, HttpServletResponse response,
-            @PathVariable
-            Long modSoliID) throws I18NException {
+            @PathVariable Long modSoliID) throws I18NException {
 
         ModificacioSolicitudJPA modSoli = modificacioSolicitudLogicaEjb.findByPrimaryKey(modSoliID);
         Long soliID = modSoli.getSolicitudID();
@@ -762,8 +759,7 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
 
     @RequestMapping(value = "/crearOActualitzarSolicitud/{soliID}", method = RequestMethod.GET)
     public String crearOActualitzarSolicitudPinbal(HttpServletRequest request, HttpServletResponse response,
-            @PathVariable
-            Long soliID) throws I18NException {
+            @PathVariable Long soliID) throws I18NException {
 
         try {
             log.info("Crearem o actualitzarem la sol·licitud a PINBAL per la solicitud [" + soliID + "]");
@@ -783,21 +779,7 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
     }
 
     public List<StringKeyValue> getReferenceListForContacte(Where where) throws I18NException {
-        List<StringKeyValue> list = new ArrayList<>();
-        List<Contacte> contactes = contacteLogicaEjb.select(where);
-
-        for (Contacte contacte : contactes) {
-            // log.info("Contacte => " + contacte.getContacteID() + " - " +
-            // contacte.getNom());
-            String key = contacte.getContacteID() + "";
-
-            String value = contacte.getNom() + " " + contacte.getLlinatge1() + " " + contacte.getLlinatge2() + " ("
-                    + contacte.getNif() + " - " + contacte.getUsername() + ") - " + contacte.getMail();
-
-            // String value = contacte.getNom() + " (" + contacte.getNif() + ")";
-            list.add(new StringKeyValue(key, value));
-        }
-        return list;
+        return super.getReferenceListForContacte(where, true);
     }
 
     @Override
@@ -832,7 +814,8 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
 
     /**
      * Clase interna para representar un estado en el wizard de tramitación.
-     * Cada estado tiene DOS nombres: uno cuando está pendiente (azul) y otro cuando ya está completado (verde).
+     * Cada estado tiene DOS nombres: uno cuando está pendiente (azul) y otro cuando
+     * ya está completado (verde).
      */
     public static class WizardEstado {
         private Long id;
@@ -898,7 +881,8 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
      * 2. Enviar a Firmar (11)
      * 3. Esperando Firma (15)
      * 4. Enviar a Madrid (19)
-     * 5. Proceso Madrid (20→40): azul mientras espera, verde cuando autoriza, rojo si desestima
+     * 5. Proceso Madrid (20→40): azul mientras espera, verde cuando autoriza, rojo
+     * si desestima
      * 6. Cerrar (60)
      */
     public static class WizardInfo {
@@ -1023,24 +1007,28 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
             // Si hay un cambio pendiente de revisar, despues de revisarlo se envía a
             // Madrid. No hay error, pero es un estado especial que se muestra en el wizard.
             faseActual = 4;
-            // Fase "Enviar a Madrid" pasa a ser el 5, el 4 es pendiente de revisión de cambios
+            // Fase "Enviar a Madrid" pasa a ser el 5, el 4 es pendiente de revisión de
+            // cambios
         } else if (estatActual == Constants.SOLI_ESTAT_DENEGADA) {
             // Si ha sido denegada, se muestra la fase de "Proceso Madrid" en rojo error, y
             // el estado actual es "Solicitud Denegada"
             errorState = true;
             faseActual = 5;
-            // Fase "Proceso Madrid" con error, en vez de poner info de Madrid pondremos "Denegada".
+            // Fase "Proceso Madrid" con error, en vez de poner info de Madrid pondremos
+            // "Denegada".
         } else if (estatActual == Constants.SOLI_ESTAT_ESMENES) {
             // Caso especial. Aqui el actual es el que ponga Pendiente Enmienda, que es el
             // 6, pero hay que poner el 5 en rojo error. MANUALMENTE
             faseActual = 6;
-            // Fase "Pendiente Enmienda", pero el error se muestra en la fase anterior "Proceso Madrid"
+            // Fase "Pendiente Enmienda", pero el error se muestra en la fase anterior
+            // "Proceso Madrid"
         } else if (estatActual == Constants.SOLI_ESTAT_PENDENT_AUTORITZAR_Manual) {
             // Igual que pendiente de aurizar, pero manulamente.
             faseActual = 5; // Fase "Proceso Madrid", pero el mensaje dirá que es una autorización manual.
         } else {
             // Buscar en qué fase está según el estado
-            // IMPORTANTE: Para estado 20 (PENDENT_AUTORITZAR), faseActual será 5 (la fase Madrid)
+            // IMPORTANTE: Para estado 20 (PENDENT_AUTORITZAR), faseActual será 5 (la fase
+            // Madrid)
             for (int i = 0; i < estados.size(); i++) {
                 if (estatActual >= estados.get(i).getId()) {
                     faseActual = i + 1;
