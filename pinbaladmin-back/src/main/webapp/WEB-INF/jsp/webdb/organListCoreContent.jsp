@@ -25,36 +25,54 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,OrganFields.ORGANID)}">
-          <td>
+        <td>
           ${organ.organid}
+             <c:if test="${empty organ.organid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,OrganFields.NOM)}">
-          <td>
+        <td>
           ${organ.nom}
+             <c:if test="${empty organ.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,OrganFields.DIR3)}">
-          <td>
+        <td>
           ${organ.dir3}
+             <c:if test="${empty organ.dir3}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,OrganFields.DIR3PARE)}">
-          <td>
+        <td>
           ${organ.dir3pare}
+             <c:if test="${empty organ.dir3pare}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,OrganFields.ENTITATID)}">
-          <td>
+        <td>
           <c:set var="tmp">${organ.entitatid}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfEntitatForEntitatid[tmp]}
           </c:if>
+             <c:if test="${empty organ.entitatid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,OrganFields.CIF)}">
-          <td>
+        <td>
           ${organ.cif}
+             <c:if test="${empty organ.cif}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

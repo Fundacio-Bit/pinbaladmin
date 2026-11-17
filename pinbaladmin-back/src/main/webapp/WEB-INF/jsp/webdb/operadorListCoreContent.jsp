@@ -25,23 +25,35 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,OperadorFields.OPERADORID)}">
-          <td>
+        <td>
           ${operador.operadorID}
+             <c:if test="${empty operador.operadorID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,OperadorFields.USERNAME)}">
-          <td>
+        <td>
           ${operador.username}
+             <c:if test="${empty operador.username}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,OperadorFields.NOM)}">
-          <td>
+        <td>
           ${operador.nom}
+             <c:if test="${empty operador.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,OperadorFields.EMAIL)}">
-          <td>
+        <td>
           ${operador.email}
+             <c:if test="${empty operador.email}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

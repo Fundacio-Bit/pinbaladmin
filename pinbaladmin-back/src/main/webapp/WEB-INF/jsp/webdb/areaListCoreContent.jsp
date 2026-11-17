@@ -25,21 +25,30 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AreaFields.AREAID)}">
-          <td>
+        <td>
           ${area.areaID}
+             <c:if test="${empty area.areaID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AreaFields.NOM)}">
-          <td>
+        <td>
           ${area.nom}
+             <c:if test="${empty area.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AreaFields.ENTITATID)}">
-          <td>
+        <td>
           <c:set var="tmp">${area.entitatID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfEntitatForEntitatID[tmp]}
           </c:if>
+             <c:if test="${empty area.entitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

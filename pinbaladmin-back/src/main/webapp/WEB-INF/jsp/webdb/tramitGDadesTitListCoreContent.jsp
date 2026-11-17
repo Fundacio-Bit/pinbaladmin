@@ -25,51 +25,78 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitGDadesTitFields.DADESTITID)}">
-          <td>
+        <td>
           ${tramitGDadesTit.dadestitid}
+             <c:if test="${empty tramitGDadesTit.dadestitid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitGDadesTitFields.TRAMITID)}">
-          <td>
+        <td>
           <c:set var="tmp">${tramitGDadesTit.tramitid}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfTramitAPersAutForTramitid[tmp]}
           </c:if>
+             <c:if test="${empty tramitGDadesTit.tramitid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitGDadesTitFields.NIF)}">
-          <td>
+        <td>
           ${tramitGDadesTit.nif}
+             <c:if test="${empty tramitGDadesTit.nif}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitGDadesTitFields.NOM)}">
-          <td>
+        <td>
           ${tramitGDadesTit.nom}
+             <c:if test="${empty tramitGDadesTit.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitGDadesTitFields.LLINATGE1)}">
-          <td>
+        <td>
           ${tramitGDadesTit.llinatge1}
+             <c:if test="${empty tramitGDadesTit.llinatge1}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitGDadesTitFields.LLINATGE2)}">
-          <td>
+        <td>
           ${tramitGDadesTit.llinatge2}
+             <c:if test="${empty tramitGDadesTit.llinatge2}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitGDadesTitFields.CARREC)}">
-          <td>
+        <td>
           ${tramitGDadesTit.carrec}
+             <c:if test="${empty tramitGDadesTit.carrec}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitGDadesTitFields.TELEFON)}">
-          <td>
+        <td>
           ${tramitGDadesTit.telefon}
+             <c:if test="${empty tramitGDadesTit.telefon}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitGDadesTitFields.MAIL)}">
-          <td>
+        <td>
           ${tramitGDadesTit.mail}
+             <c:if test="${empty tramitGDadesTit.mail}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

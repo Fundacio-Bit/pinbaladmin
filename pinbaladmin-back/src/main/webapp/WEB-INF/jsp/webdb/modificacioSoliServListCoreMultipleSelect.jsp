@@ -1,8 +1,8 @@
       <%--  CHECK DE SELECCIO MULTIPLE  --%>
       <c:if test="${__theFilterForm.visibleMultipleSelection}">
-      <td>
-       <form:checkbox path="selectedItems" value="${modificacioSoliServ.modsoliservid}"/>
-       &nbsp;
-      </td>
+        <th>
+        <form:checkbox path="selectedItems" aria-label="Seleccionar" value="${modificacioSoliServ.modsoliservid}"/>
+            <span class="sr-only">Seleccionar fila</span>
+        </th>
       </c:if>
 

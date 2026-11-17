@@ -25,82 +25,124 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitIServFields.SERVID)}">
-          <td>
+        <td>
           ${tramitIServ.servid}
+             <c:if test="${empty tramitIServ.servid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitIServFields.TRAMITID)}">
-          <td>
+        <td>
           <c:set var="tmp">${tramitIServ.tramitid}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfTramitAPersAutForTramitid[tmp]}
           </c:if>
+             <c:if test="${empty tramitIServ.tramitid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitIServFields.NOM)}">
-          <td>
+        <td>
           ${tramitIServ.nom}
+             <c:if test="${empty tramitIServ.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitIServFields.CODI)}">
-          <td>
+        <td>
           ${tramitIServ.codi}
+             <c:if test="${empty tramitIServ.codi}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitIServFields.NORMA)}">
-          <td>
+        <td>
           ${tramitIServ.norma}
+             <c:if test="${empty tramitIServ.norma}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitIServFields.FITXERNORMAID)}">
-          <td>
+        <td>
             <c:if test="${not empty tramitIServ.fitxernorma}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(tramitIServ.fitxernorma)}"/>">${tramitIServ.fitxernorma.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty tramitIServ.fitxernorma}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitIServFields.URLNORMA)}">
-          <td>
+        <td>
           ${tramitIServ.urlnorma}
+             <c:if test="${empty tramitIServ.urlnorma}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitIServFields.ARTICLES)}">
-          <td>
+        <td>
           ${tramitIServ.articles}
+             <c:if test="${empty tramitIServ.articles}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitIServFields.NORMA2)}">
-          <td>
+        <td>
           ${tramitIServ.norma2}
+             <c:if test="${empty tramitIServ.norma2}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitIServFields.FITXERNORMA2ID)}">
-          <td>
+        <td>
             <c:if test="${not empty tramitIServ.fitxernorma2}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(tramitIServ.fitxernorma2)}"/>">${tramitIServ.fitxernorma2.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty tramitIServ.fitxernorma2}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitIServFields.ARTICLES2)}">
-          <td>
+        <td>
           ${tramitIServ.articles2}
+             <c:if test="${empty tramitIServ.articles2}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitIServFields.NORMA3)}">
-          <td>
+        <td>
           ${tramitIServ.norma3}
+             <c:if test="${empty tramitIServ.norma3}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitIServFields.FITXERNORMA3ID)}">
-          <td>
+        <td>
             <c:if test="${not empty tramitIServ.fitxernorma3}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(tramitIServ.fitxernorma3)}"/>">${tramitIServ.fitxernorma3.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty tramitIServ.fitxernorma3}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitIServFields.ARTICLES3)}">
-          <td>
+        <td>
           ${tramitIServ.articles3}
+             <c:if test="${empty tramitIServ.articles3}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

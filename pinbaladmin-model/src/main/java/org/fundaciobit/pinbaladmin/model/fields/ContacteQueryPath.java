@@ -65,6 +65,76 @@ public class ContacteQueryPath extends org.fundaciobit.genapp.common.query.Query
 
  // TODO Solució dins el mètode testOneByOneDirect de la classe TestJPA 
 
+  public ModificacioSolicitudQueryPath MODIFICACIOSOLICITUD_CONTACTEAUDITORIAIDS() {
+    return new ModificacioSolicitudQueryPath(new QueryPath() {
+      public String getQueryPath() {
+          return ContacteQueryPath.this.getQueryPath() + "modificacioSolicitud_contacteauditoriaids" + ".";
+      }
+    });
+  }
+*/
+
+/* L'ús d'aquest camp (OneToMany) llança una exception:
+ [Illegal attempt to dereference a collection]
+
+ // TODO Solució dins el mètode testOneByOneDirect de la classe TestJPA 
+
+  public ModificacioSolicitudQueryPath MODIFICACIOSOLICITUD_CONTACTEGESTAUTIDS() {
+    return new ModificacioSolicitudQueryPath(new QueryPath() {
+      public String getQueryPath() {
+          return ContacteQueryPath.this.getQueryPath() + "modificacioSolicitud_contactegestautids" + ".";
+      }
+    });
+  }
+*/
+
+/* L'ús d'aquest camp (OneToMany) llança una exception:
+ [Illegal attempt to dereference a collection]
+
+ // TODO Solució dins el mètode testOneByOneDirect de la classe TestJPA 
+
+  public ModificacioSolicitudQueryPath MODIFICACIOSOLICITUD_CONTACTESOLICITANTIDS() {
+    return new ModificacioSolicitudQueryPath(new QueryPath() {
+      public String getQueryPath() {
+          return ContacteQueryPath.this.getQueryPath() + "modificacioSolicitud_contactesolicitantids" + ".";
+      }
+    });
+  }
+*/
+
+/* L'ús d'aquest camp (OneToMany) llança una exception:
+ [Illegal attempt to dereference a collection]
+
+ // TODO Solució dins el mètode testOneByOneDirect de la classe TestJPA 
+
+  public ModificacioSolicitudQueryPath MODIFICACIOSOLICITUD_CONTACTETECNICIDS() {
+    return new ModificacioSolicitudQueryPath(new QueryPath() {
+      public String getQueryPath() {
+          return ContacteQueryPath.this.getQueryPath() + "modificacioSolicitud_contactetecnicids" + ".";
+      }
+    });
+  }
+*/
+
+/* L'ús d'aquest camp (OneToMany) llança una exception:
+ [Illegal attempt to dereference a collection]
+
+ // TODO Solució dins el mètode testOneByOneDirect de la classe TestJPA 
+
+  public ModificacioSolicitudQueryPath MODIFICACIOSOLICITUD_CONTACTETITULARIDS() {
+    return new ModificacioSolicitudQueryPath(new QueryPath() {
+      public String getQueryPath() {
+          return ContacteQueryPath.this.getQueryPath() + "modificacioSolicitud_contactetitularids" + ".";
+      }
+    });
+  }
+*/
+
+/* L'ús d'aquest camp (OneToMany) llança una exception:
+ [Illegal attempt to dereference a collection]
+
+ // TODO Solució dins el mètode testOneByOneDirect de la classe TestJPA 
+
   public SolicitudQueryPath SOLICITUD_CONTACTEAUDITORIAIDS() {
     return new SolicitudQueryPath(new QueryPath() {
       public String getQueryPath() {

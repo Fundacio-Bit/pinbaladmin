@@ -25,26 +25,38 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CampFormulariFields.CAMPFORMULARIID)}">
-          <td>
+        <td>
           ${campFormulari.campFormulariID}
+             <c:if test="${empty campFormulari.campFormulariID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CampFormulariFields.NOM)}">
-          <td>
+        <td>
           ${campFormulari.nom}
+             <c:if test="${empty campFormulari.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CampFormulariFields.CAMPPDF)}">
-          <td>
+        <td>
           ${campFormulari.campPDF}
+             <c:if test="${empty campFormulari.campPDF}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CampFormulariFields.FORMULARIID)}">
-          <td>
+        <td>
           <c:set var="tmp">${campFormulari.formulariID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfFormulariForFormulariID[tmp]}
           </c:if>
+             <c:if test="${empty campFormulari.formulariID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

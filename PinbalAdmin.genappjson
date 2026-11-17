@@ -481,6 +481,36 @@
           },
           "foreignKeys": [
             {
+              "name": "pad_modsoli_cte_audit_fk",
+              "table": "pad_mod_solicitud",
+              "field": "contacteauditoriaid",
+              "type": 0
+            },
+            {
+              "name": "pad_modsoli_cte_gestaut_fk",
+              "table": "pad_mod_solicitud",
+              "field": "contactegestautid",
+              "type": 0
+            },
+            {
+              "name": "pad_modsoli_cte_solic_fk",
+              "table": "pad_mod_solicitud",
+              "field": "contactesolicitantid",
+              "type": 0
+            },
+            {
+              "name": "pad_modsoli_cte_tecnic_fk",
+              "table": "pad_mod_solicitud",
+              "field": "contactetecnicid",
+              "type": 0
+            },
+            {
+              "name": "pad_modsoli_cte_tit_fk",
+              "table": "pad_mod_solicitud",
+              "field": "contactetitularid",
+              "type": 0
+            },
+            {
               "name": "pad_solicitud_cte_audit_fk",
               "table": "pad_solicitud",
               "field": "contacteauditoriaid",
@@ -2981,7 +3011,7 @@
           "isAutoIncrement": false,
           "sqlName": "descripcio",
           "sqlType": 12,
-          "size": 1500,
+          "size": 1000,
           "digits": 0,
           "isNotNullable": false,
           "labels": {
@@ -4976,6 +5006,201 @@
             "webtype": 4
           },
           "foreignKeys": []
+        },
+        {
+          "index": "pad_modsoli_titularid_fk_i",
+          "isAutoIncrement": false,
+          "sqlName": "contactetitularid",
+          "sqlType": -5,
+          "size": 19,
+          "digits": 0,
+          "isNotNullable": false,
+          "labels": {
+            "ca": "Titular",
+            "es": "Titular"
+          },
+          "javaName": "contacteTitularID",
+          "javaType": "java.lang.Long",
+          "traduible": false,
+          "showInWebList": true,
+          "showInReferenceList": false,
+          "transientField": false,
+          "filter": false,
+          "orderBy": 0,
+          "groupBy": false,
+          "webFieldInfo": {
+            "webtype": 3,
+            "foreignKey": {
+              "name": "pad_modsoli_cte_tit_fk",
+              "table": "pad_contacte",
+              "field": "contacteid",
+              "type": 1
+            }
+          },
+          "foreignKeys": [
+            {
+              "name": "pad_modsoli_cte_tit_fk",
+              "table": "pad_contacte",
+              "field": "contacteid",
+              "type": 1
+            }
+          ]
+        },
+        {
+          "index": "pad_modsoli_solicitantid_fk_i",
+          "isAutoIncrement": false,
+          "sqlName": "contactesolicitantid",
+          "sqlType": -5,
+          "size": 19,
+          "digits": 0,
+          "isNotNullable": false,
+          "labels": {
+            "ca": "Solicitant",
+            "es": "Solicitante"
+          },
+          "javaName": "contacteSolicitantID",
+          "javaType": "java.lang.Long",
+          "traduible": false,
+          "showInWebList": true,
+          "showInReferenceList": false,
+          "transientField": false,
+          "filter": false,
+          "orderBy": 0,
+          "groupBy": false,
+          "webFieldInfo": {
+            "webtype": 3,
+            "foreignKey": {
+              "name": "pad_modsoli_cte_solic_fk",
+              "table": "pad_contacte",
+              "field": "contacteid",
+              "type": 1
+            }
+          },
+          "foreignKeys": [
+            {
+              "name": "pad_modsoli_cte_solic_fk",
+              "table": "pad_contacte",
+              "field": "contacteid",
+              "type": 1
+            }
+          ]
+        },
+        {
+          "index": "pad_modsoli_gestautid_fk_i",
+          "isAutoIncrement": false,
+          "sqlName": "contactegestautid",
+          "sqlType": -5,
+          "size": 19,
+          "digits": 0,
+          "isNotNullable": false,
+          "labels": {
+            "ca": "Gestió i Autorització",
+            "es": "Gestión y Autorización"
+          },
+          "javaName": "contacteGestAutID",
+          "javaType": "java.lang.Long",
+          "traduible": false,
+          "showInWebList": true,
+          "showInReferenceList": false,
+          "transientField": false,
+          "filter": false,
+          "orderBy": 0,
+          "groupBy": false,
+          "webFieldInfo": {
+            "webtype": 3,
+            "foreignKey": {
+              "name": "pad_modsoli_cte_gestaut_fk",
+              "table": "pad_contacte",
+              "field": "contacteid",
+              "type": 1
+            }
+          },
+          "foreignKeys": [
+            {
+              "name": "pad_modsoli_cte_gestaut_fk",
+              "table": "pad_contacte",
+              "field": "contacteid",
+              "type": 1
+            }
+          ]
+        },
+        {
+          "index": "pad_modsoli_auditoriaid_fk_i",
+          "isAutoIncrement": false,
+          "sqlName": "contacteauditoriaid",
+          "sqlType": -5,
+          "size": 19,
+          "digits": 0,
+          "isNotNullable": false,
+          "labels": {
+            "ca": "Auditoria",
+            "es": "Auditoría"
+          },
+          "javaName": "contacteAuditoriaID",
+          "javaType": "java.lang.Long",
+          "traduible": false,
+          "showInWebList": true,
+          "showInReferenceList": false,
+          "transientField": false,
+          "filter": false,
+          "orderBy": 0,
+          "groupBy": false,
+          "webFieldInfo": {
+            "webtype": 3,
+            "foreignKey": {
+              "name": "pad_modsoli_cte_audit_fk",
+              "table": "pad_contacte",
+              "field": "contacteid",
+              "type": 1
+            }
+          },
+          "foreignKeys": [
+            {
+              "name": "pad_modsoli_cte_audit_fk",
+              "table": "pad_contacte",
+              "field": "contacteid",
+              "type": 1
+            }
+          ]
+        },
+        {
+          "index": "pad_modsoli_tecnicid_fk_i",
+          "isAutoIncrement": false,
+          "sqlName": "contactetecnicid",
+          "sqlType": -5,
+          "size": 19,
+          "digits": 0,
+          "isNotNullable": false,
+          "labels": {
+            "ca": "Tècnic",
+            "es": "Técnico"
+          },
+          "javaName": "contacteTecnicID",
+          "javaType": "java.lang.Long",
+          "traduible": false,
+          "showInWebList": true,
+          "showInReferenceList": false,
+          "transientField": false,
+          "filter": false,
+          "orderBy": 0,
+          "groupBy": false,
+          "webFieldInfo": {
+            "webtype": 3,
+            "foreignKey": {
+              "name": "pad_modsoli_cte_tecnic_fk",
+              "table": "pad_contacte",
+              "field": "contacteid",
+              "type": 1
+            }
+          },
+          "foreignKeys": [
+            {
+              "name": "pad_modsoli_cte_tecnic_fk",
+              "table": "pad_contacte",
+              "field": "contacteid",
+              "type": 1
+            }
+          ]
         }
       ]
     },
@@ -8250,7 +8475,7 @@
           "isAutoIncrement": false,
           "sqlName": "enllaznormalegal",
           "sqlType": 12,
-          "size": 355,
+          "size": 255,
           "digits": 0,
           "isNotNullable": false,
           "labels": {
@@ -8275,7 +8500,7 @@
           "isAutoIncrement": false,
           "sqlName": "tipusconsentiment",
           "sqlType": 12,
-          "size": 355,
+          "size": 255,
           "digits": 0,
           "isNotNullable": false,
           "labels": {
@@ -8301,7 +8526,7 @@
           "isAutoIncrement": false,
           "sqlName": "consentiment",
           "sqlType": 12,
-          "size": 355,
+          "size": 255,
           "digits": 0,
           "isNotNullable": true,
           "labels": {
@@ -8327,7 +8552,7 @@
           "isAutoIncrement": false,
           "sqlName": "enllazconsentiment",
           "sqlType": 12,
-          "size": 355,
+          "size": 255,
           "digits": 0,
           "isNotNullable": false,
           "labels": {
@@ -8377,7 +8602,7 @@
           "isAutoIncrement": false,
           "sqlName": "caduca",
           "sqlType": 12,
-          "size": 355,
+          "size": 255,
           "digits": 0,
           "isNotNullable": false,
           "labels": {
@@ -8403,7 +8628,7 @@
           "isAutoIncrement": false,
           "sqlName": "fechacaduca",
           "sqlType": 12,
-          "size": 355,
+          "size": 255,
           "digits": 0,
           "isNotNullable": false,
           "labels": {
@@ -8492,7 +8717,7 @@
           "isAutoIncrement": false,
           "sqlName": "articles",
           "sqlType": 12,
-          "size": 355,
+          "size": 255,
           "digits": 0,
           "isNotNullable": false,
           "labels": {

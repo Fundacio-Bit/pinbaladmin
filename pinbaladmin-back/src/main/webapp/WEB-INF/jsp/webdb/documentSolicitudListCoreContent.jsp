@@ -25,24 +25,33 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentSolicitudFields.DOCUMENTSOLICITUDID)}">
-          <td>
+        <td>
           ${documentSolicitud.documentSolicitudID}
+             <c:if test="${empty documentSolicitud.documentSolicitudID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentSolicitudFields.DOCUMENTID)}">
-          <td>
+        <td>
           <c:set var="tmp">${documentSolicitud.documentID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfDocumentForDocumentID[tmp]}
           </c:if>
+             <c:if test="${empty documentSolicitud.documentID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentSolicitudFields.SOLICITUDID)}">
-          <td>
+        <td>
           <c:set var="tmp">${documentSolicitud.solicitudID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfSolicitudForSolicitudID[tmp]}
           </c:if>
+             <c:if test="${empty documentSolicitud.solicitudID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

@@ -25,24 +25,33 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,GrupEntitatCedentFields.GRUPENTITATCEDENTID)}">
-          <td>
+        <td>
           ${grupEntitatCedent.grupEntitatCedentID}
+             <c:if test="${empty grupEntitatCedent.grupEntitatCedentID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,GrupEntitatCedentFields.GRUPENTITATID)}">
-          <td>
+        <td>
           <c:set var="tmp">${grupEntitatCedent.grupEntitatID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfGrupEntitatForGrupEntitatID[tmp]}
           </c:if>
+             <c:if test="${empty grupEntitatCedent.grupEntitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,GrupEntitatCedentFields.CEDENTID)}">
-          <td>
+        <td>
           <c:set var="tmp">${grupEntitatCedent.cedentID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfEntitatServeiForCedentID[tmp]}
           </c:if>
+             <c:if test="${empty grupEntitatCedent.cedentID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

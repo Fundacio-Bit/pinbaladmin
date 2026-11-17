@@ -25,37 +25,57 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentEntitatFields.DOCUMENTENTITATID)}">
-          <td>
+        <td>
           ${documentEntitat.documentEntitatID}
+             <c:if test="${empty documentEntitat.documentEntitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentEntitatFields.TITOL)}">
-          <td>
+        <td>
           ${documentEntitat.titol}
+             <c:if test="${empty documentEntitat.titol}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentEntitatFields.DESCRIPCIO)}">
-          <td>
+        <td>
           ${documentEntitat.descripcio}
+             <c:if test="${empty documentEntitat.descripcio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentEntitatFields.ENTITATID)}">
-          <td>
+        <td>
           <c:set var="tmp">${documentEntitat.entitatID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfEntitatForEntitatID[tmp]}
           </c:if>
+             <c:if test="${empty documentEntitat.entitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentEntitatFields.FITXERID)}">
-          <td>
+        <td>
             <c:if test="${not empty documentEntitat.fitxer}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(documentEntitat.fitxer)}"/>">${documentEntitat.fitxer.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty documentEntitat.fitxer}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentEntitatFields.DATAALTA)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${documentEntitat.dataAlta}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${documentEntitat.dataAlta}" />
+             <c:if test="${empty documentEntitat.dataAlta}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
 
 

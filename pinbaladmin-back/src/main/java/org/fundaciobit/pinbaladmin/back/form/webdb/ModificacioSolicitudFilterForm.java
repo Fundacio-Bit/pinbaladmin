@@ -307,6 +307,116 @@ public class ModificacioSolicitudFilterForm extends PinbalAdminBaseFilterForm im
   }
 
 
+  private java.lang.Long contacteTitularIDDesde;
+
+  public java.lang.Long getContacteTitularIDDesde() {
+    return this.contacteTitularIDDesde;
+  }
+
+  public void setContacteTitularIDDesde(java.lang.Long contacteTitularIDDesde) {
+    this.contacteTitularIDDesde = contacteTitularIDDesde;
+  }
+
+
+  private java.lang.Long contacteTitularIDFins;
+
+  public java.lang.Long getContacteTitularIDFins() {
+    return this.contacteTitularIDFins;
+  }
+
+  public void setContacteTitularIDFins(java.lang.Long contacteTitularIDFins) {
+    this.contacteTitularIDFins = contacteTitularIDFins;
+  }
+
+
+  private java.lang.Long contacteSolicitantIDDesde;
+
+  public java.lang.Long getContacteSolicitantIDDesde() {
+    return this.contacteSolicitantIDDesde;
+  }
+
+  public void setContacteSolicitantIDDesde(java.lang.Long contacteSolicitantIDDesde) {
+    this.contacteSolicitantIDDesde = contacteSolicitantIDDesde;
+  }
+
+
+  private java.lang.Long contacteSolicitantIDFins;
+
+  public java.lang.Long getContacteSolicitantIDFins() {
+    return this.contacteSolicitantIDFins;
+  }
+
+  public void setContacteSolicitantIDFins(java.lang.Long contacteSolicitantIDFins) {
+    this.contacteSolicitantIDFins = contacteSolicitantIDFins;
+  }
+
+
+  private java.lang.Long contacteGestAutIDDesde;
+
+  public java.lang.Long getContacteGestAutIDDesde() {
+    return this.contacteGestAutIDDesde;
+  }
+
+  public void setContacteGestAutIDDesde(java.lang.Long contacteGestAutIDDesde) {
+    this.contacteGestAutIDDesde = contacteGestAutIDDesde;
+  }
+
+
+  private java.lang.Long contacteGestAutIDFins;
+
+  public java.lang.Long getContacteGestAutIDFins() {
+    return this.contacteGestAutIDFins;
+  }
+
+  public void setContacteGestAutIDFins(java.lang.Long contacteGestAutIDFins) {
+    this.contacteGestAutIDFins = contacteGestAutIDFins;
+  }
+
+
+  private java.lang.Long contacteAuditoriaIDDesde;
+
+  public java.lang.Long getContacteAuditoriaIDDesde() {
+    return this.contacteAuditoriaIDDesde;
+  }
+
+  public void setContacteAuditoriaIDDesde(java.lang.Long contacteAuditoriaIDDesde) {
+    this.contacteAuditoriaIDDesde = contacteAuditoriaIDDesde;
+  }
+
+
+  private java.lang.Long contacteAuditoriaIDFins;
+
+  public java.lang.Long getContacteAuditoriaIDFins() {
+    return this.contacteAuditoriaIDFins;
+  }
+
+  public void setContacteAuditoriaIDFins(java.lang.Long contacteAuditoriaIDFins) {
+    this.contacteAuditoriaIDFins = contacteAuditoriaIDFins;
+  }
+
+
+  private java.lang.Long contacteTecnicIDDesde;
+
+  public java.lang.Long getContacteTecnicIDDesde() {
+    return this.contacteTecnicIDDesde;
+  }
+
+  public void setContacteTecnicIDDesde(java.lang.Long contacteTecnicIDDesde) {
+    this.contacteTecnicIDDesde = contacteTecnicIDDesde;
+  }
+
+
+  private java.lang.Long contacteTecnicIDFins;
+
+  public java.lang.Long getContacteTecnicIDFins() {
+    return this.contacteTecnicIDFins;
+  }
+
+  public void setContacteTecnicIDFins(java.lang.Long contacteTecnicIDFins) {
+    this.contacteTecnicIDFins = contacteTecnicIDFins;
+  }
+
+
   public ModificacioSolicitudFilterForm() {
   }
   
@@ -338,12 +448,27 @@ public class ModificacioSolicitudFilterForm extends PinbalAdminBaseFilterForm im
     this.estatModificacioSelect = __toClone.estatModificacioSelect;
     this.contactenom = __toClone.contactenom;
     this.contactemail = __toClone.contactemail;
+    this.contacteTitularIDDesde = __toClone.contacteTitularIDDesde;
+    this.contacteTitularIDFins = __toClone.contacteTitularIDFins;
+    this.contacteSolicitantIDDesde = __toClone.contacteSolicitantIDDesde;
+    this.contacteSolicitantIDFins = __toClone.contacteSolicitantIDFins;
+    this.contacteGestAutIDDesde = __toClone.contacteGestAutIDDesde;
+    this.contacteGestAutIDFins = __toClone.contacteGestAutIDFins;
+    this.contacteAuditoriaIDDesde = __toClone.contacteAuditoriaIDDesde;
+    this.contacteAuditoriaIDFins = __toClone.contacteAuditoriaIDFins;
+    this.contacteTecnicIDDesde = __toClone.contacteTecnicIDDesde;
+    this.contacteTecnicIDFins = __toClone.contacteTecnicIDFins;
     this.mapOfSolicitudForSolicitudID = __toClone.mapOfSolicitudForSolicitudID;
     this.mapOfValuesForEstatID = __toClone.mapOfValuesForEstatID;
     this.mapOfValuesForProcedimentTipus = __toClone.mapOfValuesForProcedimentTipus;
     this.mapOfOrganForOrganID = __toClone.mapOfOrganForOrganID;
     this.mapOfValuesForConsentiment = __toClone.mapOfValuesForConsentiment;
     this.mapOfValuesForEstatModificacio = __toClone.mapOfValuesForEstatModificacio;
+    this.mapOfContacteForContacteTitularID = __toClone.mapOfContacteForContacteTitularID;
+    this.mapOfContacteForContacteSolicitantID = __toClone.mapOfContacteForContacteSolicitantID;
+    this.mapOfContacteForContacteGestAutID = __toClone.mapOfContacteForContacteGestAutID;
+    this.mapOfContacteForContacteAuditoriaID = __toClone.mapOfContacteForContacteAuditoriaID;
+    this.mapOfContacteForContacteTecnicID = __toClone.mapOfContacteForContacteTecnicID;
   }
   
   /* ========= UTILS ========== */
@@ -446,6 +571,66 @@ public class ModificacioSolicitudFilterForm extends PinbalAdminBaseFilterForm im
 
   public void setMapOfValuesForEstatModificacio(Map<String, String> mapOfValuesForEstatModificacio) {
     this.mapOfValuesForEstatModificacio = mapOfValuesForEstatModificacio;
+  }
+
+
+
+  private Map<String, String> mapOfContacteForContacteTitularID;
+
+  public Map<String, String> getMapOfContacteForContacteTitularID() {
+    return this.mapOfContacteForContacteTitularID;
+  }
+
+  public void setMapOfContacteForContacteTitularID(Map<String, String> mapOfContacteForContacteTitularID) {
+    this.mapOfContacteForContacteTitularID = mapOfContacteForContacteTitularID;
+  }
+
+
+
+  private Map<String, String> mapOfContacteForContacteSolicitantID;
+
+  public Map<String, String> getMapOfContacteForContacteSolicitantID() {
+    return this.mapOfContacteForContacteSolicitantID;
+  }
+
+  public void setMapOfContacteForContacteSolicitantID(Map<String, String> mapOfContacteForContacteSolicitantID) {
+    this.mapOfContacteForContacteSolicitantID = mapOfContacteForContacteSolicitantID;
+  }
+
+
+
+  private Map<String, String> mapOfContacteForContacteGestAutID;
+
+  public Map<String, String> getMapOfContacteForContacteGestAutID() {
+    return this.mapOfContacteForContacteGestAutID;
+  }
+
+  public void setMapOfContacteForContacteGestAutID(Map<String, String> mapOfContacteForContacteGestAutID) {
+    this.mapOfContacteForContacteGestAutID = mapOfContacteForContacteGestAutID;
+  }
+
+
+
+  private Map<String, String> mapOfContacteForContacteAuditoriaID;
+
+  public Map<String, String> getMapOfContacteForContacteAuditoriaID() {
+    return this.mapOfContacteForContacteAuditoriaID;
+  }
+
+  public void setMapOfContacteForContacteAuditoriaID(Map<String, String> mapOfContacteForContacteAuditoriaID) {
+    this.mapOfContacteForContacteAuditoriaID = mapOfContacteForContacteAuditoriaID;
+  }
+
+
+
+  private Map<String, String> mapOfContacteForContacteTecnicID;
+
+  public Map<String, String> getMapOfContacteForContacteTecnicID() {
+    return this.mapOfContacteForContacteTecnicID;
+  }
+
+  public void setMapOfContacteForContacteTecnicID(Map<String, String> mapOfContacteForContacteTecnicID) {
+    this.mapOfContacteForContacteTecnicID = mapOfContacteForContacteTecnicID;
   }
 
 

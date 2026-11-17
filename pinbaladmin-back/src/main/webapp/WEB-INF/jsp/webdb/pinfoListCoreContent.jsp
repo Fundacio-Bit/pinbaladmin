@@ -25,86 +25,128 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoFields.PINFOID)}">
-          <td>
+        <td>
           ${pinfo.pinfoID}
+             <c:if test="${empty pinfo.pinfoID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoFields.INCIDENCIAID)}">
-          <td>
+        <td>
           <c:set var="tmp">${pinfo.incidenciaID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfIncidenciaTecnicaForIncidenciaID[tmp]}
           </c:if>
+             <c:if test="${empty pinfo.incidenciaID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoFields.ENTITAT)}">
-          <td>
+        <td>
           <c:set var="tmp">${pinfo.entitat}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForEntitat[tmp]}
           </c:if>
+             <c:if test="${empty pinfo.entitat}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoFields.SOLICITANTNIF)}">
-          <td>
+        <td>
           ${pinfo.solicitantNIF}
+             <c:if test="${empty pinfo.solicitantNIF}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoFields.SOLICITANTNOM)}">
-          <td>
+        <td>
           ${pinfo.solicitantNom}
+             <c:if test="${empty pinfo.solicitantNom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoFields.ESTAT)}">
-          <td>
+        <td>
           <c:set var="tmp">${pinfo.estat}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForEstat[tmp]}
           </c:if>
+             <c:if test="${empty pinfo.estat}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoFields.FITXERID)}">
-          <td>
+        <td>
             <c:if test="${not empty pinfo.fitxer}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(pinfo.fitxer)}"/>">${pinfo.fitxer.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty pinfo.fitxer}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoFields.FITXERFIRMATID)}">
-          <td>
+        <td>
             <c:if test="${not empty pinfo.fitxerfirmat}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(pinfo.fitxerfirmat)}"/>">${pinfo.fitxerfirmat.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty pinfo.fitxerfirmat}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoFields.PORTAFIBID)}">
-          <td>
+        <td>
           ${pinfo.portafibid}
+             <c:if test="${empty pinfo.portafibid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoFields.DESTINATARINIF)}">
-          <td>
+        <td>
           ${pinfo.destinatariNIF}
+             <c:if test="${empty pinfo.destinatariNIF}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoFields.DESTINATARINOM)}">
-          <td>
+        <td>
           ${pinfo.destinatariNom}
+             <c:if test="${empty pinfo.destinatariNom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoFields.MISSATGEPINBAL)}">
-          <td>
+        <td>
           ${pinfo.missatgePinbal}
+             <c:if test="${empty pinfo.missatgePinbal}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoFields.LOGPPNBAL)}">
-          <td>
+        <td>
           ${pinfo.logpPnbal}
+             <c:if test="${empty pinfo.logpPnbal}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoFields.MISSATGESOLICITANT)}">
-          <td>
+        <td>
           ${pinfo.missatgeSolicitant}
+             <c:if test="${empty pinfo.missatgeSolicitant}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

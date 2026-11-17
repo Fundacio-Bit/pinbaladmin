@@ -71,6 +71,21 @@ public interface ModificacioSolicitud extends org.fundaciobit.genapp.common.IGen
 	public boolean isEsmena();
 	public void setEsmena(boolean _esmena_);
 
+	public java.lang.Long getContacteTitularID();
+	public void setContacteTitularID(java.lang.Long _contacteTitularID_);
+
+	public java.lang.Long getContacteSolicitantID();
+	public void setContacteSolicitantID(java.lang.Long _contacteSolicitantID_);
+
+	public java.lang.Long getContacteGestAutID();
+	public void setContacteGestAutID(java.lang.Long _contacteGestAutID_);
+
+	public java.lang.Long getContacteAuditoriaID();
+	public void setContacteAuditoriaID(java.lang.Long _contacteAuditoriaID_);
+
+	public java.lang.Long getContacteTecnicID();
+	public void setContacteTecnicID(java.lang.Long _contacteTecnicID_);
+
   // Fitxer
   public <F extends Fitxer> F getDoCconsentiment();
 

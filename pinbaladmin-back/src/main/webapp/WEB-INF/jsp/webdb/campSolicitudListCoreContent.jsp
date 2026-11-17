@@ -25,29 +25,41 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CampSolicitudFields.CAMPSOLICITUDID)}">
-          <td>
+        <td>
           ${campSolicitud.campSolicitudID}
+             <c:if test="${empty campSolicitud.campSolicitudID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CampSolicitudFields.CAMPFORMULARIID)}">
-          <td>
+        <td>
           <c:set var="tmp">${campSolicitud.campFormulariID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfCampFormulariForCampFormulariID[tmp]}
           </c:if>
+             <c:if test="${empty campSolicitud.campFormulariID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CampSolicitudFields.SOLICITUDSERVEIID)}">
-          <td>
+        <td>
           <c:set var="tmp">${campSolicitud.solicitudServeiID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfSolicitudServeiForSolicitudServeiID[tmp]}
           </c:if>
+             <c:if test="${empty campSolicitud.solicitudServeiID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CampSolicitudFields.VALOR)}">
-          <td>
+        <td>
           ${campSolicitud.valor}
+             <c:if test="${empty campSolicitud.valor}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

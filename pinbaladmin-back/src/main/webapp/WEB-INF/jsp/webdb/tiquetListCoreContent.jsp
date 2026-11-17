@@ -25,89 +25,145 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.TIQUETID)}">
-          <td>
+        <td>
           ${tiquet.tiquetID}
+             <c:if test="${empty tiquet.tiquetID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.TITOL)}">
-          <td>
+        <td>
           ${tiquet.titol}
+             <c:if test="${empty tiquet.titol}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.DESCRIPCIO)}">
-          <td>
+        <td>
           ${tiquet.descripcio}
+             <c:if test="${empty tiquet.descripcio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.INFORMADOR)}">
-          <td>
+        <td>
           ${tiquet.informador}
+             <c:if test="${empty tiquet.informador}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.DATAALTA)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${tiquet.dataAlta}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${tiquet.dataAlta}" />
+             <c:if test="${empty tiquet.dataAlta}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.ESTATTIQUETID)}">
-          <td>
+        <td>
           <c:set var="tmp">${tiquet.estatTiquetID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfEstatTiquetForEstatTiquetID[tmp]}
           </c:if>
+             <c:if test="${empty tiquet.estatTiquetID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.TIPUSTIQUETID)}">
-          <td>
+        <td>
           <c:set var="tmp">${tiquet.tipusTiquetID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfTipusTiquetForTipusTiquetID[tmp]}
           </c:if>
+             <c:if test="${empty tiquet.tipusTiquetID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.VERSIOPINBAL)}">
-          <td>
+        <td>
           ${tiquet.versioPinbal}
+             <c:if test="${empty tiquet.versioPinbal}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.DATAINICI)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${tiquet.dataInici}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${tiquet.dataInici}" />
+             <c:if test="${empty tiquet.dataInici}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.DATAINCIDENCIA)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${tiquet.dataIncidencia}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${tiquet.dataIncidencia}" />
+             <c:if test="${empty tiquet.dataIncidencia}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.SOLUCIONATPER)}">
-          <td>
+        <td>
           ${tiquet.solucionatPer}
+             <c:if test="${empty tiquet.solucionatPer}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.DATAFI)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${tiquet.datafi}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${tiquet.datafi}" />
+             <c:if test="${empty tiquet.datafi}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.NOTES)}">
-          <td>
+        <td>
           ${tiquet.notes}
+             <c:if test="${empty tiquet.notes}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.ENTORN)}">
-          <td>
+        <td>
           <c:set var="tmp">${tiquet.entorn}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForEntorn[tmp]}
           </c:if>
+             <c:if test="${empty tiquet.entorn}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.ADJUNT1ID)}">
-          <td>
+        <td>
             <c:if test="${not empty tiquet.adjunt1}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(tiquet.adjunt1)}"/>">${tiquet.adjunt1.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty tiquet.adjunt1}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TiquetFields.ADJUNT2ID)}">
-          <td>
+        <td>
             <c:if test="${not empty tiquet.adjunt2}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(tiquet.adjunt2)}"/>">${tiquet.adjunt2.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty tiquet.adjunt2}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
 
 

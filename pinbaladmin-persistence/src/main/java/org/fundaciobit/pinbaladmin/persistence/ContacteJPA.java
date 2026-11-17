@@ -187,6 +187,71 @@ public class ContacteJPA implements Contacte {
         return __result;
     }
 
+// EXP  Field:contacteauditoriaid | Table: pad_mod_solicitud | Type: 0  
+
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "contacteAuditoriaID")
+    private Set<ModificacioSolicitudJPA> modificacioSolicitud_contacteauditoriaids = new HashSet<ModificacioSolicitudJPA>(0);
+    public  Set<ModificacioSolicitudJPA> getModificacioSolicitud_contacteauditoriaids() {
+    return this.modificacioSolicitud_contacteauditoriaids;
+  }
+
+    public void setModificacioSolicitud_contacteauditoriaids(Set<ModificacioSolicitudJPA> modificacioSolicitud_contacteauditoriaids) {
+      this.modificacioSolicitud_contacteauditoriaids = modificacioSolicitud_contacteauditoriaids;
+    }
+
+
+// EXP  Field:contactegestautid | Table: pad_mod_solicitud | Type: 0  
+
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "contacteGestAutID")
+    private Set<ModificacioSolicitudJPA> modificacioSolicitud_contactegestautids = new HashSet<ModificacioSolicitudJPA>(0);
+    public  Set<ModificacioSolicitudJPA> getModificacioSolicitud_contactegestautids() {
+    return this.modificacioSolicitud_contactegestautids;
+  }
+
+    public void setModificacioSolicitud_contactegestautids(Set<ModificacioSolicitudJPA> modificacioSolicitud_contactegestautids) {
+      this.modificacioSolicitud_contactegestautids = modificacioSolicitud_contactegestautids;
+    }
+
+
+// EXP  Field:contactesolicitantid | Table: pad_mod_solicitud | Type: 0  
+
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "contacteSolicitantID")
+    private Set<ModificacioSolicitudJPA> modificacioSolicitud_contactesolicitantids = new HashSet<ModificacioSolicitudJPA>(0);
+    public  Set<ModificacioSolicitudJPA> getModificacioSolicitud_contactesolicitantids() {
+    return this.modificacioSolicitud_contactesolicitantids;
+  }
+
+    public void setModificacioSolicitud_contactesolicitantids(Set<ModificacioSolicitudJPA> modificacioSolicitud_contactesolicitantids) {
+      this.modificacioSolicitud_contactesolicitantids = modificacioSolicitud_contactesolicitantids;
+    }
+
+
+// EXP  Field:contactetecnicid | Table: pad_mod_solicitud | Type: 0  
+
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "contacteTecnicID")
+    private Set<ModificacioSolicitudJPA> modificacioSolicitud_contactetecnicids = new HashSet<ModificacioSolicitudJPA>(0);
+    public  Set<ModificacioSolicitudJPA> getModificacioSolicitud_contactetecnicids() {
+    return this.modificacioSolicitud_contactetecnicids;
+  }
+
+    public void setModificacioSolicitud_contactetecnicids(Set<ModificacioSolicitudJPA> modificacioSolicitud_contactetecnicids) {
+      this.modificacioSolicitud_contactetecnicids = modificacioSolicitud_contactetecnicids;
+    }
+
+
+// EXP  Field:contactetitularid | Table: pad_mod_solicitud | Type: 0  
+
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "contacteTitularID")
+    private Set<ModificacioSolicitudJPA> modificacioSolicitud_contactetitularids = new HashSet<ModificacioSolicitudJPA>(0);
+    public  Set<ModificacioSolicitudJPA> getModificacioSolicitud_contactetitularids() {
+    return this.modificacioSolicitud_contactetitularids;
+  }
+
+    public void setModificacioSolicitud_contactetitularids(Set<ModificacioSolicitudJPA> modificacioSolicitud_contactetitularids) {
+      this.modificacioSolicitud_contactetitularids = modificacioSolicitud_contactetitularids;
+    }
+
+
 // EXP  Field:contacteauditoriaid | Table: pad_solicitud | Type: 0  
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "contacteAuditoriaID")
@@ -322,6 +387,22 @@ public class ContacteJPA implements Contacte {
     __tmp = toJPA(__jpa);
     __alreadyCopied.put(__jpa, __tmp);
     // Copia de beans complexes (EXP)
+    if(!"ModificacioSolicitudJPA".equals(origenJPA) 
+       && ( !org.fundaciobit.genapp.common.utils.Utils.isEmpty(__jpa.modificacioSolicitud_contacteauditoriaids) || org.hibernate.Hibernate.isInitialized(__jpa.getModificacioSolicitud_contacteauditoriaids())) ) {
+      __tmp.setModificacioSolicitud_contacteauditoriaids(ModificacioSolicitudJPA.copyJPA(__jpa.getModificacioSolicitud_contacteauditoriaids(), __alreadyCopied,"ContacteJPA"));
+    }
+    if(!"ModificacioSolicitudJPA".equals(origenJPA) 
+       && ( !org.fundaciobit.genapp.common.utils.Utils.isEmpty(__jpa.modificacioSolicitud_contactegestautids) || org.hibernate.Hibernate.isInitialized(__jpa.getModificacioSolicitud_contactegestautids())) ) {
+      __tmp.setModificacioSolicitud_contactegestautids(ModificacioSolicitudJPA.copyJPA(__jpa.getModificacioSolicitud_contactegestautids(), __alreadyCopied,"ContacteJPA"));
+    }
+    if(!"ModificacioSolicitudJPA".equals(origenJPA) 
+       && ( !org.fundaciobit.genapp.common.utils.Utils.isEmpty(__jpa.modificacioSolicitud_contactetecnicids) || org.hibernate.Hibernate.isInitialized(__jpa.getModificacioSolicitud_contactetecnicids())) ) {
+      __tmp.setModificacioSolicitud_contactetecnicids(ModificacioSolicitudJPA.copyJPA(__jpa.getModificacioSolicitud_contactetecnicids(), __alreadyCopied,"ContacteJPA"));
+    }
+    if(!"ModificacioSolicitudJPA".equals(origenJPA) 
+       && ( !org.fundaciobit.genapp.common.utils.Utils.isEmpty(__jpa.modificacioSolicitud_contactesolicitantids) || org.hibernate.Hibernate.isInitialized(__jpa.getModificacioSolicitud_contactesolicitantids())) ) {
+      __tmp.setModificacioSolicitud_contactesolicitantids(ModificacioSolicitudJPA.copyJPA(__jpa.getModificacioSolicitud_contactesolicitantids(), __alreadyCopied,"ContacteJPA"));
+    }
     if(!"SolicitudJPA".equals(origenJPA) 
        && ( !org.fundaciobit.genapp.common.utils.Utils.isEmpty(__jpa.solicitud_contactesolicitantids) || org.hibernate.Hibernate.isInitialized(__jpa.getSolicitud_contactesolicitantids())) ) {
       __tmp.setSolicitud_contactesolicitantids(SolicitudJPA.copyJPA(__jpa.getSolicitud_contactesolicitantids(), __alreadyCopied,"ContacteJPA"));
@@ -333,6 +414,10 @@ public class ContacteJPA implements Contacte {
     if(!"SolicitudJPA".equals(origenJPA) 
        && ( !org.fundaciobit.genapp.common.utils.Utils.isEmpty(__jpa.solicitud_contacteresponsableids) || org.hibernate.Hibernate.isInitialized(__jpa.getSolicitud_contacteresponsableids())) ) {
       __tmp.setSolicitud_contacteresponsableids(SolicitudJPA.copyJPA(__jpa.getSolicitud_contacteresponsableids(), __alreadyCopied,"ContacteJPA"));
+    }
+    if(!"ModificacioSolicitudJPA".equals(origenJPA) 
+       && ( !org.fundaciobit.genapp.common.utils.Utils.isEmpty(__jpa.modificacioSolicitud_contactetitularids) || org.hibernate.Hibernate.isInitialized(__jpa.getModificacioSolicitud_contactetitularids())) ) {
+      __tmp.setModificacioSolicitud_contactetitularids(ModificacioSolicitudJPA.copyJPA(__jpa.getModificacioSolicitud_contactetitularids(), __alreadyCopied,"ContacteJPA"));
     }
     if(!"SolicitudJPA".equals(origenJPA) 
        && ( !org.fundaciobit.genapp.common.utils.Utils.isEmpty(__jpa.solicitud_contactegestautids) || org.hibernate.Hibernate.isInitialized(__jpa.getSolicitud_contactegestautids())) ) {

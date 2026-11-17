@@ -25,67 +25,105 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitHProcFields.PROCID)}">
-          <td>
+        <td>
           ${tramitHProc.procid}
+             <c:if test="${empty tramitHProc.procid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitHProcFields.TRAMITID)}">
-          <td>
+        <td>
           <c:set var="tmp">${tramitHProc.tramitid}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfTramitAPersAutForTramitid[tmp]}
           </c:if>
+             <c:if test="${empty tramitHProc.tramitid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitHProcFields.NOM)}">
-          <td>
+        <td>
           ${tramitHProc.nom}
+             <c:if test="${empty tramitHProc.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitHProcFields.CODI)}">
-          <td>
+        <td>
           ${tramitHProc.codi}
+             <c:if test="${empty tramitHProc.codi}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitHProcFields.TIPUS)}">
-          <td>
+        <td>
           <c:set var="tmp">${tramitHProc.tipus}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForTipus[tmp]}
           </c:if>
+             <c:if test="${empty tramitHProc.tipus}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitHProcFields.CADUCITAT)}">
-          <td>
-            <img height="18" width="18" src="<c:url value="/img/icn_alert_${tramitHProc.caducitat?'success':'error'}.png"/>">
+        <td>
+            <img height="18" width="18" src="<c:url value="/img/icn_alert_${tramitHProc.caducitat?'success':'error'}.png"/>" alt="${tramitHProc.caducitat}" >
+             <c:if test="${empty tramitHProc.caducitat}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitHProcFields.CADUCITATDATA)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${tramitHProc.caducitatdata}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${tramitHProc.caducitatdata}" />
+             <c:if test="${empty tramitHProc.caducitatdata}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitHProcFields.DESCRIPCIO)}">
-          <td>
+        <td>
           ${tramitHProc.descripcio}
+             <c:if test="${empty tramitHProc.descripcio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitHProcFields.PETICIONSALDIA)}">
-          <td>
+        <td>
           ${tramitHProc.peticionsaldia}
+             <c:if test="${empty tramitHProc.peticionsaldia}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitHProcFields.PETICIONSALMES)}">
-          <td>
+        <td>
           ${tramitHProc.peticionsalmes}
+             <c:if test="${empty tramitHProc.peticionsalmes}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitHProcFields.PERIODICO)}">
-          <td>
-            <img height="18" width="18" src="<c:url value="/img/icn_alert_${tramitHProc.periodico?'success':'error'}.png"/>">
+        <td>
+            <img height="18" width="18" src="<c:url value="/img/icn_alert_${tramitHProc.periodico?'success':'error'}.png"/>" alt="${tramitHProc.periodico}" >
+             <c:if test="${empty tramitHProc.periodico}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitHProcFields.AUTOMATIZADO)}">
-          <td>
-            <img height="18" width="18" src="<c:url value="/img/icn_alert_${tramitHProc.automatizado?'success':'error'}.png"/>">
+        <td>
+            <img height="18" width="18" src="<c:url value="/img/icn_alert_${tramitHProc.automatizado?'success':'error'}.png"/>" alt="${tramitHProc.automatizado}" >
+             <c:if test="${empty tramitHProc.automatizado}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

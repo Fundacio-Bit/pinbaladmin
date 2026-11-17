@@ -25,21 +25,30 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DepartamentFields.DEPARTAMENTID)}">
-          <td>
+        <td>
           ${departament.departamentID}
+             <c:if test="${empty departament.departamentID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DepartamentFields.NOM)}">
-          <td>
+        <td>
           ${departament.nom}
+             <c:if test="${empty departament.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DepartamentFields.AREAID)}">
-          <td>
+        <td>
           <c:set var="tmp">${departament.areaID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfAreaForAreaID[tmp]}
           </c:if>
+             <c:if test="${empty departament.areaID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

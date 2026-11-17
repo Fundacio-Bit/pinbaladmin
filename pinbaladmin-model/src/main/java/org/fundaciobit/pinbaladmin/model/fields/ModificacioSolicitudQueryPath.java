@@ -103,6 +103,26 @@ public class ModificacioSolicitudQueryPath extends org.fundaciobit.genapp.common
     return new BooleanField(getQueryPath(), ModificacioSolicitudFields.ESMENA);
   }
 
+  public LongField CONTACTETITULARID() {
+    return new LongField(getQueryPath(), ModificacioSolicitudFields.CONTACTETITULARID);
+  }
+
+  public LongField CONTACTESOLICITANTID() {
+    return new LongField(getQueryPath(), ModificacioSolicitudFields.CONTACTESOLICITANTID);
+  }
+
+  public LongField CONTACTEGESTAUTID() {
+    return new LongField(getQueryPath(), ModificacioSolicitudFields.CONTACTEGESTAUTID);
+  }
+
+  public LongField CONTACTEAUDITORIAID() {
+    return new LongField(getQueryPath(), ModificacioSolicitudFields.CONTACTEAUDITORIAID);
+  }
+
+  public LongField CONTACTETECNICID() {
+    return new LongField(getQueryPath(), ModificacioSolicitudFields.CONTACTETECNICID);
+  }
+
 
 
   @Override
@@ -146,6 +166,46 @@ public class ModificacioSolicitudQueryPath extends org.fundaciobit.genapp.common
     return new FitxerQueryPath(new QueryPath() {
       public String getQueryPath() {
           return ModificacioSolicitudQueryPath.this.getQueryPath() + "doCconsentiment" + ".";
+      }
+    });
+  }
+
+  public ContacteQueryPath CONTACTETITULAR() {
+    return new ContacteQueryPath(new QueryPath() {
+      public String getQueryPath() {
+          return ModificacioSolicitudQueryPath.this.getQueryPath() + "contacteTitular" + ".";
+      }
+    });
+  }
+
+  public ContacteQueryPath CONTACTESOLICITANT() {
+    return new ContacteQueryPath(new QueryPath() {
+      public String getQueryPath() {
+          return ModificacioSolicitudQueryPath.this.getQueryPath() + "contacteSolicitant" + ".";
+      }
+    });
+  }
+
+  public ContacteQueryPath CONTACTEGESTAUT() {
+    return new ContacteQueryPath(new QueryPath() {
+      public String getQueryPath() {
+          return ModificacioSolicitudQueryPath.this.getQueryPath() + "contacteGestAut" + ".";
+      }
+    });
+  }
+
+  public ContacteQueryPath CONTACTEAUDITORIA() {
+    return new ContacteQueryPath(new QueryPath() {
+      public String getQueryPath() {
+          return ModificacioSolicitudQueryPath.this.getQueryPath() + "contacteAuditoria" + ".";
+      }
+    });
+  }
+
+  public ContacteQueryPath CONTACTETECNIC() {
+    return new ContacteQueryPath(new QueryPath() {
+      public String getQueryPath() {
+          return ModificacioSolicitudQueryPath.this.getQueryPath() + "contacteTecnic" + ".";
       }
     });
   }

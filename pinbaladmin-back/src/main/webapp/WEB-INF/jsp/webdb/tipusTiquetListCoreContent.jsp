@@ -25,13 +25,19 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TipusTiquetFields.TIPUSTIQUETID)}">
-          <td>
+        <td>
           ${tipusTiquet.tipusTiquetID}
+             <c:if test="${empty tipusTiquet.tipusTiquetID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TipusTiquetFields.NOM)}">
-          <td>
+        <td>
           ${tipusTiquet.nom}
+             <c:if test="${empty tipusTiquet.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

@@ -25,32 +25,44 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitBDadesSoliFields.DADESSOLIID)}">
-          <td>
+        <td>
           ${tramitBDadesSoli.dadessoliid}
+             <c:if test="${empty tramitBDadesSoli.dadessoliid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitBDadesSoliFields.TRAMITID)}">
-          <td>
+        <td>
           <c:set var="tmp">${tramitBDadesSoli.tramitid}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfTramitAPersAutForTramitid[tmp]}
           </c:if>
+             <c:if test="${empty tramitBDadesSoli.tramitid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitBDadesSoliFields.TIPUSSOLICITUD)}">
-          <td>
+        <td>
           <c:set var="tmp">${tramitBDadesSoli.tipussolicitud}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForTipussolicitud[tmp]}
           </c:if>
+             <c:if test="${empty tramitBDadesSoli.tipussolicitud}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitBDadesSoliFields.ENTORN)}">
-          <td>
+        <td>
           <c:set var="tmp">${tramitBDadesSoli.entorn}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForEntorn[tmp]}
           </c:if>
+             <c:if test="${empty tramitBDadesSoli.entorn}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

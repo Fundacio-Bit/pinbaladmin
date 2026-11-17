@@ -6,9 +6,7 @@
 
         <c:forEach var="__entry" items="${__theFilterForm.additionalFields}">
         <c:if test="${ __entry.key < 0 && ((empty __entry.value.searchBy)? true : !gen:contains(__theFilterForm.hiddenFields, __entry.value.searchBy)) && ((empty __entry.value.groupBy )? true : !gen:contains(__theFilterForm.hiddenFields, __entry.value.groupBy ))}">
-        <th>
-        ${pad:getSortIconsAdditionalField(__theFilterForm,__entry.value)}
-        </th>
+        <th>${pad:getSortIconsAdditionalField(__theFilterForm,__entry.value)}</th>
         </c:if>
         </c:forEach>
 
@@ -81,13 +79,26 @@
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSolicitudFields.ESMENA)}">
         <th>${pad:getSortIcons(__theFilterForm,ModificacioSolicitudFields.ESMENA)}</th>
         </c:if>
+        <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSolicitudFields.CONTACTETITULARID)}">
+        <th>${pad:getSortIcons(__theFilterForm,ModificacioSolicitudFields.CONTACTETITULARID)}</th>
+        </c:if>
+        <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSolicitudFields.CONTACTESOLICITANTID)}">
+        <th>${pad:getSortIcons(__theFilterForm,ModificacioSolicitudFields.CONTACTESOLICITANTID)}</th>
+        </c:if>
+        <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSolicitudFields.CONTACTEGESTAUTID)}">
+        <th>${pad:getSortIcons(__theFilterForm,ModificacioSolicitudFields.CONTACTEGESTAUTID)}</th>
+        </c:if>
+        <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSolicitudFields.CONTACTEAUDITORIAID)}">
+        <th>${pad:getSortIcons(__theFilterForm,ModificacioSolicitudFields.CONTACTEAUDITORIAID)}</th>
+        </c:if>
+        <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSolicitudFields.CONTACTETECNICID)}">
+        <th>${pad:getSortIcons(__theFilterForm,ModificacioSolicitudFields.CONTACTETECNICID)}</th>
+        </c:if>
 
 
         <c:forEach var="__entry" items="${__theFilterForm.additionalFields}">
         <c:if test="${ __entry.key >=0 && ((empty __entry.value.searchBy)? true : !gen:contains(__theFilterForm.hiddenFields, __entry.value.searchBy)) && ((empty __entry.value.groupBy )? true : !gen:contains(__theFilterForm.hiddenFields, __entry.value.groupBy ))}">
-        <th>
-        ${pad:getSortIconsAdditionalField(__theFilterForm,__entry.value)}
-        </th>
+        <th>${pad:getSortIconsAdditionalField(__theFilterForm,__entry.value)}</th>
         </c:if>
         </c:forEach>
 

@@ -23,7 +23,12 @@ import javax.persistence.Id;
         @Index(name="pad_mod_solicitud_pk_i", columnList = "modsoliid"),
         @Index(name="pad_modsoli_solicitudid_fk_i", columnList = "solicitudid"),
         @Index(name="pad_mod_solicitud_organid_fk_i", columnList = "organid"),
-        @Index(name="pad_modsoli_docconsent_fk_i", columnList = "docconsentiment")})
+        @Index(name="pad_modsoli_docconsent_fk_i", columnList = "docconsentiment"),
+        @Index(name="pad_modsoli_titularid_fk_i", columnList = "contactetitularid"),
+        @Index(name="pad_modsoli_solicitantid_fk_i", columnList = "contactesolicitantid"),
+        @Index(name="pad_modsoli_gestautid_fk_i", columnList = "contactegestautid"),
+        @Index(name="pad_modsoli_auditoriaid_fk_i", columnList = "contacteauditoriaid"),
+        @Index(name="pad_modsoli_tecnicid_fk_i", columnList = "contactetecnicid")})
 @SequenceGenerator(name="MODIFICACIOSOLICITUD_SEQ", sequenceName="pad_mod_solicitud_seq", allocationSize=1, initialValue=1000)
 @javax.xml.bind.annotation.XmlRootElement
 public class ModificacioSolicitudJPA implements ModificacioSolicitud {
@@ -99,6 +104,21 @@ public class ModificacioSolicitudJPA implements ModificacioSolicitud {
     @Column(name="esmena",nullable = false,length = 1)
     boolean esmena;
 
+    @Column(name="contactetitularid",length = 19)
+    java.lang.Long contacteTitularID;
+
+    @Column(name="contactesolicitantid",length = 19)
+    java.lang.Long contacteSolicitantID;
+
+    @Column(name="contactegestautid",length = 19)
+    java.lang.Long contacteGestAutID;
+
+    @Column(name="contacteauditoriaid",length = 19)
+    java.lang.Long contacteAuditoriaID;
+
+    @Column(name="contactetecnicid",length = 19)
+    java.lang.Long contacteTecnicID;
+
 
 
   /** Constructor Buit */
@@ -106,7 +126,7 @@ public class ModificacioSolicitudJPA implements ModificacioSolicitud {
   }
 
   /** Constructor amb tots els camps  */
-  public ModificacioSolicitudJPA(long modsoliID , long solicitudID , java.lang.String procedimentCodi , java.lang.String procedimentNom , java.lang.String codiSiaNou , java.lang.Long estatID , java.sql.Timestamp dataInici , java.sql.Timestamp dataFi , java.lang.String procedimentTipus , java.lang.String notes , java.lang.Long organID , java.lang.String responsableProcNom , java.lang.String responsableProceMail , java.lang.String consentiment , java.lang.Long doCconsentimentID , java.lang.String solicitantNom , java.lang.String solicitantNif , java.lang.String solicitantMail , java.lang.String solicitantUsername , java.lang.Long estatModificacio , java.lang.String contactenom , java.lang.String contactemail , boolean esmena) {
+  public ModificacioSolicitudJPA(long modsoliID , long solicitudID , java.lang.String procedimentCodi , java.lang.String procedimentNom , java.lang.String codiSiaNou , java.lang.Long estatID , java.sql.Timestamp dataInici , java.sql.Timestamp dataFi , java.lang.String procedimentTipus , java.lang.String notes , java.lang.Long organID , java.lang.String responsableProcNom , java.lang.String responsableProceMail , java.lang.String consentiment , java.lang.Long doCconsentimentID , java.lang.String solicitantNom , java.lang.String solicitantNif , java.lang.String solicitantMail , java.lang.String solicitantUsername , java.lang.Long estatModificacio , java.lang.String contactenom , java.lang.String contactemail , boolean esmena , java.lang.Long contacteTitularID , java.lang.Long contacteSolicitantID , java.lang.Long contacteGestAutID , java.lang.Long contacteAuditoriaID , java.lang.Long contacteTecnicID) {
     this.modsoliID=modsoliID;
     this.solicitudID=solicitudID;
     this.procedimentCodi=procedimentCodi;
@@ -130,9 +150,14 @@ public class ModificacioSolicitudJPA implements ModificacioSolicitud {
     this.contactenom=contactenom;
     this.contactemail=contactemail;
     this.esmena=esmena;
+    this.contacteTitularID=contacteTitularID;
+    this.contacteSolicitantID=contacteSolicitantID;
+    this.contacteGestAutID=contacteGestAutID;
+    this.contacteAuditoriaID=contacteAuditoriaID;
+    this.contacteTecnicID=contacteTecnicID;
 }
   /** Constructor sense valors autoincrementals */
-  public ModificacioSolicitudJPA(long solicitudID , java.lang.String procedimentCodi , java.lang.String procedimentNom , java.lang.String codiSiaNou , java.lang.Long estatID , java.sql.Timestamp dataInici , java.sql.Timestamp dataFi , java.lang.String procedimentTipus , java.lang.String notes , java.lang.Long organID , java.lang.String responsableProcNom , java.lang.String responsableProceMail , java.lang.String consentiment , java.lang.Long doCconsentimentID , java.lang.String solicitantNom , java.lang.String solicitantNif , java.lang.String solicitantMail , java.lang.String solicitantUsername , java.lang.Long estatModificacio , java.lang.String contactenom , java.lang.String contactemail , boolean esmena) {
+  public ModificacioSolicitudJPA(long solicitudID , java.lang.String procedimentCodi , java.lang.String procedimentNom , java.lang.String codiSiaNou , java.lang.Long estatID , java.sql.Timestamp dataInici , java.sql.Timestamp dataFi , java.lang.String procedimentTipus , java.lang.String notes , java.lang.Long organID , java.lang.String responsableProcNom , java.lang.String responsableProceMail , java.lang.String consentiment , java.lang.Long doCconsentimentID , java.lang.String solicitantNom , java.lang.String solicitantNif , java.lang.String solicitantMail , java.lang.String solicitantUsername , java.lang.Long estatModificacio , java.lang.String contactenom , java.lang.String contactemail , boolean esmena , java.lang.Long contacteTitularID , java.lang.Long contacteSolicitantID , java.lang.Long contacteGestAutID , java.lang.Long contacteAuditoriaID , java.lang.Long contacteTecnicID) {
     this.solicitudID=solicitudID;
     this.procedimentCodi=procedimentCodi;
     this.procedimentNom=procedimentNom;
@@ -155,6 +180,11 @@ public class ModificacioSolicitudJPA implements ModificacioSolicitud {
     this.contactenom=contactenom;
     this.contactemail=contactemail;
     this.esmena=esmena;
+    this.contacteTitularID=contacteTitularID;
+    this.contacteSolicitantID=contacteSolicitantID;
+    this.contacteGestAutID=contacteGestAutID;
+    this.contacteAuditoriaID=contacteAuditoriaID;
+    this.contacteTecnicID=contacteTecnicID;
 }
   /** Constructor dels valors Not Null */
   public ModificacioSolicitudJPA(long modsoliID , long solicitudID , boolean esmena) {
@@ -186,6 +216,11 @@ public class ModificacioSolicitudJPA implements ModificacioSolicitud {
     this.setContactenom(__bean.getContactenom());
     this.setContactemail(__bean.getContactemail());
     this.setEsmena(__bean.isEsmena());
+    this.setContacteTitularID(__bean.getContacteTitularID());
+    this.setContacteSolicitantID(__bean.getContacteSolicitantID());
+    this.setContacteGestAutID(__bean.getContacteGestAutID());
+    this.setContacteAuditoriaID(__bean.getContacteAuditoriaID());
+    this.setContacteTecnicID(__bean.getContacteTecnicID());
     // Fitxer
     this.setDoCconsentiment(FitxerJPA.toJPA(__bean.getDoCconsentiment()));
 	}
@@ -351,6 +386,41 @@ public class ModificacioSolicitudJPA implements ModificacioSolicitud {
 		this.esmena = _esmena_;
 	};
 
+	public java.lang.Long getContacteTitularID() {
+		return(contacteTitularID);
+	};
+	public void setContacteTitularID(java.lang.Long _contacteTitularID_) {
+		this.contacteTitularID = _contacteTitularID_;
+	};
+
+	public java.lang.Long getContacteSolicitantID() {
+		return(contacteSolicitantID);
+	};
+	public void setContacteSolicitantID(java.lang.Long _contacteSolicitantID_) {
+		this.contacteSolicitantID = _contacteSolicitantID_;
+	};
+
+	public java.lang.Long getContacteGestAutID() {
+		return(contacteGestAutID);
+	};
+	public void setContacteGestAutID(java.lang.Long _contacteGestAutID_) {
+		this.contacteGestAutID = _contacteGestAutID_;
+	};
+
+	public java.lang.Long getContacteAuditoriaID() {
+		return(contacteAuditoriaID);
+	};
+	public void setContacteAuditoriaID(java.lang.Long _contacteAuditoriaID_) {
+		this.contacteAuditoriaID = _contacteAuditoriaID_;
+	};
+
+	public java.lang.Long getContacteTecnicID() {
+		return(contacteTecnicID);
+	};
+	public void setContacteTecnicID(java.lang.Long _contacteTecnicID_) {
+		this.contacteTecnicID = _contacteTecnicID_;
+	};
+
 
 
     @Override
@@ -421,6 +491,76 @@ public class ModificacioSolicitudJPA implements ModificacioSolicitud {
     this.doCconsentiment = doCconsentiment;
   }
 
+// IMP Field:contacteid | Table: pad_contacte | Type: 1  
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "contactetitularid", referencedColumnName ="ContacteID", nullable = true, insertable=false, updatable=false, foreignKey=@ForeignKey(name="pad_modsoli_cte_tit_fk"))
+    private ContacteJPA contacteTitular;
+
+    public ContacteJPA getContacteTitular() {
+    return this.contacteTitular;
+  }
+
+    public  void setContacteTitular(ContacteJPA contacteTitular) {
+    this.contacteTitular = contacteTitular;
+  }
+
+// IMP Field:contacteid | Table: pad_contacte | Type: 1  
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "contactesolicitantid", referencedColumnName ="ContacteID", nullable = true, insertable=false, updatable=false, foreignKey=@ForeignKey(name="pad_modsoli_cte_solic_fk"))
+    private ContacteJPA contacteSolicitant;
+
+    public ContacteJPA getContacteSolicitant() {
+    return this.contacteSolicitant;
+  }
+
+    public  void setContacteSolicitant(ContacteJPA contacteSolicitant) {
+    this.contacteSolicitant = contacteSolicitant;
+  }
+
+// IMP Field:contacteid | Table: pad_contacte | Type: 1  
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "contactegestautid", referencedColumnName ="ContacteID", nullable = true, insertable=false, updatable=false, foreignKey=@ForeignKey(name="pad_modsoli_cte_gestaut_fk"))
+    private ContacteJPA contacteGestAut;
+
+    public ContacteJPA getContacteGestAut() {
+    return this.contacteGestAut;
+  }
+
+    public  void setContacteGestAut(ContacteJPA contacteGestAut) {
+    this.contacteGestAut = contacteGestAut;
+  }
+
+// IMP Field:contacteid | Table: pad_contacte | Type: 1  
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "contacteauditoriaid", referencedColumnName ="ContacteID", nullable = true, insertable=false, updatable=false, foreignKey=@ForeignKey(name="pad_modsoli_cte_audit_fk"))
+    private ContacteJPA contacteAuditoria;
+
+    public ContacteJPA getContacteAuditoria() {
+    return this.contacteAuditoria;
+  }
+
+    public  void setContacteAuditoria(ContacteJPA contacteAuditoria) {
+    this.contacteAuditoria = contacteAuditoria;
+  }
+
+// IMP Field:contacteid | Table: pad_contacte | Type: 1  
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "contactetecnicid", referencedColumnName ="ContacteID", nullable = true, insertable=false, updatable=false, foreignKey=@ForeignKey(name="pad_modsoli_cte_tecnic_fk"))
+    private ContacteJPA contacteTecnic;
+
+    public ContacteJPA getContacteTecnic() {
+    return this.contacteTecnic;
+  }
+
+    public  void setContacteTecnic(ContacteJPA contacteTecnic) {
+    this.contacteTecnic = contacteTecnic;
+  }
+
 
  // ---------------  STATIC METHODS ------------------
   public static ModificacioSolicitudJPA toJPA(ModificacioSolicitud __bean) {
@@ -449,6 +589,11 @@ public class ModificacioSolicitudJPA implements ModificacioSolicitud {
     __tmp.setContactenom(__bean.getContactenom());
     __tmp.setContactemail(__bean.getContactemail());
     __tmp.setEsmena(__bean.isEsmena());
+    __tmp.setContacteTitularID(__bean.getContacteTitularID());
+    __tmp.setContacteSolicitantID(__bean.getContacteSolicitantID());
+    __tmp.setContacteGestAutID(__bean.getContacteGestAutID());
+    __tmp.setContacteAuditoriaID(__bean.getContacteAuditoriaID());
+    __tmp.setContacteTecnicID(__bean.getContacteTecnicID());
     // Fitxer
     __tmp.setDoCconsentiment(FitxerJPA.toJPA(__bean.getDoCconsentiment()));
 		return __tmp;
@@ -488,6 +633,26 @@ public class ModificacioSolicitudJPA implements ModificacioSolicitud {
     if(!"SolicitudJPA".equals(origenJPA) && 
        (!org.fundaciobit.genapp.common.utils.Utils.isEmpty(__jpa.solicitud) || org.hibernate.Hibernate.isInitialized(__jpa.getSolicitud()) ) ) {
       __tmp.setSolicitud(SolicitudJPA.copyJPA(__jpa.getSolicitud(), __alreadyCopied,"ModificacioSolicitudJPA"));
+    }
+    if(!"ContacteJPA".equals(origenJPA) && 
+       (!org.fundaciobit.genapp.common.utils.Utils.isEmpty(__jpa.contacteTecnic) || org.hibernate.Hibernate.isInitialized(__jpa.getContacteTecnic()) ) ) {
+      __tmp.setContacteTecnic(ContacteJPA.copyJPA(__jpa.getContacteTecnic(), __alreadyCopied,"ModificacioSolicitudJPA"));
+    }
+    if(!"ContacteJPA".equals(origenJPA) && 
+       (!org.fundaciobit.genapp.common.utils.Utils.isEmpty(__jpa.contacteSolicitant) || org.hibernate.Hibernate.isInitialized(__jpa.getContacteSolicitant()) ) ) {
+      __tmp.setContacteSolicitant(ContacteJPA.copyJPA(__jpa.getContacteSolicitant(), __alreadyCopied,"ModificacioSolicitudJPA"));
+    }
+    if(!"ContacteJPA".equals(origenJPA) && 
+       (!org.fundaciobit.genapp.common.utils.Utils.isEmpty(__jpa.contacteAuditoria) || org.hibernate.Hibernate.isInitialized(__jpa.getContacteAuditoria()) ) ) {
+      __tmp.setContacteAuditoria(ContacteJPA.copyJPA(__jpa.getContacteAuditoria(), __alreadyCopied,"ModificacioSolicitudJPA"));
+    }
+    if(!"ContacteJPA".equals(origenJPA) && 
+       (!org.fundaciobit.genapp.common.utils.Utils.isEmpty(__jpa.contacteGestAut) || org.hibernate.Hibernate.isInitialized(__jpa.getContacteGestAut()) ) ) {
+      __tmp.setContacteGestAut(ContacteJPA.copyJPA(__jpa.getContacteGestAut(), __alreadyCopied,"ModificacioSolicitudJPA"));
+    }
+    if(!"ContacteJPA".equals(origenJPA) && 
+       (!org.fundaciobit.genapp.common.utils.Utils.isEmpty(__jpa.contacteTitular) || org.hibernate.Hibernate.isInitialized(__jpa.getContacteTitular()) ) ) {
+      __tmp.setContacteTitular(ContacteJPA.copyJPA(__jpa.getContacteTitular(), __alreadyCopied,"ModificacioSolicitudJPA"));
     }
     if(!"OrganJPA".equals(origenJPA) && 
        (!org.fundaciobit.genapp.common.utils.Utils.isEmpty(__jpa.organ) || org.hibernate.Hibernate.isInitialized(__jpa.getOrgan()) ) ) {

@@ -25,48 +25,66 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitJConsentFields.CONSENTID)}">
-          <td>
+        <td>
           ${tramitJConsent.consentid}
+             <c:if test="${empty tramitJConsent.consentid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitJConsentFields.TRAMITID)}">
-          <td>
+        <td>
           <c:set var="tmp">${tramitJConsent.tramitid}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfTramitAPersAutForTramitid[tmp]}
           </c:if>
+             <c:if test="${empty tramitJConsent.tramitid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitJConsentFields.CONSENTIMENT)}">
-          <td>
+        <td>
           <c:set var="tmp">${tramitJConsent.consentiment}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForConsentiment[tmp]}
           </c:if>
+             <c:if test="${empty tramitJConsent.consentiment}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitJConsentFields.CONSENTIMENTADJUNT)}">
-          <td>
+        <td>
           <c:set var="tmp">${tramitJConsent.consentimentadjunt}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForConsentimentadjunt[tmp]}
           </c:if>
+             <c:if test="${empty tramitJConsent.consentimentadjunt}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitJConsentFields.URLCONSENTIMENT)}">
-          <td>
+        <td>
                        <c:if test="${ not empty tramitJConsent.urlconsentiment}">
                <a href="${tramitJConsent.urlconsentiment}" target="_blank">${tramitJConsent.urlconsentiment}</a>
              </c:if>
 
+             <c:if test="${empty tramitJConsent.urlconsentiment}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,TramitJConsentFields.ADJUNTID)}">
-          <td>
+        <td>
             <c:if test="${not empty tramitJConsent.adjunt}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(tramitJConsent.adjunt)}"/>">${tramitJConsent.adjunt.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty tramitJConsent.adjunt}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
 
 

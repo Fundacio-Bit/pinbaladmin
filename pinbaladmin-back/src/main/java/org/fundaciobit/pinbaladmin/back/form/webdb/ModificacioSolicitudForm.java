@@ -30,6 +30,11 @@ public class ModificacioSolicitudForm extends PinbalAdminBaseForm {
     this.listOfOrganForOrganID = __toClone.listOfOrganForOrganID;
     this.listOfValuesForConsentiment = __toClone.listOfValuesForConsentiment;
     this.listOfValuesForEstatModificacio = __toClone.listOfValuesForEstatModificacio;
+    this.listOfContacteForContacteTitularID = __toClone.listOfContacteForContacteTitularID;
+    this.listOfContacteForContacteSolicitantID = __toClone.listOfContacteForContacteSolicitantID;
+    this.listOfContacteForContacteGestAutID = __toClone.listOfContacteForContacteGestAutID;
+    this.listOfContacteForContacteAuditoriaID = __toClone.listOfContacteForContacteAuditoriaID;
+    this.listOfContacteForContacteTecnicID = __toClone.listOfContacteForContacteTecnicID;
   }
   
   public ModificacioSolicitudForm(ModificacioSolicitudJPA modificacioSolicitud, boolean nou) {
@@ -127,6 +132,66 @@ public class ModificacioSolicitudForm extends PinbalAdminBaseForm {
 
   public void setListOfValuesForEstatModificacio(List<StringKeyValue> listOfValuesForEstatModificacio) {
     this.listOfValuesForEstatModificacio = listOfValuesForEstatModificacio;
+  }
+
+
+
+  private List<StringKeyValue> listOfContacteForContacteTitularID;
+
+  public List<StringKeyValue> getListOfContacteForContacteTitularID() {
+    return this.listOfContacteForContacteTitularID;
+  }
+
+  public void setListOfContacteForContacteTitularID(List<StringKeyValue> listOfContacteForContacteTitularID) {
+    this.listOfContacteForContacteTitularID = listOfContacteForContacteTitularID;
+  }
+
+
+
+  private List<StringKeyValue> listOfContacteForContacteSolicitantID;
+
+  public List<StringKeyValue> getListOfContacteForContacteSolicitantID() {
+    return this.listOfContacteForContacteSolicitantID;
+  }
+
+  public void setListOfContacteForContacteSolicitantID(List<StringKeyValue> listOfContacteForContacteSolicitantID) {
+    this.listOfContacteForContacteSolicitantID = listOfContacteForContacteSolicitantID;
+  }
+
+
+
+  private List<StringKeyValue> listOfContacteForContacteGestAutID;
+
+  public List<StringKeyValue> getListOfContacteForContacteGestAutID() {
+    return this.listOfContacteForContacteGestAutID;
+  }
+
+  public void setListOfContacteForContacteGestAutID(List<StringKeyValue> listOfContacteForContacteGestAutID) {
+    this.listOfContacteForContacteGestAutID = listOfContacteForContacteGestAutID;
+  }
+
+
+
+  private List<StringKeyValue> listOfContacteForContacteAuditoriaID;
+
+  public List<StringKeyValue> getListOfContacteForContacteAuditoriaID() {
+    return this.listOfContacteForContacteAuditoriaID;
+  }
+
+  public void setListOfContacteForContacteAuditoriaID(List<StringKeyValue> listOfContacteForContacteAuditoriaID) {
+    this.listOfContacteForContacteAuditoriaID = listOfContacteForContacteAuditoriaID;
+  }
+
+
+
+  private List<StringKeyValue> listOfContacteForContacteTecnicID;
+
+  public List<StringKeyValue> getListOfContacteForContacteTecnicID() {
+    return this.listOfContacteForContacteTecnicID;
+  }
+
+  public void setListOfContacteForContacteTecnicID(List<StringKeyValue> listOfContacteForContacteTecnicID) {
+    this.listOfContacteForContacteTecnicID = listOfContacteForContacteTecnicID;
   }
 
 

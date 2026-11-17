@@ -25,31 +25,51 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EmailFields.EMAILID)}">
-          <td>
+        <td>
           ${email.emailID}
+             <c:if test="${empty email.emailID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EmailFields.DATAENVIAMENT)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${email.dataEnviament}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${email.dataEnviament}" />
+             <c:if test="${empty email.dataEnviament}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EmailFields.ENVIADOR)}">
-          <td>
+        <td>
           ${email.enviador}
+             <c:if test="${empty email.enviador}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EmailFields.DESTINATARIS)}">
-          <td>
+        <td>
           ${email.destinataris}
+             <c:if test="${empty email.destinataris}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EmailFields.SUBJECT)}">
-          <td>
+        <td>
           ${email.subject}
+             <c:if test="${empty email.subject}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EmailFields.MESSAGE)}">
-          <td>
+        <td>
           ${email.message}
+             <c:if test="${empty email.message}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

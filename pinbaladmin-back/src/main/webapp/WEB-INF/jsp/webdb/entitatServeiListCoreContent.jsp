@@ -25,23 +25,35 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EntitatServeiFields.ENTITATSERVEIID)}">
-          <td>
+        <td>
           ${entitatServei.entitatServeiID}
+             <c:if test="${empty entitatServei.entitatServeiID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EntitatServeiFields.NOM)}">
-          <td>
+        <td>
           ${entitatServei.nom}
+             <c:if test="${empty entitatServei.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EntitatServeiFields.DESCRIPCIO)}">
-          <td>
+        <td>
           ${entitatServei.descripcio}
+             <c:if test="${empty entitatServei.descripcio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EntitatServeiFields.BALEARS)}">
-          <td>
-            <img height="18" width="18" src="<c:url value="/img/icn_alert_${entitatServei.balears?'success':'error'}.png"/>">
+        <td>
+            <img height="18" width="18" src="<c:url value="/img/icn_alert_${entitatServei.balears?'success':'error'}.png"/>" alt="${entitatServei.balears}" >
+             <c:if test="${empty entitatServei.balears}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

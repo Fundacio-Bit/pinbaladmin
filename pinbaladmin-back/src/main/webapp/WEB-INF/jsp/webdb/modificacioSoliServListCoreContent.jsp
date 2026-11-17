@@ -25,81 +25,120 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSoliServFields.MODSOLISERVID)}">
-          <td>
+        <td>
           ${modificacioSoliServ.modsoliservid}
+             <c:if test="${empty modificacioSoliServ.modsoliservid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSoliServFields.SOLISERVID)}">
-          <td>
+        <td>
           <c:set var="tmp">${modificacioSoliServ.soliServID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfSolicitudServeiForSoliServID[tmp]}
           </c:if>
+             <c:if test="${empty modificacioSoliServ.soliServID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSoliServFields.MODSOLIID)}">
-          <td>
+        <td>
           <c:set var="tmp">${modificacioSoliServ.modSoliID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfModificacioSolicitudForModSoliID[tmp]}
           </c:if>
+             <c:if test="${empty modificacioSoliServ.modSoliID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSoliServFields.ESTAT)}">
-          <td>
+        <td>
           ${modificacioSoliServ.estat}
+             <c:if test="${empty modificacioSoliServ.estat}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSoliServFields.NORMA1)}">
-          <td>
+        <td>
           ${modificacioSoliServ.norma1}
+             <c:if test="${empty modificacioSoliServ.norma1}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSoliServFields.ARTICLES1)}">
-          <td>
+        <td>
           ${modificacioSoliServ.articles1}
+             <c:if test="${empty modificacioSoliServ.articles1}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSoliServFields.FITXERNORMA1ID)}">
-          <td>
+        <td>
             <c:if test="${not empty modificacioSoliServ.fitxerNorma1}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(modificacioSoliServ.fitxerNorma1)}"/>">${modificacioSoliServ.fitxerNorma1.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty modificacioSoliServ.fitxerNorma1}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSoliServFields.NORMA2)}">
-          <td>
+        <td>
           ${modificacioSoliServ.norma2}
+             <c:if test="${empty modificacioSoliServ.norma2}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSoliServFields.ARTICLES2)}">
-          <td>
+        <td>
           ${modificacioSoliServ.articles2}
+             <c:if test="${empty modificacioSoliServ.articles2}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSoliServFields.FITXERNORMA2ID)}">
-          <td>
+        <td>
             <c:if test="${not empty modificacioSoliServ.fitxerNorma2}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(modificacioSoliServ.fitxerNorma2)}"/>">${modificacioSoliServ.fitxerNorma2.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty modificacioSoliServ.fitxerNorma2}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSoliServFields.NORMA3)}">
-          <td>
+        <td>
           ${modificacioSoliServ.norma3}
+             <c:if test="${empty modificacioSoliServ.norma3}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSoliServFields.ARTICLES3)}">
-          <td>
+        <td>
           ${modificacioSoliServ.articles3}
+             <c:if test="${empty modificacioSoliServ.articles3}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ModificacioSoliServFields.FITXERNORMA3ID)}">
-          <td>
+        <td>
             <c:if test="${not empty modificacioSoliServ.fitxerNorma3}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(modificacioSoliServ.fitxerNorma3)}"/>">${modificacioSoliServ.fitxerNorma3.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty modificacioSoliServ.fitxerNorma3}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
 
 

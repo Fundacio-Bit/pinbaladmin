@@ -86,6 +86,10 @@ public class ModificacioSolicitudController
   @Autowired
   protected OrganRefList organRefList;
 
+  // References 
+  @Autowired
+  protected ContacteRefList contacteRefList;
+
   /**
    * Llistat de totes ModificacioSolicitud
    */
@@ -269,6 +273,56 @@ public class ModificacioSolicitudController
 
       fillValuesToGroupByItemsBoolean("genapp.checkbox", groupByItemsMap, ESMENA);
 
+    // Field contacteTitularID
+    {
+      _listSKV = getReferenceListForContacteTitularID(request, mav, filterForm, list, groupByItemsMap, null);
+      _tmp = Utils.listToMap(_listSKV);
+      filterForm.setMapOfContacteForContacteTitularID(_tmp);
+      if (filterForm.getGroupByFields().contains(CONTACTETITULARID)) {
+        fillValuesToGroupByItems(_tmp, groupByItemsMap, CONTACTETITULARID, false);
+      };
+    }
+
+    // Field contacteSolicitantID
+    {
+      _listSKV = getReferenceListForContacteSolicitantID(request, mav, filterForm, list, groupByItemsMap, null);
+      _tmp = Utils.listToMap(_listSKV);
+      filterForm.setMapOfContacteForContacteSolicitantID(_tmp);
+      if (filterForm.getGroupByFields().contains(CONTACTESOLICITANTID)) {
+        fillValuesToGroupByItems(_tmp, groupByItemsMap, CONTACTESOLICITANTID, false);
+      };
+    }
+
+    // Field contacteGestAutID
+    {
+      _listSKV = getReferenceListForContacteGestAutID(request, mav, filterForm, list, groupByItemsMap, null);
+      _tmp = Utils.listToMap(_listSKV);
+      filterForm.setMapOfContacteForContacteGestAutID(_tmp);
+      if (filterForm.getGroupByFields().contains(CONTACTEGESTAUTID)) {
+        fillValuesToGroupByItems(_tmp, groupByItemsMap, CONTACTEGESTAUTID, false);
+      };
+    }
+
+    // Field contacteAuditoriaID
+    {
+      _listSKV = getReferenceListForContacteAuditoriaID(request, mav, filterForm, list, groupByItemsMap, null);
+      _tmp = Utils.listToMap(_listSKV);
+      filterForm.setMapOfContacteForContacteAuditoriaID(_tmp);
+      if (filterForm.getGroupByFields().contains(CONTACTEAUDITORIAID)) {
+        fillValuesToGroupByItems(_tmp, groupByItemsMap, CONTACTEAUDITORIAID, false);
+      };
+    }
+
+    // Field contacteTecnicID
+    {
+      _listSKV = getReferenceListForContacteTecnicID(request, mav, filterForm, list, groupByItemsMap, null);
+      _tmp = Utils.listToMap(_listSKV);
+      filterForm.setMapOfContacteForContacteTecnicID(_tmp);
+      if (filterForm.getGroupByFields().contains(CONTACTETECNICID)) {
+        fillValuesToGroupByItems(_tmp, groupByItemsMap, CONTACTETECNICID, false);
+      };
+    }
+
 
     return groupByItemsMap;
   }
@@ -290,6 +344,11 @@ public class ModificacioSolicitudController
     __mapping.put(ORGANID, filterForm.getMapOfOrganForOrganID());
     __mapping.put(CONSENTIMENT, filterForm.getMapOfValuesForConsentiment());
     __mapping.put(ESTATMODIFICACIO, filterForm.getMapOfValuesForEstatModificacio());
+    __mapping.put(CONTACTETITULARID, filterForm.getMapOfContacteForContacteTitularID());
+    __mapping.put(CONTACTESOLICITANTID, filterForm.getMapOfContacteForContacteSolicitantID());
+    __mapping.put(CONTACTEGESTAUTID, filterForm.getMapOfContacteForContacteGestAutID());
+    __mapping.put(CONTACTEAUDITORIAID, filterForm.getMapOfContacteForContacteAuditoriaID());
+    __mapping.put(CONTACTETECNICID, filterForm.getMapOfContacteForContacteTecnicID());
     exportData(request, response, dataExporterID, filterForm,
           list, allFields, __mapping, PRIMARYKEY_FIELDS);
   }
@@ -390,6 +449,51 @@ public class ModificacioSolicitudController
           java.util.Collections.sort(_listSKV, STRINGKEYVALUE_COMPARATOR);
       }
       modificacioSolicitudForm.setListOfValuesForEstatModificacio(_listSKV);
+    }
+    // Comprovam si ja esta definida la llista
+    if (modificacioSolicitudForm.getListOfContacteForContacteTitularID() == null) {
+      List<StringKeyValue> _listSKV = getReferenceListForContacteTitularID(request, mav, modificacioSolicitudForm, null);
+
+      if(_listSKV != null && !_listSKV.isEmpty()) { 
+          java.util.Collections.sort(_listSKV, STRINGKEYVALUE_COMPARATOR);
+      }
+      modificacioSolicitudForm.setListOfContacteForContacteTitularID(_listSKV);
+    }
+    // Comprovam si ja esta definida la llista
+    if (modificacioSolicitudForm.getListOfContacteForContacteSolicitantID() == null) {
+      List<StringKeyValue> _listSKV = getReferenceListForContacteSolicitantID(request, mav, modificacioSolicitudForm, null);
+
+      if(_listSKV != null && !_listSKV.isEmpty()) { 
+          java.util.Collections.sort(_listSKV, STRINGKEYVALUE_COMPARATOR);
+      }
+      modificacioSolicitudForm.setListOfContacteForContacteSolicitantID(_listSKV);
+    }
+    // Comprovam si ja esta definida la llista
+    if (modificacioSolicitudForm.getListOfContacteForContacteGestAutID() == null) {
+      List<StringKeyValue> _listSKV = getReferenceListForContacteGestAutID(request, mav, modificacioSolicitudForm, null);
+
+      if(_listSKV != null && !_listSKV.isEmpty()) { 
+          java.util.Collections.sort(_listSKV, STRINGKEYVALUE_COMPARATOR);
+      }
+      modificacioSolicitudForm.setListOfContacteForContacteGestAutID(_listSKV);
+    }
+    // Comprovam si ja esta definida la llista
+    if (modificacioSolicitudForm.getListOfContacteForContacteAuditoriaID() == null) {
+      List<StringKeyValue> _listSKV = getReferenceListForContacteAuditoriaID(request, mav, modificacioSolicitudForm, null);
+
+      if(_listSKV != null && !_listSKV.isEmpty()) { 
+          java.util.Collections.sort(_listSKV, STRINGKEYVALUE_COMPARATOR);
+      }
+      modificacioSolicitudForm.setListOfContacteForContacteAuditoriaID(_listSKV);
+    }
+    // Comprovam si ja esta definida la llista
+    if (modificacioSolicitudForm.getListOfContacteForContacteTecnicID() == null) {
+      List<StringKeyValue> _listSKV = getReferenceListForContacteTecnicID(request, mav, modificacioSolicitudForm, null);
+
+      if(_listSKV != null && !_listSKV.isEmpty()) { 
+          java.util.Collections.sort(_listSKV, STRINGKEYVALUE_COMPARATOR);
+      }
+      modificacioSolicitudForm.setListOfContacteForContacteTecnicID(_listSKV);
     }
     
   }
@@ -939,6 +1043,206 @@ public java.lang.Long stringToPK(String value) {
     __tmp.add(new StringKeyValue("aceptada" , "aceptada"));
     __tmp.add(new StringKeyValue("rechazada" , "rechazada"));
     return __tmp;
+  }
+
+
+  public List<StringKeyValue> getReferenceListForContacteTitularID(HttpServletRequest request,
+       ModelAndView mav, ModificacioSolicitudForm modificacioSolicitudForm, Where where)  throws I18NException {
+    if (modificacioSolicitudForm.isHiddenField(CONTACTETITULARID)) {
+      return EMPTY_STRINGKEYVALUE_LIST;
+    }
+    Where _where = null;
+    if (modificacioSolicitudForm.isReadOnlyField(CONTACTETITULARID)) {
+      _where = ContacteFields.CONTACTEID.equal(modificacioSolicitudForm.getModificacioSolicitud().getContacteTitularID());
+    }
+    return getReferenceListForContacteTitularID(request, mav, Where.AND(where, _where));
+  }
+
+
+  public List<StringKeyValue> getReferenceListForContacteTitularID(HttpServletRequest request,
+       ModelAndView mav, ModificacioSolicitudFilterForm modificacioSolicitudFilterForm,
+       List<ModificacioSolicitud> list, Map<Field<?>, GroupByItem> _groupByItemsMap, Where where)  throws I18NException {
+    if (modificacioSolicitudFilterForm.isHiddenField(CONTACTETITULARID)
+       && !modificacioSolicitudFilterForm.isGroupByField(CONTACTETITULARID)) {
+      return EMPTY_STRINGKEYVALUE_LIST;
+    }
+    Where _w = null;
+    if (!_groupByItemsMap.containsKey(CONTACTETITULARID)) {
+      // OBTENIR TOTES LES CLAUS (PK) i despres només cercar referències d'aquestes PK
+      java.util.Set<java.lang.Long> _pkList = new java.util.HashSet<java.lang.Long>();
+      for (ModificacioSolicitud _item : list) {
+        if(_item.getContacteTitularID() == null) { continue; };
+        _pkList.add(_item.getContacteTitularID());
+        }
+        _w = ContacteFields.CONTACTEID.in(_pkList);
+      }
+    return getReferenceListForContacteTitularID(request, mav, Where.AND(where,_w));
+  }
+
+
+  public List<StringKeyValue> getReferenceListForContacteTitularID(HttpServletRequest request,
+       ModelAndView mav, Where where)  throws I18NException {
+    return contacteRefList.getReferenceList(ContacteFields.CONTACTEID, where );
+  }
+
+
+  public List<StringKeyValue> getReferenceListForContacteSolicitantID(HttpServletRequest request,
+       ModelAndView mav, ModificacioSolicitudForm modificacioSolicitudForm, Where where)  throws I18NException {
+    if (modificacioSolicitudForm.isHiddenField(CONTACTESOLICITANTID)) {
+      return EMPTY_STRINGKEYVALUE_LIST;
+    }
+    Where _where = null;
+    if (modificacioSolicitudForm.isReadOnlyField(CONTACTESOLICITANTID)) {
+      _where = ContacteFields.CONTACTEID.equal(modificacioSolicitudForm.getModificacioSolicitud().getContacteSolicitantID());
+    }
+    return getReferenceListForContacteSolicitantID(request, mav, Where.AND(where, _where));
+  }
+
+
+  public List<StringKeyValue> getReferenceListForContacteSolicitantID(HttpServletRequest request,
+       ModelAndView mav, ModificacioSolicitudFilterForm modificacioSolicitudFilterForm,
+       List<ModificacioSolicitud> list, Map<Field<?>, GroupByItem> _groupByItemsMap, Where where)  throws I18NException {
+    if (modificacioSolicitudFilterForm.isHiddenField(CONTACTESOLICITANTID)
+       && !modificacioSolicitudFilterForm.isGroupByField(CONTACTESOLICITANTID)) {
+      return EMPTY_STRINGKEYVALUE_LIST;
+    }
+    Where _w = null;
+    if (!_groupByItemsMap.containsKey(CONTACTESOLICITANTID)) {
+      // OBTENIR TOTES LES CLAUS (PK) i despres només cercar referències d'aquestes PK
+      java.util.Set<java.lang.Long> _pkList = new java.util.HashSet<java.lang.Long>();
+      for (ModificacioSolicitud _item : list) {
+        if(_item.getContacteSolicitantID() == null) { continue; };
+        _pkList.add(_item.getContacteSolicitantID());
+        }
+        _w = ContacteFields.CONTACTEID.in(_pkList);
+      }
+    return getReferenceListForContacteSolicitantID(request, mav, Where.AND(where,_w));
+  }
+
+
+  public List<StringKeyValue> getReferenceListForContacteSolicitantID(HttpServletRequest request,
+       ModelAndView mav, Where where)  throws I18NException {
+    return contacteRefList.getReferenceList(ContacteFields.CONTACTEID, where );
+  }
+
+
+  public List<StringKeyValue> getReferenceListForContacteGestAutID(HttpServletRequest request,
+       ModelAndView mav, ModificacioSolicitudForm modificacioSolicitudForm, Where where)  throws I18NException {
+    if (modificacioSolicitudForm.isHiddenField(CONTACTEGESTAUTID)) {
+      return EMPTY_STRINGKEYVALUE_LIST;
+    }
+    Where _where = null;
+    if (modificacioSolicitudForm.isReadOnlyField(CONTACTEGESTAUTID)) {
+      _where = ContacteFields.CONTACTEID.equal(modificacioSolicitudForm.getModificacioSolicitud().getContacteGestAutID());
+    }
+    return getReferenceListForContacteGestAutID(request, mav, Where.AND(where, _where));
+  }
+
+
+  public List<StringKeyValue> getReferenceListForContacteGestAutID(HttpServletRequest request,
+       ModelAndView mav, ModificacioSolicitudFilterForm modificacioSolicitudFilterForm,
+       List<ModificacioSolicitud> list, Map<Field<?>, GroupByItem> _groupByItemsMap, Where where)  throws I18NException {
+    if (modificacioSolicitudFilterForm.isHiddenField(CONTACTEGESTAUTID)
+       && !modificacioSolicitudFilterForm.isGroupByField(CONTACTEGESTAUTID)) {
+      return EMPTY_STRINGKEYVALUE_LIST;
+    }
+    Where _w = null;
+    if (!_groupByItemsMap.containsKey(CONTACTEGESTAUTID)) {
+      // OBTENIR TOTES LES CLAUS (PK) i despres només cercar referències d'aquestes PK
+      java.util.Set<java.lang.Long> _pkList = new java.util.HashSet<java.lang.Long>();
+      for (ModificacioSolicitud _item : list) {
+        if(_item.getContacteGestAutID() == null) { continue; };
+        _pkList.add(_item.getContacteGestAutID());
+        }
+        _w = ContacteFields.CONTACTEID.in(_pkList);
+      }
+    return getReferenceListForContacteGestAutID(request, mav, Where.AND(where,_w));
+  }
+
+
+  public List<StringKeyValue> getReferenceListForContacteGestAutID(HttpServletRequest request,
+       ModelAndView mav, Where where)  throws I18NException {
+    return contacteRefList.getReferenceList(ContacteFields.CONTACTEID, where );
+  }
+
+
+  public List<StringKeyValue> getReferenceListForContacteAuditoriaID(HttpServletRequest request,
+       ModelAndView mav, ModificacioSolicitudForm modificacioSolicitudForm, Where where)  throws I18NException {
+    if (modificacioSolicitudForm.isHiddenField(CONTACTEAUDITORIAID)) {
+      return EMPTY_STRINGKEYVALUE_LIST;
+    }
+    Where _where = null;
+    if (modificacioSolicitudForm.isReadOnlyField(CONTACTEAUDITORIAID)) {
+      _where = ContacteFields.CONTACTEID.equal(modificacioSolicitudForm.getModificacioSolicitud().getContacteAuditoriaID());
+    }
+    return getReferenceListForContacteAuditoriaID(request, mav, Where.AND(where, _where));
+  }
+
+
+  public List<StringKeyValue> getReferenceListForContacteAuditoriaID(HttpServletRequest request,
+       ModelAndView mav, ModificacioSolicitudFilterForm modificacioSolicitudFilterForm,
+       List<ModificacioSolicitud> list, Map<Field<?>, GroupByItem> _groupByItemsMap, Where where)  throws I18NException {
+    if (modificacioSolicitudFilterForm.isHiddenField(CONTACTEAUDITORIAID)
+       && !modificacioSolicitudFilterForm.isGroupByField(CONTACTEAUDITORIAID)) {
+      return EMPTY_STRINGKEYVALUE_LIST;
+    }
+    Where _w = null;
+    if (!_groupByItemsMap.containsKey(CONTACTEAUDITORIAID)) {
+      // OBTENIR TOTES LES CLAUS (PK) i despres només cercar referències d'aquestes PK
+      java.util.Set<java.lang.Long> _pkList = new java.util.HashSet<java.lang.Long>();
+      for (ModificacioSolicitud _item : list) {
+        if(_item.getContacteAuditoriaID() == null) { continue; };
+        _pkList.add(_item.getContacteAuditoriaID());
+        }
+        _w = ContacteFields.CONTACTEID.in(_pkList);
+      }
+    return getReferenceListForContacteAuditoriaID(request, mav, Where.AND(where,_w));
+  }
+
+
+  public List<StringKeyValue> getReferenceListForContacteAuditoriaID(HttpServletRequest request,
+       ModelAndView mav, Where where)  throws I18NException {
+    return contacteRefList.getReferenceList(ContacteFields.CONTACTEID, where );
+  }
+
+
+  public List<StringKeyValue> getReferenceListForContacteTecnicID(HttpServletRequest request,
+       ModelAndView mav, ModificacioSolicitudForm modificacioSolicitudForm, Where where)  throws I18NException {
+    if (modificacioSolicitudForm.isHiddenField(CONTACTETECNICID)) {
+      return EMPTY_STRINGKEYVALUE_LIST;
+    }
+    Where _where = null;
+    if (modificacioSolicitudForm.isReadOnlyField(CONTACTETECNICID)) {
+      _where = ContacteFields.CONTACTEID.equal(modificacioSolicitudForm.getModificacioSolicitud().getContacteTecnicID());
+    }
+    return getReferenceListForContacteTecnicID(request, mav, Where.AND(where, _where));
+  }
+
+
+  public List<StringKeyValue> getReferenceListForContacteTecnicID(HttpServletRequest request,
+       ModelAndView mav, ModificacioSolicitudFilterForm modificacioSolicitudFilterForm,
+       List<ModificacioSolicitud> list, Map<Field<?>, GroupByItem> _groupByItemsMap, Where where)  throws I18NException {
+    if (modificacioSolicitudFilterForm.isHiddenField(CONTACTETECNICID)
+       && !modificacioSolicitudFilterForm.isGroupByField(CONTACTETECNICID)) {
+      return EMPTY_STRINGKEYVALUE_LIST;
+    }
+    Where _w = null;
+    if (!_groupByItemsMap.containsKey(CONTACTETECNICID)) {
+      // OBTENIR TOTES LES CLAUS (PK) i despres només cercar referències d'aquestes PK
+      java.util.Set<java.lang.Long> _pkList = new java.util.HashSet<java.lang.Long>();
+      for (ModificacioSolicitud _item : list) {
+        if(_item.getContacteTecnicID() == null) { continue; };
+        _pkList.add(_item.getContacteTecnicID());
+        }
+        _w = ContacteFields.CONTACTEID.in(_pkList);
+      }
+    return getReferenceListForContacteTecnicID(request, mav, Where.AND(where,_w));
+  }
+
+
+  public List<StringKeyValue> getReferenceListForContacteTecnicID(HttpServletRequest request,
+       ModelAndView mav, Where where)  throws I18NException {
+    return contacteRefList.getReferenceList(ContacteFields.CONTACTEID, where );
   }
 
 

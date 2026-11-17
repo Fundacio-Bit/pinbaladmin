@@ -32,6 +32,9 @@ public class ModificacioSolicitudWebValidator extends AbstractWebValidator<Modif
   protected ModificacioSolicitudValidator<ModificacioSolicitud> validator = new ModificacioSolicitudValidator<ModificacioSolicitud>();
 
   // EJB's
+  @javax.ejb.EJB(mappedName = org.fundaciobit.pinbaladmin.ejb.ContacteService.JNDI_NAME)
+  protected org.fundaciobit.pinbaladmin.ejb.ContacteService contacteEjb;
+
   @javax.ejb.EJB(mappedName = org.fundaciobit.pinbaladmin.ejb.ModificacioSolicitudService.JNDI_NAME)
   protected org.fundaciobit.pinbaladmin.ejb.ModificacioSolicitudService modificacioSolicitudEjb;
 
@@ -83,7 +86,7 @@ public class ModificacioSolicitudWebValidator extends AbstractWebValidator<Modif
 
     BeanValidatorResult<ModificacioSolicitud> __vr = new BeanValidatorResult<ModificacioSolicitud>();
     validator.validate(__vr, __bean,
-      isNou, modificacioSolicitudEjb, organEjb, solicitudEjb);
+      isNou, contacteEjb, modificacioSolicitudEjb, organEjb, solicitudEjb);
 
     if (__vr.hasErrors()) {
         List<I18NFieldError> vrErrors = __vr.getErrors();

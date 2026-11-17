@@ -25,40 +25,58 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentFields.DOCUMENTID)}">
-          <td>
+        <td>
           ${document.documentID}
+             <c:if test="${empty document.documentID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentFields.NOM)}">
-          <td>
+        <td>
           ${document.nom}
+             <c:if test="${empty document.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentFields.FITXERORIGINALID)}">
-          <td>
+        <td>
             <c:if test="${not empty document.fitxerOriginal}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(document.fitxerOriginal)}"/>">${document.fitxerOriginal.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty document.fitxerOriginal}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentFields.FITXERFIRMATID)}">
-          <td>
+        <td>
             <c:if test="${not empty document.fitxerFirmat}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(document.fitxerFirmat)}"/>">${document.fitxerFirmat.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty document.fitxerFirmat}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentFields.NOTES)}">
-          <td>
+        <td>
           ${document.notes}
+             <c:if test="${empty document.notes}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentFields.TIPUS)}">
-          <td>
+        <td>
           <c:set var="tmp">${document.tipus}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForTipus[tmp]}
           </c:if>
+             <c:if test="${empty document.tipus}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

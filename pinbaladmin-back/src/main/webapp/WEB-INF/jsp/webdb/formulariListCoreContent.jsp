@@ -25,26 +25,38 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,FormulariFields.FORMULARIID)}">
-          <td>
+        <td>
           ${formulari.formulariid}
+             <c:if test="${empty formulari.formulariid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,FormulariFields.NOM)}">
-          <td>
+        <td>
           ${formulari.nom}
+             <c:if test="${empty formulari.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,FormulariFields.DESCRIPCIO)}">
-          <td>
+        <td>
           ${formulari.descripcio}
+             <c:if test="${empty formulari.descripcio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,FormulariFields.FITXERID)}">
-          <td>
+        <td>
             <c:if test="${not empty formulari.fitxer}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(formulari.fitxer)}"/>">${formulari.fitxer.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty formulari.fitxer}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
 
 

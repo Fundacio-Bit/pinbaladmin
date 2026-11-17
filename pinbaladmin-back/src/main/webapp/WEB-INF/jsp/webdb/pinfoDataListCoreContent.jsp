@@ -25,53 +25,74 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoDataFields.PINFODATAID)}">
-          <td>
+        <td>
           ${pinfoData.pinfodataID}
+             <c:if test="${empty pinfoData.pinfodataID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoDataFields.PINFOID)}">
-          <td>
+        <td>
           <c:set var="tmp">${pinfoData.pinfoID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfPinfoForPinfoID[tmp]}
           </c:if>
+             <c:if test="${empty pinfoData.pinfoID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoDataFields.ESTAT)}">
-          <td>
+        <td>
           <c:set var="tmp">${pinfoData.estat}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForEstat[tmp]}
           </c:if>
+             <c:if test="${empty pinfoData.estat}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoDataFields.USUARIID)}">
-          <td>
+        <td>
           ${pinfoData.usuariid}
+             <c:if test="${empty pinfoData.usuariid}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoDataFields.PROCEDIMENTID)}">
-          <td>
+        <td>
           <c:set var="tmp">${pinfoData.procedimentID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfSolicitudForProcedimentID[tmp]}
           </c:if>
+             <c:if test="${empty pinfoData.procedimentID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoDataFields.SERVEIID)}">
-          <td>
+        <td>
           <c:set var="tmp">${pinfoData.serveiID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfServeiForServeiID[tmp]}
           </c:if>
+             <c:if test="${empty pinfoData.serveiID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PinfoDataFields.ALTA)}">
-          <td>
+        <td>
           <c:set var="tmp">${pinfoData.alta}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForAlta[tmp]}
           </c:if>
+             <c:if test="${empty pinfoData.alta}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

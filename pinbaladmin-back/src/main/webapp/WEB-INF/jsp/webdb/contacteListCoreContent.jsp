@@ -25,53 +25,83 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ContacteFields.CONTACTEID)}">
-          <td>
+        <td>
           ${contacte.ContacteID}
+             <c:if test="${empty contacte.ContacteID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ContacteFields.NIF)}">
-          <td>
+        <td>
           ${contacte.nif}
+             <c:if test="${empty contacte.nif}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ContacteFields.NOM)}">
-          <td>
+        <td>
           ${contacte.nom}
+             <c:if test="${empty contacte.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ContacteFields.LLINATGE1)}">
-          <td>
+        <td>
           ${contacte.llinatge1}
+             <c:if test="${empty contacte.llinatge1}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ContacteFields.LLINATGE2)}">
-          <td>
+        <td>
           ${contacte.llinatge2}
+             <c:if test="${empty contacte.llinatge2}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ContacteFields.CARREC)}">
-          <td>
+        <td>
           ${contacte.carrec}
+             <c:if test="${empty contacte.carrec}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ContacteFields.TELEFON)}">
-          <td>
+        <td>
           ${contacte.telefon}
+             <c:if test="${empty contacte.telefon}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ContacteFields.MAIL)}">
-          <td>
+        <td>
           ${contacte.mail}
+             <c:if test="${empty contacte.mail}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ContacteFields.USERNAME)}">
-          <td>
+        <td>
           ${contacte.username}
+             <c:if test="${empty contacte.username}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,ContacteFields.NOMBRECOMPLETO)}">
-          <td>
+        <td>
           ${contacte.nombrecompleto}
+             <c:if test="${empty contacte.nombrecompleto}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

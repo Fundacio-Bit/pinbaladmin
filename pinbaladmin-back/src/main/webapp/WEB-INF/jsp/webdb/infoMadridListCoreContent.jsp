@@ -25,64 +25,106 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,InfoMadridFields.INFOMADRIDID)}">
-          <td>
+        <td>
           ${infoMadrid.infoMadridID}
+             <c:if test="${empty infoMadrid.infoMadridID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,InfoMadridFields.CODI)}">
-          <td>
+        <td>
           ${infoMadrid.codi}
+             <c:if test="${empty infoMadrid.codi}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,InfoMadridFields.ESTATPROCEDIMENT)}">
-          <td>
+        <td>
           <c:set var="tmp">${infoMadrid.estatProcediment}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForEstatProcediment[tmp]}
           </c:if>
+             <c:if test="${empty infoMadrid.estatProcediment}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,InfoMadridFields.ESTATAUTORITZACIO)}">
-          <td>
+        <td>
           <c:set var="tmp">${infoMadrid.estatAutoritzacio}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForEstatAutoritzacio[tmp]}
           </c:if>
+             <c:if test="${empty infoMadrid.estatAutoritzacio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,InfoMadridFields.MISSATGE)}">
-          <td>
+        <td>
           ${infoMadrid.missatge}
+             <c:if test="${empty infoMadrid.missatge}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,InfoMadridFields.CONSULTA)}">
-          <td>
+        <td>
           ${infoMadrid.consulta}
+             <c:if test="${empty infoMadrid.consulta}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,InfoMadridFields.TITULARNOM)}">
-          <td>
+        <td>
           ${infoMadrid.titularNom}
+             <c:if test="${empty infoMadrid.titularNom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,InfoMadridFields.TITULARNIF)}">
-          <td>
+        <td>
           ${infoMadrid.titularNif}
+             <c:if test="${empty infoMadrid.titularNif}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,InfoMadridFields.DATAAUTORITZACIO)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${infoMadrid.dataAutoritzacio}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${infoMadrid.dataAutoritzacio}" />
+             <c:if test="${empty infoMadrid.dataAutoritzacio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,InfoMadridFields.DATAENVIAMENT)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${infoMadrid.dataEnviament}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${infoMadrid.dataEnviament}" />
+             <c:if test="${empty infoMadrid.dataEnviament}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,InfoMadridFields.INTENTS)}">
-          <td>
+        <td>
           ${infoMadrid.intents}
+             <c:if test="${empty infoMadrid.intents}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,InfoMadridFields.DATACONSULTA)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${infoMadrid.dataConsulta}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${infoMadrid.dataConsulta}" />
+             <c:if test="${empty infoMadrid.dataConsulta}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
 
 

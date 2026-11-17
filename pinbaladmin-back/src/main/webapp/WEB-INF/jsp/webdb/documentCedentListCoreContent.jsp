@@ -25,37 +25,57 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentCedentFields.DOCUMENTCEDENTID)}">
-          <td>
+        <td>
           ${documentCedent.documentCedentID}
+             <c:if test="${empty documentCedent.documentCedentID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentCedentFields.TITOL)}">
-          <td>
+        <td>
           ${documentCedent.titol}
+             <c:if test="${empty documentCedent.titol}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentCedentFields.DESCRIPCIO)}">
-          <td>
+        <td>
           ${documentCedent.descripcio}
+             <c:if test="${empty documentCedent.descripcio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentCedentFields.ENTITATSERVEIID)}">
-          <td>
+        <td>
           <c:set var="tmp">${documentCedent.entitatServeiID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfEntitatServeiForEntitatServeiID[tmp]}
           </c:if>
+             <c:if test="${empty documentCedent.entitatServeiID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentCedentFields.DATACREACIO)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${documentCedent.dataCreacio}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${documentCedent.dataCreacio}" />
+             <c:if test="${empty documentCedent.dataCreacio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,DocumentCedentFields.FITXERID)}">
-          <td>
+        <td>
             <c:if test="${not empty documentCedent.fitxer}">
               <a target="_blank" href="<c:url value="${pad:fileUrl(documentCedent.fitxer)}"/>">${documentCedent.fitxer.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty documentCedent.fitxer}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
 
 

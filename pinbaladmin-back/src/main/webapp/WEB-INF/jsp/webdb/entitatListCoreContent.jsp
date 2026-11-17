@@ -25,51 +25,78 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EntitatFields.ENTITATID)}">
-          <td>
+        <td>
           ${entitat.entitatID}
+             <c:if test="${empty entitat.entitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EntitatFields.NOM)}">
-          <td>
+        <td>
           ${entitat.nom}
+             <c:if test="${empty entitat.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EntitatFields.PERSONACONTACTE)}">
-          <td>
+        <td>
           ${entitat.personaContacte}
+             <c:if test="${empty entitat.personaContacte}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EntitatFields.CIF)}">
-          <td>
+        <td>
           ${entitat.CIF}
+             <c:if test="${empty entitat.CIF}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EntitatFields.GRUPENTITATID)}">
-          <td>
+        <td>
           <c:set var="tmp">${entitat.grupEntitatID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfGrupEntitatForGrupEntitatID[tmp]}
           </c:if>
+             <c:if test="${empty entitat.grupEntitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EntitatFields.CONVENIPMSBAE)}">
-          <td>
-            <img height="18" width="18" src="<c:url value="/img/icn_alert_${entitat.convenipmsbae?'success':'error'}.png"/>">
+        <td>
+            <img height="18" width="18" src="<c:url value="/img/icn_alert_${entitat.convenipmsbae?'success':'error'}.png"/>" alt="${entitat.convenipmsbae}" >
+             <c:if test="${empty entitat.convenipmsbae}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EntitatFields.DIR3)}">
-          <td>
+        <td>
           ${entitat.dir3}
+             <c:if test="${empty entitat.dir3}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EntitatFields.CODIPINBAL)}">
-          <td>
+        <td>
           ${entitat.codiPinbal}
+             <c:if test="${empty entitat.codiPinbal}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EntitatFields.GESTIONATPERGOVERNDIGITAL)}">
-          <td>
-            <img height="18" width="18" src="<c:url value="/img/icn_alert_${entitat.gestionatPerGovernDigital?'success':'error'}.png"/>">
+        <td>
+            <img height="18" width="18" src="<c:url value="/img/icn_alert_${entitat.gestionatPerGovernDigital?'success':'error'}.png"/>" alt="${entitat.gestionatPerGovernDigital}" >
+             <c:if test="${empty entitat.gestionatPerGovernDigital}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 
