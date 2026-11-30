@@ -367,6 +367,7 @@
 				}
 			}
 		</style>
+		<%@ include file="contacteSelector.jsp" %>
 
 		<script>
 			$(document).ready(function () {

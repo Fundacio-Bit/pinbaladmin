@@ -1,11 +1,15 @@
 package org.fundaciobit.pinbaladmin.logic;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import javax.annotation.security.PermitAll;
 import javax.ejb.Stateless;
 
+import org.fundaciobit.genapp.common.StringKeyValue;
 import org.fundaciobit.genapp.common.i18n.I18NException;
+import org.fundaciobit.genapp.common.query.OrderBy;
 import org.fundaciobit.genapp.common.query.Where;
 import org.fundaciobit.pinbaladmin.ejb.ContacteEJB;
 import org.fundaciobit.pinbaladmin.model.entity.Contacte;
@@ -22,8 +26,152 @@ public class ContacteLogicaEJB extends ContacteEJB implements ContacteLogicaServ
 
     @Override
     @PermitAll
+    public List<StringKeyValue> getLlistaContactesWhere(Where where, boolean detallat, boolean ofuscar)
+            throws I18NException {
+        List<StringKeyValue> referenceList = new ArrayList<>();
+        List<Contacte> contactes = select(where);
+        if (contactes.isEmpty()) {
+            return referenceList;
+        }
+
+        List<String> identificadorsContactes = new ArrayList<>();
+        for (Contacte contacte : contactes) {
+            String identificador = crearIdentificadorNifMail(contacte);
+            if (identificadorsContactes.contains(identificador)) {
+                continue;
+            }
+            identificadorsContactes.add(identificador);
+            referenceList.add(new StringKeyValue(
+                    String.valueOf(contacte.getContacteID()),
+                    getContacteLabel(contacte, detallat, ofuscar)));
+        }
+        return referenceList;
+    }
+
+    @Override
+    @PermitAll
+    public List<Contacte> cercarContactes(String terme, int primerResultat, int maxResultats)
+            throws I18NException {
+        if (terme == null || terme.trim().length() < 2) {
+            return new ArrayList<>();
+        }
+        if (primerResultat < 0 || maxResultats < 1 || maxResultats > 50) {
+            throw new IllegalArgumentException("Els límits de cerca de contactes no són vàlids.");
+        }
+
+        String like = "%" + terme.trim() + "%";
+        Where nameWhere = null;
+        for (String token : terme.trim().split("\\s+")) {
+            String tokenLike = "%" + token + "%";
+            Where tokenWhere = Where.OR(
+                    ContacteFields.NOMBRECOMPLETO.like(tokenLike),
+                    ContacteFields.NOM.like(tokenLike),
+                    ContacteFields.LLINATGE1.like(tokenLike),
+                    ContacteFields.LLINATGE2.like(tokenLike));
+            nameWhere = nameWhere == null ? tokenWhere : Where.AND(nameWhere, tokenWhere);
+        }
+        Where where = Where.OR(
+                ContacteFields.NIF.like(like),
+                ContacteFields.MAIL.like(like),
+                nameWhere);
+        OrderBy[] orderBy = {
+                new OrderBy(ContacteFields.NOMBRECOMPLETO),
+                new OrderBy(ContacteFields.CONTACTEID)
+        };
+        return this.select(where, primerResultat, maxResultats, orderBy);
+    }
+
+    private String crearIdentificadorNifMail(Contacte contacte) {
+        StringBuilder identificador = new StringBuilder();
+        afegirCampIdentificador(identificador, contacte.getNif());
+        afegirCampIdentificador(identificador, contacte.getMail());
+        return identificador.toString();
+    }
+
+    private void afegirCampIdentificador(StringBuilder identificador, String valor) {
+        if (valor == null) {
+            identificador.append("-1:");
+        } else {
+            identificador.append(valor.length()).append(':').append(valor);
+        }
+    }
+
+    private String getContacteLabel(Contacte contacte, boolean detallat, boolean ofuscar) {
+        List<String> dades = new ArrayList<>();
+        String nombreCompleto = limpiarDadaContacte(contacte.getNombrecompleto());
+        if (nombreCompleto == null) {
+            List<String> nomICognoms = new ArrayList<>();
+            for (String part : Arrays.asList(contacte.getNom(), contacte.getLlinatge1(), contacte.getLlinatge2())) {
+                String partNeta = limpiarDadaContacte(part);
+                if (partNeta != null) {
+                    nomICognoms.add(partNeta);
+                }
+            }
+            if (!nomICognoms.isEmpty()) {
+                nombreCompleto = String.join(" ", nomICognoms);
+            }
+        }
+
+        String nif = limpiarDadaContacte(contacte.getNif());
+        if (ofuscar && nif != null) {
+            nif = ofuscarNif(nif);
+        }
+
+        if (detallat) {
+            if (nombreCompleto != null) {
+                dades.add(nombreCompleto + (nif == null ? "" : " (" + nif + ")"));
+            } else if (nif != null) {
+                dades.add(nif);
+            }
+        } else {
+            afegirDadaContacte(dades, nif);
+            afegirDadaContacte(dades, nombreCompleto);
+        }
+        afegirDadaContacte(dades, contacte.getMail());
+        if (detallat) {
+            afegirDadaContacte(dades, contacte.getTelefon());
+            afegirDadaContacte(dades, contacte.getCarrec());
+            afegirDadaContacte(dades, contacte.getUsername());
+        }
+
+        if (dades.isEmpty()) {
+            return "Contacte " + contacte.getContacteID();
+        }
+        return String.join(" | ", dades);
+    }
+
+    private String ofuscarNif(String nif) {
+        if (nif.length() <= 5) {
+            return "*".repeat(nif.length());
+        }
+        return nif.substring(0, 2) + "*".repeat(nif.length() - 5) + nif.substring(nif.length() - 3);
+    }
+
+    private void afegirDadaContacte(List<String> dades, String valor) {
+        String valorLimpio = limpiarDadaContacte(valor);
+        if (valorLimpio != null) {
+            dades.add(valorLimpio);
+        }
+    }
+
+    private String limpiarDadaContacte(String valor) {
+        if (valor == null) {
+            return null;
+        }
+        String valorLimpio = valor.trim();
+        return valorLimpio.isEmpty() || valorLimpio.matches("-+") ? null : valorLimpio;
+    }
+
+    @Override
+    @PermitAll
     public Contacte create(Contacte instance) throws I18NException {
         return super.create(instance);
+    }
+
+    @Override
+    @PermitAll
+    public Contacte update(Contacte instance) throws I18NException {
+        return super.update(instance);
     }
 
     @Override

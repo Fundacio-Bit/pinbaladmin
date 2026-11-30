@@ -6,7 +6,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -48,13 +47,13 @@ import org.fundaciobit.pinbaladmin.logic.ContacteLogicaService;
 import org.fundaciobit.pinbaladmin.logic.EventLogicaService;
 import org.fundaciobit.pinbaladmin.logic.SolicitudLogicaService;
 import org.fundaciobit.pinbaladmin.logic.utils.LogicUtils;
-import org.fundaciobit.pinbaladmin.model.entity.Contacte;
 import org.fundaciobit.pinbaladmin.model.entity.Event;
 import org.fundaciobit.pinbaladmin.model.entity.Organ;
 import org.fundaciobit.pinbaladmin.model.entity.Solicitud;
 import org.fundaciobit.pinbaladmin.model.entity.SolicitudServei;
 import org.fundaciobit.pinbaladmin.model.fields.DepartamentFields;
 import org.fundaciobit.pinbaladmin.model.fields.DepartamentQueryPath;
+import org.fundaciobit.pinbaladmin.model.fields.ContacteFields;
 import org.fundaciobit.pinbaladmin.model.fields.EventFields;
 import org.fundaciobit.pinbaladmin.model.fields.EventQueryPath;
 import org.fundaciobit.pinbaladmin.model.fields.OperadorFields;
@@ -1641,100 +1640,14 @@ public abstract class SolicitudOperadorController extends SolicitudController {
     }
 
     public List<StringKeyValue> getReferenceListForContacte(Where where) throws I18NException {
-        return getReferenceListForContacte(where, false);
-    }
-
-    protected List<StringKeyValue> getReferenceListForContacte(Where where, boolean mostrarDetallado)
-            throws I18NException {
-        List<StringKeyValue> __tmp = new java.util.ArrayList<StringKeyValue>();
-        Set<List<String>> contactesUnics = new HashSet<>();
-
-        if (where != null) {
-        }
-
-        List<Contacte> contactes = contacteLogicaEjb.select(where);
-
-        for (Contacte cte : contactes) {
-            List<String> dadesNormalitzades = Arrays.asList(
-                    normalitzarDadaContacte(cte.getNif()),
-                    normalitzarDadaContacte(cte.getNombrecompleto()),
-                    normalitzarDadaContacte(cte.getMail()));
-            if (!contactesUnics.add(dadesNormalitzades)) {
-                continue;
-            }
-
-            String str = mostrarDetallado ? getContacteDetallat(cte)
-                    : cte.getNif() + " | " + cte.getNombrecompleto() + " | " + cte.getMail();
-            __tmp.add(new StringKeyValue(String.valueOf(cte.getContacteID()), str));
-        }
-
-        return __tmp;
-        // return organRefList.getReferenceList(OrganFields.ORGANID, where);
-    }
-
-    private String getContacteDetallat(Contacte contacte) {
-        List<String> dades = new ArrayList<>();
-        String nombreCompleto = limpiarDadaContacte(contacte.getNombrecompleto());
-        if (nombreCompleto == null) {
-            List<String> nomICognoms = new ArrayList<>();
-            for (String part : Arrays.asList(contacte.getNom(), contacte.getLlinatge1(), contacte.getLlinatge2())) {
-                String partNeta = limpiarDadaContacte(part);
-                if (partNeta != null) {
-                    nomICognoms.add(partNeta);
-                }
-            }
-            if (!nomICognoms.isEmpty()) {
-                nombreCompleto = String.join(" ", nomICognoms);
-            }
-        }
-
-        String nif = limpiarDadaContacte(contacte.getNif());
-        if (nombreCompleto != null) {
-            dades.add(nombreCompleto + (nif == null ? "" : " (" + nif + ")"));
-        } else if (nif != null) {
-            dades.add(nif);
-        }
-        afegirDadaContacte(dades, contacte.getMail());
-        afegirDadaContacte(dades, contacte.getTelefon());
-        afegirDadaContacte(dades, contacte.getCarrec());
-        afegirDadaContacte(dades, contacte.getUsername());
-        return String.join(" | ", dades);
-    }
-
-    private void afegirDadaContacte(List<String> dades, String valor) {
-        String valorLimpio = limpiarDadaContacte(valor);
-        if (valorLimpio != null) {
-            dades.add(valorLimpio);
-        }
-    }
-
-    private String limpiarDadaContacte(String valor) {
-        if (valor == null) {
-            return null;
-        }
-        String valorLimpio = valor.trim();
-        return valorLimpio.isEmpty() || valorLimpio.matches("-+") ? null : valorLimpio;
-    }
-
-    private String normalitzarDadaContacte(String dada) {
-        return dada == null ? "" : dada.replaceAll("[\\s\\p{Z}]+", "").toLowerCase(Locale.ROOT);
+        boolean detallat = false;
+        boolean ofuscar = false;
+        return contacteLogicaEjb.getLlistaContactesWhere(where, detallat, ofuscar);
     }
 
     @Override
     public List<StringKeyValue> getReferenceListForContacteTitularID(HttpServletRequest request, ModelAndView mav,
             Where where) throws I18NException {
-        return getReferenceListForContacte(where);
-    }
-
-    @Override
-    public List<StringKeyValue> getReferenceListForContacteAuditoriaID(HttpServletRequest request, ModelAndView mav,
-            SolicitudForm solicitudForm, Where where) throws I18NException {
-        return getReferenceListForContacte(where);
-    }
-
-    @Override
-    public List<StringKeyValue> getReferenceListForContacteGestAutID(HttpServletRequest request, ModelAndView mav,
-            SolicitudForm solicitudForm, Where where) throws I18NException {
         return getReferenceListForContacte(where);
     }
 
@@ -1745,9 +1658,61 @@ public abstract class SolicitudOperadorController extends SolicitudController {
     }
 
     @Override
+    public List<StringKeyValue> getReferenceListForContacteTitularID(HttpServletRequest request, ModelAndView mav,
+            SolicitudForm solicitudForm, Where where) throws I18NException {
+        return getContacteSeleccionat(solicitudForm, CONTACTETITULARID,
+                solicitudForm.getSolicitud().getContacteTitularID(), where);
+    }
+
+    @Override
+    public List<StringKeyValue> getReferenceListForContactePersonaID(HttpServletRequest request, ModelAndView mav,
+            SolicitudForm solicitudForm, Where where) throws I18NException {
+        return getContacteSeleccionat(solicitudForm, CONTACTEPERSONAID,
+                solicitudForm.getSolicitud().getContactePersonaID(), where);
+    }
+
+    @Override
+    public List<StringKeyValue> getReferenceListForContacteResponsableID(HttpServletRequest request, ModelAndView mav,
+            SolicitudForm solicitudForm, Where where) throws I18NException {
+        return getContacteSeleccionat(solicitudForm, CONTACTERESPONSABLEID,
+                solicitudForm.getSolicitud().getContacteResponsableID(), where);
+    }
+
+    @Override
+    public List<StringKeyValue> getReferenceListForContacteSolicitantID(HttpServletRequest request, ModelAndView mav,
+            SolicitudForm solicitudForm, Where where) throws I18NException {
+        return getContacteSeleccionat(solicitudForm, CONTACTESOLICITANTID,
+                solicitudForm.getSolicitud().getContacteSolicitantID(), where);
+    }
+
+    @Override
+    public List<StringKeyValue> getReferenceListForContacteGestAutID(HttpServletRequest request, ModelAndView mav,
+            SolicitudForm solicitudForm, Where where) throws I18NException {
+        return getContacteSeleccionat(solicitudForm, CONTACTEGESTAUTID,
+                solicitudForm.getSolicitud().getContacteGestAutID(), where);
+    }
+
+    @Override
+    public List<StringKeyValue> getReferenceListForContacteAuditoriaID(HttpServletRequest request, ModelAndView mav,
+            SolicitudForm solicitudForm, Where where) throws I18NException {
+        return getContacteSeleccionat(solicitudForm, CONTACTEAUDITORIAID,
+                solicitudForm.getSolicitud().getContacteAuditoriaID(), where);
+    }
+
+    @Override
     public List<StringKeyValue> getReferenceListForContacteTecnicID(HttpServletRequest request, ModelAndView mav,
             SolicitudForm solicitudForm, Where where) throws I18NException {
-        return getReferenceListForContacte(where);
+        return getContacteSeleccionat(solicitudForm, CONTACTETECNICID,
+                solicitudForm.getSolicitud().getContacteTecnicID(), where);
+    }
+
+    private List<StringKeyValue> getContacteSeleccionat(SolicitudForm form, Field<?> field, Long contacteID,
+            Where where) throws I18NException {
+        if (form.isHiddenField(field) || contacteID == null) {
+            return EMPTY_STRINGKEYVALUE_LIST;
+        }
+        return getReferenceListForContacte(
+                Where.AND(where, ContacteFields.CONTACTEID.equal(contacteID)));
     }
 
     /*

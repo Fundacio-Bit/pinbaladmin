@@ -1,7 +1,12 @@
 package org.fundaciobit.pinbaladmin.logic;
 
+import java.util.List;
+
 import javax.ejb.Local;
 
+import org.fundaciobit.genapp.common.StringKeyValue;
+import org.fundaciobit.genapp.common.i18n.I18NException;
+import org.fundaciobit.genapp.common.query.Where;
 import org.fundaciobit.pinbaladmin.ejb.ContacteService;
 import org.fundaciobit.pinbaladmin.model.entity.Contacte;
 
@@ -31,5 +36,20 @@ public interface ContacteLogicaService extends ContacteService {
 	 * @return El contacto encontrado o creado
 	 */
 	Contacte buscarOCrearContacte(String nif, String nom, String llinatge1, String llinatge2, String carrec, String telefon, String mail, String username, String fullName);
+
+	/**
+	 * Obté els contactes que compleixen el filtre amb una etiqueta simple o detallada.
+	 *
+	 * @param where filtre dels contactes
+	 * @param detallat si és false, només mostra NIF, nom i correu
+	 * @param ofuscar si és true, ofusca el NIF de l'etiqueta
+	 */
+	List<StringKeyValue> getLlistaContactesWhere(Where where, boolean detallat, boolean ofuscar)
+			throws I18NException;
+
+	/**
+	 * Cerca contactes per nom, cognoms, NIF o correu, amb límit i desplaçament.
+	 */
+	List<Contacte> cercarContactes(String terme, int primerResultat, int maxResultats) throws I18NException;
 
 }
