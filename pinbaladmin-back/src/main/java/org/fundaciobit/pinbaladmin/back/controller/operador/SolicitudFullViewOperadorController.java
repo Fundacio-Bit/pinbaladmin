@@ -55,6 +55,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
@@ -162,6 +163,14 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
             mav.addObject("solicitudID", solicitud.getSolicitudID());
             mav.addObject("procedimentCodi", solicitud.getProcedimentCodi());
 
+            Long contacteSolicitantID = solicitud.getContacteSolicitantID();
+            Contacte contacteSolicitant = contacteSolicitantID == null
+                    ? null
+                    : contacteLogicaEjb.findByPrimaryKey(contacteSolicitantID);
+            mav.addObject("destinatariEsmenaNom", obtenerNombreCompleto(contacteSolicitant));
+            mav.addObject("destinatariEsmenaEmail",
+                    contacteSolicitant == null ? null : contacteSolicitant.getMail());
+
             // Cercar si tenim info d'algun error:
             String missatgeError = null;
             if (solicitud.getEstatSolicitud() == Constants.SOLI_ESTAT_ESMENES
@@ -196,7 +205,34 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
         return solicitudForm;
     }
 
+    private String obtenerNombreCompleto(Contacte contacte) {
+        if (contacte == null) {
+            return null;
+        }
+
+        String nombreCompleto = contacte.getNombrecompleto();
+        if (nombreCompleto != null && !nombreCompleto.trim().isEmpty()) {
+            return nombreCompleto.trim();
+        }
+
+        StringBuilder nombre = new StringBuilder();
+        for (String parte : new String[] { contacte.getNom(), contacte.getLlinatge1(), contacte.getLlinatge2() }) {
+            if (parte != null && !parte.trim().isEmpty()) {
+                if (nombre.length() > 0) {
+                    nombre.append(' ');
+                }
+                nombre.append(parte.trim());
+            }
+        }
+        return nombre.toString();
+    }
+
     private void afegirBotonsBackEditEvents(SolicitudForm solicitudForm, SolicitudJPA solicitud, boolean isEstatal) {
+        solicitudForm.addAdditionalButton(new AdditionalButton("fas fa-envelope",
+                "solicitud.esmena.enviar.contacte",
+                "javascript:$('#enviarEsmenaModal').modal('show');",
+                AdditionalButtonStyle.WARNING));
+
         // Canviam el cancel·lar per un tornar.....
         solicitudForm.setCancelButtonVisible(false);
         Long soliID = solicitud.getSolicitudID();
@@ -757,6 +793,37 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
         return "redirect:" + getContextWeb() + "/view/" + soliID;
     }
 
+    @RequestMapping(value = "/enviarEsmenaSolicitant/{soliID}", method = RequestMethod.POST)
+    public String enviarEsmenaSolicitant(HttpServletRequest request, @PathVariable Long soliID,
+            @RequestParam(value = "comentari", required = false) String comentari) {
+        try {
+            if (comentari == null || comentari.trim().isEmpty()) {
+                String msg = "No s'ha indicat el comentari de l'esmena. Cal indicar les modificacions que ha de fer el sol·licitant.";
+                log.error(msg);
+                throw new I18NException("genapp.comodi", msg);
+            }
+            String comentariNormalitzat = comentari.trim();
+            if (comentariNormalitzat.length() > 2000) {
+                String msg = "El comentari de l'esmena supera els 2000 caràcters. Cal indicar les modificacions que ha de fer el sol·licitant amb un comentari més curt.";
+                log.error(msg);
+                throw new I18NException("genapp.comodi", msg);
+            }
+            SolicitudJPA solicitud = solicitudLogicaEjb.findByPrimaryKey(soliID);
+            if (solicitud == null) {
+                String msg = "No s'ha trobat la sol·licitud amb ID [" + soliID + "]";
+                log.error(msg);
+                throw new I18NException("genapp.comodi", msg);
+            }
+            notificacionLogicaEjb.notificarEsmenaAContacto(solicitud, comentariNormalitzat);
+            HtmlUtils.saveMessageInfo(request, "S'ha enviat l'enllaç d'esmena al sol·licitant.");
+        } catch (I18NException e) {
+            String msg = "No s'ha pogut enviar l'enllaç d'esmena: " + e.getMessage();
+            log.error(msg, e);
+            HtmlUtils.saveMessageError(request, msg);
+        }
+        return "redirect:" + getContextWeb() + "/view/" + soliID;
+    }
+
     @RequestMapping(value = "/crearOActualitzarSolicitud/{soliID}", method = RequestMethod.GET)
     public String crearOActualitzarSolicitudPinbal(HttpServletRequest request, HttpServletResponse response,
             @PathVariable Long soliID) throws I18NException {
@@ -779,7 +846,9 @@ public class SolicitudFullViewOperadorController extends SolicitudOperadorContro
     }
 
     public List<StringKeyValue> getReferenceListForContacte(Where where) throws I18NException {
-        return super.getReferenceListForContacte(where, true);
+        boolean detallat = true;
+        boolean ofuscar = false;
+        return contacteLogicaEjb.getLlistaContactesWhere(where, detallat, ofuscar);
     }
 
     @Override
