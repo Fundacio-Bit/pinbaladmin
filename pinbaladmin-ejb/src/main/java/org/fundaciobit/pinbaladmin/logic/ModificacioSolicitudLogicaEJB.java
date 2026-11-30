@@ -13,12 +13,17 @@ import org.fundaciobit.genapp.common.query.Where;
 import org.fundaciobit.pinbaladmin.commons.utils.Constants;
 import org.fundaciobit.pinbaladmin.ejb.ModificacioSolicitudEJB;
 import org.fundaciobit.pinbaladmin.ejb.ServeiService;
+import org.fundaciobit.pinbaladmin.logic.ContacteLogicaService;
+import org.fundaciobit.pinbaladmin.logic.InfoMadridLogicaService;
+import org.fundaciobit.pinbaladmin.model.entity.Contacte;
 import org.fundaciobit.pinbaladmin.model.entity.Document;
 import org.fundaciobit.pinbaladmin.model.entity.ModificacioSolicitud;
 import org.fundaciobit.pinbaladmin.model.entity.SolicitudServei;
+import org.fundaciobit.pinbaladmin.model.fields.ModificacioSolicitudFields;
 import org.fundaciobit.pinbaladmin.model.fields.SolicitudServeiFields;
 import org.fundaciobit.pinbaladmin.persistence.DocumentSolicitudJPA;
 import org.fundaciobit.pinbaladmin.persistence.FitxerJPA;
+import org.fundaciobit.pinbaladmin.persistence.InfoMadridJPA;
 import org.fundaciobit.pinbaladmin.persistence.ModificacioSolicitudJPA;
 import org.fundaciobit.pinbaladmin.persistence.SolicitudJPA;
 
@@ -45,6 +50,12 @@ public class ModificacioSolicitudLogicaEJB extends ModificacioSolicitudEJB imple
     protected DocumentLogicaService documentLogicaEjb;
     @EJB(mappedName = FitxerPublicLogicaService.JNDI_NAME)
     protected FitxerPublicLogicaService fitxerPublicLogicaEjb;
+
+    @EJB(mappedName = ContacteLogicaService.JNDI_NAME)
+    protected ContacteLogicaService contacteLogicaEjb;
+
+    @EJB(mappedName = InfoMadridLogicaService.JNDI_NAME)
+    protected InfoMadridLogicaService infoMadridLogicaEjb;
     
     @Override
     @PermitAll
@@ -64,6 +75,102 @@ public class ModificacioSolicitudLogicaEJB extends ModificacioSolicitudEJB imple
 		return super.update(instance);
 	}
 
+	/**
+	 * Reuses an open amendment for the same request, refreshing its instructions,
+	 * or creates a fully initialized draft when none exists.
+	 */
+	@Override
+	@PermitAll
+	public ModificacioSolicitudJPA obtenirOCrearEsmenaSolicitud(SolicitudJPA solicitud, String instruccions)
+			throws I18NException {
+		if (solicitud == null || instruccions == null || instruccions.trim().isEmpty()) {
+			throw new I18NException("genapp.comodi", "Cal indicar una sol·licitud i les instruccions de l'esmena.");
+		}
+		if (instruccions.trim().length() > 2000) {
+			throw new I18NException("genapp.comodi", "Les instruccions de l'esmena no poden superar els 2000 caràcters.");
+		}
+
+		List<ModificacioSolicitud> pendents = select(Where.AND(
+				ModificacioSolicitudFields.SOLICITUDID.equal(solicitud.getSolicitudID()),
+				ModificacioSolicitudFields.ESMENA.equal(true),
+				ModificacioSolicitudFields.ESTATMODIFICACIO
+						.equal(Constants.ESTAT_MODIFICACIO_SOLICITUD_CREACIO)));
+		ModificacioSolicitudJPA esmena = null;
+		for (ModificacioSolicitud pendent : pendents) {
+			if (esmena == null || pendent.getModsoliID() < esmena.getModsoliID()) {
+				esmena = (ModificacioSolicitudJPA) pendent;
+			}
+		}
+
+		boolean crear = esmena == null;
+		if (crear) {
+			esmena = new ModificacioSolicitudJPA();
+			esmena.setEsmena(true);
+			esmena.setEstatModificacio(Constants.ESTAT_MODIFICACIO_SOLICITUD_CREACIO);
+			esmena.setSolicitantUsername(null);
+		}
+		if (crear || esmena.getProcedimentCodi() == null) {
+			inicialitzarDadesEsmena(esmena, solicitud);
+		}
+		esmena.setNotes(instruccions.trim());
+
+		return crear ? (ModificacioSolicitudJPA) create(esmena) : (ModificacioSolicitudJPA) update(esmena);
+	}
+
+	private void inicialitzarDadesEsmena(ModificacioSolicitudJPA esmena, SolicitudJPA solicitud) {
+		esmena.setSolicitudID(solicitud.getSolicitudID());
+		esmena.setProcedimentCodi(solicitud.getProcedimentCodi());
+		esmena.setProcedimentNom(solicitud.getProcedimentNom());
+		esmena.setEstatID(solicitud.getEstatSolicitud());
+		esmena.setDataInici(solicitud.getDataInici());
+		esmena.setDataFi(solicitud.getDataFi());
+		esmena.setProcedimentTipus(solicitud.getProcedimentTipus());
+		esmena.setOrganID(solicitud.getOrganid());
+		esmena.setConsentiment(solicitud.getConsentiment());
+		esmena.setDoCconsentimentID(solicitud.getFitxerConsentimentID());
+		esmena.setContacteTitularID(solicitud.getContacteTitularID());
+		esmena.setContacteSolicitantID(solicitud.getContacteSolicitantID());
+		esmena.setContacteGestAutID(solicitud.getContacteGestAutID());
+		esmena.setContacteAuditoriaID(solicitud.getContacteAuditoriaID());
+		esmena.setContacteTecnicID(solicitud.getContacteTecnicID());
+
+		String nomContacte = null;
+		String emailContacte = null;
+		if (solicitud.getContacteSolicitantID() != null) {
+			Contacte contacte = contacteLogicaEjb.findByPrimaryKey(solicitud.getContacteSolicitantID());
+			if (contacte != null) {
+				nomContacte = obtenerNombreCompleto(contacte);
+				emailContacte = contacte.getMail();
+			}
+		}
+		if (nomContacte == null || nomContacte.trim().isEmpty()) {
+			nomContacte = solicitud.getPersonacontacteold();
+		}
+		if (emailContacte == null || emailContacte.trim().isEmpty()) {
+			emailContacte = solicitud.getPersonacontacteemailold();
+		}
+		esmena.setContactenom(nomContacte);
+		esmena.setContactemail(emailContacte);
+	}
+
+	private String obtenerNombreCompleto(Contacte contacte) {
+		String nomComplet = contacte.getNombrecompleto();
+		if (nomComplet != null && !nomComplet.trim().isEmpty()) {
+			return nomComplet.trim();
+		}
+
+		StringBuilder nom = new StringBuilder();
+		for (String part : new String[] { contacte.getNom(), contacte.getLlinatge1(), contacte.getLlinatge2() }) {
+			if (part != null && !part.trim().isEmpty()) {
+				if (nom.length() > 0) {
+					nom.append(' ');
+				}
+				nom.append(part.trim());
+			}
+		}
+		return nom.toString();
+	}
+
 	@Override
 	public void acceptarModificacio(ModificacioSolicitudJPA modSoli) throws I18NException {
 		Long soliID = modSoli.getSolicitudID();
@@ -79,6 +186,11 @@ public class ModificacioSolicitudLogicaEJB extends ModificacioSolicitudEJB imple
 		solicitud.setConsentiment(modSoli.getConsentiment());
 		solicitud.setProcedimentTipus(modSoli.getProcedimentTipus());
 		solicitud.setDataFi(modSoli.getDataFi());
+		solicitud.setContacteTitularID(modSoli.getContacteTitularID());
+		solicitud.setContacteSolicitantID(modSoli.getContacteSolicitantID());
+		solicitud.setContacteGestAutID(modSoli.getContacteGestAutID());
+		solicitud.setContacteAuditoriaID(modSoli.getContacteAuditoriaID());
+		solicitud.setContacteTecnicID(modSoli.getContacteTecnicID());
 		
 		//Afegir el nou codi SIA a la Convocatoria, si no es null.
 		log.info("Codi SIA Anterior: " + solicitud.getCodiSiaConv());
@@ -101,10 +213,20 @@ public class ModificacioSolicitudLogicaEJB extends ModificacioSolicitudEJB imple
 			afegirDocumentSolicitudAmbFitxer(docConsentiment, nom, tipus, soliID);
 		}
 
-		// 3. Cambiar estado de la solicitud. Despues de un cambio, hay que enviarlo a Madrid.
-		solicitud.setEstatSolicitud(Constants.SOLI_ESTAT_PENDENT_ENVIAR_MADRID);
+		// Reanudar desde el punto del flujo en que se solicitó la corrección.
+		Long estatPosterior = obtenirEstatPosteriorAcceptacio(modSoli.getEstatID());
+		solicitud.setEstatSolicitud(estatPosterior);
 
-		// 4. Guardar cambios de la solicitud
+		Long infoMadridID = solicitud.getInfomadridid();
+		if (infoMadridID != null) {
+			InfoMadridJPA infoMadrid = infoMadridLogicaEjb.findByPrimaryKey(infoMadridID);
+			if (infoMadrid != null) {
+				infoMadrid.setEstatProcediment(estatPosterior);
+				infoMadridLogicaEjb.update(infoMadrid);
+			}
+		}
+
+		// Guardar cambios de la solicitud.
 		solicitudLogicaEjb.update(solicitud);
 
 		// 5. Actualizar serveis en estado de modificació
@@ -118,14 +240,39 @@ public class ModificacioSolicitudLogicaEJB extends ModificacioSolicitudEJB imple
 		List<SolicitudServei> serveisPerModificar = solicitudServeiLogicaEjb.select(Where.AND(wSoli, wEstats));
 
 		for (SolicitudServei ss : serveisPerModificar) {
-		    ss.setEstatSolicitudServeiID(Constants.ESTAT_SOLICITUD_SERVEI_PENDENT_AUTORITZAR);
+		    ss.setEstatSolicitudServeiID(estatPosterior == Constants.SOLI_ESTAT_PENDENT_ENVIAR_MADRID
+		            ? Constants.ESTAT_SOLICITUD_SERVEI_PENDENT_AUTORITZAR
+		            : Constants.ESTAT_SOLICITUD_SERVEI_REBUT);
 		    solicitudServeiLogicaEjb.update(ss);
 		}
 		
 		//Actualitzar estat de la modificació a Solicitada.
 		modSoli.setEstatModificacio(Constants.ESTAT_MODIFICACIO_SOLICITUD_ACEPTADA);
+		update(modSoli);
 
 		log.info("Modificació de la solicitud [" + soliID + "] acceptada correctament.");
+	}
+
+	private Long obtenirEstatPosteriorAcceptacio(Long estatEnSollicitarCanvis) {
+		if (estatEnSollicitarCanvis == null) {
+			return Constants.SOLI_ESTAT_PENDENT_ENVIAR_MADRID;
+		}
+		if (estatEnSollicitarCanvis == Constants.SOLI_ESTAT_PENDENT_DISTRIBUCIO) {
+			return Constants.SOLI_ESTAT_PENDENT_DISTRIBUCIO;
+		}
+		if (estatEnSollicitarCanvis == Constants.SOLI_ESTAT_PENDENT_Enviar_Director) {
+			return Constants.SOLI_ESTAT_PENDENT_Enviar_Director;
+		}
+		if (estatEnSollicitarCanvis == Constants.SOLI_ESTAT_PENDENT_Firma_Director) {
+			return Constants.SOLI_ESTAT_PENDENT_Enviar_Director;
+		}
+		if (estatEnSollicitarCanvis == Constants.SOLI_ESTAT_PENDENT_Enviar_Cedents) {
+			return Constants.SOLI_ESTAT_PENDENT_Enviar_Cedents;
+		}
+		if (estatEnSollicitarCanvis == Constants.SOLI_ESTAT_PENDENT_Firma_Cedent) {
+			return Constants.SOLI_ESTAT_PENDENT_Enviar_Cedents;
+		}
+		return Constants.SOLI_ESTAT_PENDENT_ENVIAR_MADRID;
 	}
 	
     private void afegirDocumentSolicitudAmbFitxer(FitxerJPA fitxer, String nom, Long tipus, Long soliID) throws I18NException  {

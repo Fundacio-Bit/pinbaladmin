@@ -106,6 +106,7 @@
 	width: fit-content;
 	margin: auto;
 	max-width: 65rem;
+	white-space: pre-wrap;
 }
 </style>
 
@@ -114,18 +115,13 @@
 
 	document.getElementById("modificacioSolicitud.procedimentCodi").readOnly = "readOnly";
 	document.getElementById("modificacioSolicitud.dataInici").readOnly = "readOnly";
-/* 	
-	document.getElementById("modificacioSolicitud.dataFi").readOnly = "readOnly";
- */
-/* 	document.getElementById("modificacioSolicitud_estatID").setAttribute(
-			"disabled", "disabled"); */
-	document.getElementById("modificacioSolicitud_organID").setAttribute(
-			"disabled", "disabled");
+ 	
+	// document.getElementById("modificacioSolicitud.dataFi").readOnly = "readOnly";
+	// document.getElementById("modificacioSolicitud_estatID").setAttribute("disabled", "disabled"); 
+
+	document.getElementById("modificacioSolicitud.organID").setAttribute("disabled", "disabled");
 
 	$(function() {
-
-		$(".module_content").prepend($("#instructions"));
-
 		$(".module_content").append($("#llistatServeisActuals"));
 		$(".module_content").append($("#includedContentSolicitudServei"));
 
@@ -134,12 +130,9 @@
 	});
 </script>
 	
-	<c:if test="${not empty instructions}">
-	    <div id="instructions">
-	        <c:out value="${instructions}" escapeXml="false"/>
-	    </div>
+	<c:if test="${not empty fn:trim(instructions)}">
+		<div id="instructions"><c:out value="${fn:trim(instructions)}"/></div>
 	</c:if>
-
 
 	<div id="includedContentSolicitudServei"></div>
 
@@ -186,10 +179,14 @@
 				<tr id="titolConsentiment" class="titolRow">
 					<td colspan="2" class="titolSection">Dades Consentiment</td>
 				</tr>
+
+				<tr id="titolContactes" class="titolRow">
+					<td colspan="2" class="titolSection">Dades Contactes</td>
+				</tr>
 			</table>
 
 
-			<script>
+<script type="text/javascript">
   $(document).ready(function () {
 
 	  $("#submitNormaBtn").click(function (e) {
@@ -217,6 +214,9 @@
     $("#titolProcediment").insertBefore("#modificacioSolicitud_procedimentCodi_rowid");
     $("#titolResponsable").insertBefore("#modificacioSolicitud_responsableProcNom_rowid");
     $("#titolConsentiment").insertBefore("#modificacioSolicitud_consentiment_rowid");
+    $("#titolContactes").insertBefore("#modificacioSolicitud_contacteTitularID_rowid");
+
+	$("#instructions").insertBefore("#modificacioSolicitud_tableid");
 
   });
   
@@ -224,6 +224,7 @@
 		console.log('submitForm');
 		
 		var errors = [];
+		var esmena = ${modificacioSolicitudForm.modificacioSolicitud.esmena};
 		
 		function checkField(id, label) {
 			var el = document.getElementById(id);
@@ -238,10 +239,12 @@
 		// Validar campos obligatorios
 		// Nota: responsableProcNom ya no se edita, se muestra desde la solicitud original
 		checkField("modificacioSolicitud.procedimentTipus", "Tipo de procedimiento");
-		checkField("modificacioSolicitud.codiSiaNou", "Codigo SIA nuevo");
+		if (!esmena) {
+			checkField("modificacioSolicitud.codiSiaNou", "Codigo SIA nuevo");
+		}
 		
 		// Datos de consentimiento (usando el ID conocido con guion bajo)
-		var consentimentEl = document.getElementById('modificacioSolicitud_consentiment');
+		var consentimentEl = document.getElementById('modificacioSolicitud.consentiment');
 		if (!consentimentEl || !consentimentEl.value || consentimentEl.value.trim() === "") {
 			errors.push("Datos de consentimiento");
 		}
@@ -299,6 +302,8 @@
 
 
 	</form>
+
+	<%@ include file="contacteSelector.jsp" %>
 
 	<form id="formNorma" method="post" enctype="multipart/form-data"
 		action="/pinbaladmin/public/modificarsolicitud/afegirNorma">
