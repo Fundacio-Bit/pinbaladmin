@@ -250,10 +250,18 @@
 | **19** | PENDENT_ENVIAR_MADRID | 👤🤖 | 📤 Enviar Madrid | 20/30/44 |
 | **20** | PENDENT_AUTORITZAR | 🤖 | 🔍 Consultar cada 30min | 40/39/30 |
 | **30** | ESMENES | 🤖 | 📧 Email rechazo | - |
-| **33** | CANVI_PENDENT_REVISAR | 👤 | 📋 Revisar + ✅ Aprobar | 19 |
+| **33** | CANVI_PENDENT_REVISAR | 👤 | 📋 Revisar + ✅ Aprobar | Según estado anterior |
 | **39** | AUTORITZAT_Parcial | 🤖 | 💾 Marcar OK/KO | - |
 | **40** | AUTORITZAT | 🤖 | 💾 Autorizar + 📧 Email | - |
 | **44** | ERROR_ENVIANT_MADRID | 🤖 | ⏱️ Reintento 02:00 | 19/20 |
+
+Al aceptar los cambios de una enmienda o modificación, el estado previo guardado en
+la modificación determina dónde se reanuda el trámite: 5 vuelve a 5, 11 vuelve a
+11 y 15 vuelve a 11 para revisar y volver a generar/enviar el documento de firma.
+En el flujo de cedentes, 12 vuelve a 12 y 16 vuelve a 12 para reenviar la
+documentación. Si el trámite ya había llegado a Madrid (incluidas las enmiendas
+solicitadas por Madrid o los procedimientos autorizados), vuelve a 19 para su envío
+o reenvío.
 
 ---
 

@@ -387,6 +387,15 @@ Autorizado    Desestimado
                Nueva soli
 ```
 
+Cuando se acepta una enmienda o modificación, no siempre se pasa a 19. Se retoma
+la fase en la que estaba la solicitud al abrirse la enmienda: estado 5 vuelve a 5,
+estado 11 vuelve a 11 y estado 15 vuelve a 11 porque el documento pendiente de
+firma debe regenerarse con los cambios. En el flujo de cedentes, estado 12 vuelve
+a 12 y estado 16 vuelve a 12 para reenviar la documentación. Si ya se había
+llegado al envío a Madrid, la solicitud vuelve a 19. Los servicios modificados
+quedan como recibidos (10) en las fases previas a Madrid y como pendientes de
+autorización (40) cuando se reanuda en 19.
+
 ### FLUJO MODIFICACIÓN (Sobre Autorizado)
 
 ```
