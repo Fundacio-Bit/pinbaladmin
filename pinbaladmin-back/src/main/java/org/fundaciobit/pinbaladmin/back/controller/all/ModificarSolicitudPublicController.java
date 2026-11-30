@@ -11,7 +11,9 @@ import java.net.URL;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Properties;
 
@@ -24,6 +26,7 @@ import org.fundaciobit.genapp.common.filesystem.FileSystemManager;
 import org.fundaciobit.genapp.common.i18n.I18NArgumentString;
 import org.fundaciobit.genapp.common.i18n.I18NException;
 import org.fundaciobit.genapp.common.i18n.I18NValidationException;
+import org.fundaciobit.genapp.common.query.Field;
 import org.fundaciobit.genapp.common.query.Where;
 import org.fundaciobit.genapp.common.web.HtmlUtils;
 import org.fundaciobit.genapp.common.web.controller.FilesFormManager;
@@ -59,6 +62,7 @@ import org.fundaciobit.pinbaladmin.model.entity.Servei;
 import org.fundaciobit.pinbaladmin.model.entity.Solicitud;
 import org.fundaciobit.pinbaladmin.model.entity.SolicitudServei;
 import org.fundaciobit.pinbaladmin.model.fields.ModificacioSolicitudFields;
+import org.fundaciobit.pinbaladmin.model.fields.ContacteFields;
 import org.fundaciobit.pinbaladmin.model.fields.SolicitudFields;
 import org.fundaciobit.pinbaladmin.model.fields.SolicitudServeiFields;
 import org.fundaciobit.pinbaladmin.persistence.EventJPA;
@@ -256,6 +260,84 @@ public class ModificarSolicitudPublicController extends ModificacioSolicitudCont
 
 		return form;
 	}
+
+	private List<StringKeyValue> getReferenceListForPublicContactes(Where where) throws I18NException {
+		return contacteLogicaEjb.getLlistaContactesWhere(where, false, true);
+	}
+
+	@Override
+	public List<StringKeyValue> getReferenceListForContacteTitularID(HttpServletRequest request, ModelAndView mav,
+			ModificacioSolicitudForm form, Where where) throws I18NException {
+		return getContacteSeleccionat(form, CONTACTETITULARID,
+				form.getModificacioSolicitud().getContacteTitularID(), where);
+	}
+
+	@Override
+	public List<StringKeyValue> getReferenceListForContacteSolicitantID(HttpServletRequest request, ModelAndView mav,
+			ModificacioSolicitudForm form, Where where) throws I18NException {
+		return getContacteSeleccionat(form, CONTACTESOLICITANTID,
+				form.getModificacioSolicitud().getContacteSolicitantID(), where);
+	}
+
+	@Override
+	public List<StringKeyValue> getReferenceListForContacteGestAutID(HttpServletRequest request, ModelAndView mav,
+			ModificacioSolicitudForm form, Where where) throws I18NException {
+		return getContacteSeleccionat(form, CONTACTEGESTAUTID,
+				form.getModificacioSolicitud().getContacteGestAutID(), where);
+	}
+
+	@Override
+	public List<StringKeyValue> getReferenceListForContacteAuditoriaID(HttpServletRequest request, ModelAndView mav,
+			ModificacioSolicitudForm form, Where where) throws I18NException {
+		return getContacteSeleccionat(form, CONTACTEAUDITORIAID,
+				form.getModificacioSolicitud().getContacteAuditoriaID(), where);
+	}
+
+	@Override
+	public List<StringKeyValue> getReferenceListForContacteTecnicID(HttpServletRequest request, ModelAndView mav,
+			ModificacioSolicitudForm form, Where where) throws I18NException {
+		return getContacteSeleccionat(form, CONTACTETECNICID,
+				form.getModificacioSolicitud().getContacteTecnicID(), where);
+	}
+
+	private List<StringKeyValue> getContacteSeleccionat(ModificacioSolicitudForm form, Field<?> field,
+			Long contacteID, Where where) throws I18NException {
+		if (form.isHiddenField(field) || contacteID == null) {
+			return java.util.Collections.emptyList();
+		}
+		return getReferenceListForPublicContactes(
+				Where.AND(where, ContacteFields.CONTACTEID.equal(contacteID)));
+	}
+
+	@Override
+	public List<StringKeyValue> getReferenceListForContacteTitularID(HttpServletRequest request, ModelAndView mav,
+			Where where) throws I18NException {
+		return getReferenceListForPublicContactes(where);
+	}
+
+	@Override
+	public List<StringKeyValue> getReferenceListForContacteSolicitantID(HttpServletRequest request, ModelAndView mav,
+			Where where) throws I18NException {
+		return getReferenceListForPublicContactes(where);
+	}
+
+	@Override
+	public List<StringKeyValue> getReferenceListForContacteGestAutID(HttpServletRequest request, ModelAndView mav,
+			Where where) throws I18NException {
+		return getReferenceListForPublicContactes(where);
+	}
+
+	@Override
+	public List<StringKeyValue> getReferenceListForContacteAuditoriaID(HttpServletRequest request, ModelAndView mav,
+			Where where) throws I18NException {
+		return getReferenceListForPublicContactes(where);
+	}
+
+	@Override
+	public List<StringKeyValue> getReferenceListForContacteTecnicID(HttpServletRequest request, ModelAndView mav,
+			Where where) throws I18NException {
+		return getReferenceListForPublicContactes(where);
+	}
 	
 	/**
 	 * Carga los datos de contacto de la solicitud original para mostrarlos como información read-only
@@ -316,7 +398,7 @@ public class ModificarSolicitudPublicController extends ModificacioSolicitudCont
 	/**
 	 * Obtiene el nombre completo de un contacto
 	 */
-	private String obtenerNombreCompleto(Contacte contacte) {
+	protected String obtenerNombreCompleto(Contacte contacte) {
 		String nom = contacte.getNombrecompleto();
 		if (nom == null || nom.trim().isEmpty()) {
 			StringBuilder sb = new StringBuilder();
@@ -438,7 +520,9 @@ public class ModificarSolicitudPublicController extends ModificacioSolicitudCont
 		mod.setEstatID(solicitud.getEstatSolicitud());
 		mod.setDataInici(solicitud.getDataInici());
 		mod.setDataFi(solicitud.getDataFi());
-		mod.setNotes(solicitud.getPinfo()); // o el campo correcto
+		if (!isEsmena()) {
+			mod.setNotes(solicitud.getPinfo());
+		}
 		mod.setProcedimentTipus(solicitud.getProcedimentTipus());
 
 		mod.setOrganID(solicitud.getOrganid());
@@ -446,6 +530,11 @@ public class ModificarSolicitudPublicController extends ModificacioSolicitudCont
 //		mod.setResponsableProceMail(solicitud.getResponsableProcEmail());
 		mod.setConsentiment(solicitud.getConsentiment());
 		mod.setDoCconsentimentID(solicitud.getFitxerConsentimentID());
+		mod.setContacteTitularID(solicitud.getContacteTitularID());
+		mod.setContacteSolicitantID(solicitud.getContacteSolicitantID());
+		mod.setContacteGestAutID(solicitud.getContacteGestAutID());
+		mod.setContacteAuditoriaID(solicitud.getContacteAuditoriaID());
+		mod.setContacteTecnicID(solicitud.getContacteTecnicID());
 		
 //		List<Long> listDocumentsSolicitud = documentSolicitudLogicaEjb.executeQuery(DocumentSolicitudFields.DOCUMENTID,
 //				DocumentSolicitudFields.SOLICITUDID.equal(solicitudID));
@@ -768,6 +857,23 @@ public class ModificarSolicitudPublicController extends ModificacioSolicitudCont
 	public ModificacioSolicitudJPA update(HttpServletRequest request, ModificacioSolicitudJPA modificacio)
 			throws I18NException, I18NValidationException {
 
+		if (isEsmena()) {
+			Long modsoliID = modificacio.getModsoliID();
+			Long solicitudID = modificacio.getSolicitudID();
+			if (modsoliID == null || solicitudID == null) {
+				throw new I18NException("genapp.comodi", "L'enllaç d'esmena no és vàlid o ja s'ha utilitzat.");
+			}
+			ModificacioSolicitudJPA esmenaGuardada = modificacioSolicitudLogicaEjb.findByPrimaryKey(modsoliID);
+			if (esmenaGuardada == null || !esmenaGuardada.isEsmena()
+					|| !solicitudID.equals(esmenaGuardada.getSolicitudID())
+					|| !Constants.ESTAT_MODIFICACIO_SOLICITUD_CREACIO
+							.equals(esmenaGuardada.getEstatModificacio())) {
+				throw new I18NException("genapp.comodi", "L'enllaç d'esmena no és vàlid o ja s'ha utilitzat.");
+			}
+			modificacio.setSolicitudID(esmenaGuardada.getSolicitudID());
+			modificacio.setEstatID(esmenaGuardada.getEstatID());
+		}
+
 		Long soliID = modificacio.getSolicitudID();
 		SolicitudJPA solicitudOriginal = solicitudLogicaEjb.findByPrimaryKey(soliID);
 
@@ -776,17 +882,24 @@ public class ModificarSolicitudPublicController extends ModificacioSolicitudCont
 		crearEventModificacio(modificacio, msg);
 		
 		// Missatge al solicitant indicant que hem rebut l'esmena.
-		enviarMissatgeAlSolicitant(modificacio);
+		try {
+			enviarMissatgeAlContacte(modificacio);
+			log.info("Missatge enviat al solicitant " + modificacio.getSolicitantMail());
+		} catch (Exception e) {
+			log.error("Error enviant missatge al solicitant " + modificacio.getSolicitantMail(), e);
+		}
 
 		// Actualitzar estat solicitud a PENDENT_REVISIO_MODIFICACIO
 		solicitudOriginal.setEstatSolicitud(Constants.SOLI_ESTAT_CANVI_PENDENT_REVISAR);
 		
 		Long infoMadridID = solicitudOriginal.getInfomadridid();
-		InfoMadrid im = infoMadridLogicaEjb.findByPrimaryKey(infoMadridID);
-		long nouEstat = Constants.SOLI_ESTAT_CANVI_PENDENT_REVISAR;
-
-		im.setEstatProcediment(nouEstat);
-		infoMadridLogicaEjb.update(im);
+		if (infoMadridID != null) {
+			InfoMadrid im = infoMadridLogicaEjb.findByPrimaryKey(infoMadridID);
+			if (im != null) {
+				im.setEstatProcediment(Constants.SOLI_ESTAT_CANVI_PENDENT_REVISAR);
+				infoMadridLogicaEjb.update(im);
+			}
+		}
 		
 		solicitudLogicaEjb.update(solicitudOriginal);
 		
@@ -833,8 +946,10 @@ public class ModificarSolicitudPublicController extends ModificacioSolicitudCont
 
 		msg.append("<div style='font-family: sans-serif;'>");
 
-		msg.append("<p><strong>Solicitud de modificació del procediment ").append(codiProcediment)
-				.append(".</strong></p>");
+		String tipusCanvi = isEsmena() ? "d'esmena" : "de modificació";
+		String articleCanvi = isEsmena() ? "l'esmena" : "la modificació";
+		msg.append("<p><strong>Sol·licitud ").append(tipusCanvi).append(" del procediment ")
+				.append(codiProcediment).append(".</strong></p>");
 
 		msg.append("<p>L'usuari <strong>").append(nomUsuari).append("</strong>");
 
@@ -842,7 +957,7 @@ public class ModificarSolicitudPublicController extends ModificacioSolicitudCont
 			msg.append("amb NIF <strong>").append(nifUsuari).append("</strong> (").append(loginUsuari).append(")");
 		}
 
-		msg.append(" ha tramitat la modificació de la solicitud <strong>").append(codiProcediment)
+		msg.append(" ha tramitat ").append(articleCanvi).append(" de la sol·licitud <strong>").append(codiProcediment)
 				.append("</strong>:</p>");
 
 		msg.append("<p><strong>Canvis realitzats:</strong></p><ul>");
@@ -861,7 +976,18 @@ public class ModificarSolicitudPublicController extends ModificacioSolicitudCont
 		String tpModificat = getTipusDocFromID(modificacio.getProcedimentTipus());
 
 		appendSiModificat(msg, "Tipus Procediment", tpOriginal, tpModificat);
-		appendSiModificat(msg, "Data Caducitat", original.getDataFi(), modificacio.getDataFi());
+		appendDataSiModificat(msg, "Data Fi", original.getDataFi(), modificacio.getDataFi());
+		Map<Long, String> descripcionsContactes = new HashMap<Long, String>();
+		appendContacteSiModificat(msg, "Titular", original.getContacteTitularID(),
+				modificacio.getContacteTitularID(), descripcionsContactes);
+		appendContacteSiModificat(msg, "Sol·licitant", original.getContacteSolicitantID(),
+				modificacio.getContacteSolicitantID(), descripcionsContactes);
+		appendContacteSiModificat(msg, "Gestió i autorització", original.getContacteGestAutID(),
+				modificacio.getContacteGestAutID(), descripcionsContactes);
+		appendContacteSiModificat(msg, "Auditoria", original.getContacteAuditoriaID(),
+				modificacio.getContacteAuditoriaID(), descripcionsContactes);
+		appendContacteSiModificat(msg, "Tècnic", original.getContacteTecnicID(),
+				modificacio.getContacteTecnicID(), descripcionsContactes);
 
 //		appendSiModificat(msg, "Responsable procediment", original.getResponsableProcNom(),
 //				modificacio.getResponsableProcNom());
@@ -951,12 +1077,68 @@ public class ModificarSolicitudPublicController extends ModificacioSolicitudCont
 		return msg.toString();
 	}
 
+	private void appendDataSiModificat(StringBuilder msg, String label, Timestamp original, Timestamp modificado) {
+		//Aqui nomes volem comparar la DATA, no l'hora, per tant fem un truncat a DATE.
+		
+		if (!Objects.equals(original != null ? original.toLocalDateTime().toLocalDate() : null,
+				modificado != null ? modificado.toLocalDateTime().toLocalDate() : null)) {
+			msg.append("<li><strong>").append(label).append(":</strong><br>").append("&nbsp;&nbsp;&nbsp;&nbsp;")
+					.append(original != null ? original.toLocalDateTime().toLocalDate() : "(buit)").append(" &rarr; ")
+					.append(modificado != null ? modificado.toLocalDateTime().toLocalDate() : "(buit)").append("</li>");
+		}
+		
+		
+		
+    }
+	
 	private void appendSiModificat(StringBuilder msg, String label, Object original, Object modificado) {
 		if (!Objects.equals(original, modificado)) {
 			msg.append("<li><strong>").append(label).append(":</strong><br>").append("&nbsp;&nbsp;&nbsp;&nbsp;")
 					.append(original != null ? original : "(buit)").append(" &rarr; ")
 					.append(modificado != null ? modificado : "(buit)").append("</li>");
 		}
+	}
+
+	private void appendContacteSiModificat(StringBuilder msg, String label, Long originalID, Long modificatID,
+			Map<Long, String> descripcionsContactes) throws I18NException {
+		if (!Objects.equals(originalID, modificatID)) {
+			appendSiModificat(msg, label, obtenirDescripcioContacte(originalID, descripcionsContactes),
+					obtenirDescripcioContacte(modificatID, descripcionsContactes));
+		}
+	}
+
+	private String obtenirDescripcioContacte(Long contacteID, Map<Long, String> descripcionsContactes)
+			throws I18NException {
+		if (contacteID == null) {
+			return null;
+		}
+		if (!descripcionsContactes.containsKey(contacteID)) {
+			Contacte contacte = contacteLogicaEjb.findByPrimaryKey(contacteID);
+			String descripcio;
+			if (contacte == null) {
+				descripcio = "Contacte " + contacteID;
+			} else {
+				String nom = obtenerNombreCompleto(contacte);
+				String email = contacte.getMail();
+				StringBuilder sb = new StringBuilder();
+				if (nom != null && !nom.trim().isEmpty()) {
+					sb.append(nom.trim());
+				}
+				if (email != null && !email.trim().isEmpty()) {
+					if (sb.length() > 0) {
+						sb.append(" (");
+					}
+					sb.append(email.trim());
+					if (nom != null && !nom.trim().isEmpty()) {
+						sb.append(")");
+					}
+				}
+				descripcio = sb.length() > 0 ? sb.toString() : "Contacte " + contacteID;
+			}
+			descripcionsContactes.put(contacteID,
+					org.springframework.web.util.HtmlUtils.htmlEscape(descripcio));
+		}
+		return descripcionsContactes.get(contacteID);
 	}
 
 	private String getTipusDocFromID(String id) {
@@ -1005,8 +1187,8 @@ public class ModificarSolicitudPublicController extends ModificacioSolicitudCont
 
 		String asumpte = "Solicitud " + (isEsmena() ? "d'esmena" : "de modificació") + " del procediment " + modificacio.getProcedimentCodi();
 
-		
-		event.setPersona(modificacio.getSolicitantNom());
+		//Es un "mensaje" que nos envía la persona de contato que recibió el enlace de esmena/modificación, para que quede constancia en el log de eventos.
+		event.setPersona(modificacio.getContactenom());
 		event.setAsumpte(asumpte);
 		event.setComentari(msg);
 
@@ -1018,7 +1200,7 @@ public class ModificarSolicitudPublicController extends ModificacioSolicitudCont
 	}
 
 	// Quien envia el mensaje
-	private void enviarMissatgeAlSolicitant(ModificacioSolicitudJPA modificacio) throws I18NException {
+	private void enviarMissatgeAlContacte(ModificacioSolicitudJPA modificacio) throws I18NException {
 		final Timestamp data = new Timestamp(System.currentTimeMillis());
 		final String caidIdentificadorConsulta = null;
 		final String caidNumeroSeguiment = null;
@@ -1044,7 +1226,7 @@ public class ModificarSolicitudPublicController extends ModificacioSolicitudCont
 		event.setAsumpte(asumpte);
 		event.setComentari(missatge);
 
-		// Es un comentari de contacte, no te destinatari.
+		// Es un comentari que enviam a la persona de contacte que va rebre l'enllaç de modificació/esmena confirmant que hem l'rebut correctament
 		event.setDestinatari(modificacio.getContactenom());
 		event.setDestinatarimail(modificacio.getContactemail());
 
@@ -1140,18 +1322,25 @@ public class ModificarSolicitudPublicController extends ModificacioSolicitudCont
 
 		// Redirigir al llistat d'events de la Solicitut que es modifica.
 
-		Long soliID = modificacioSolicitudForm.getModificacioSolicitud().getSolicitudID();
+		String url = getUrlEventsModificacio(modificacioSolicitudForm.getModificacioSolicitud());
+
+		log.info("redirectToEventsPinfo: " + url);
+		return "redirect:" + url;
+	}
+
+	public String getUrlEventsModificacio(ModificacioSolicitudJPA modificacio) {
+		Long soliID = modificacio.getSolicitudID();
 //		String destinatari = "Margarita Munar Florit";
-		String destinatari = modificacioSolicitudForm.getModificacioSolicitud().getSolicitantNom();
+		String destinatari = modificacio.getContactenom();
+
+		log.info("getRedirectWhenModified: soliID: " + soliID + ", destinatari: " + destinatari);
 		String cadenaDestinatari = "CONTACTE|" + destinatari;
 
 		String id = HibernateFileUtil.encryptFileID(soliID);
 		String dest = destinatari == null ? "" : ("/" + HibernateFileUtil.encryptString(cadenaDestinatari));
 
 		String url = EventSolicitudPublicController.CONTEXT_PATH + "/veureevents/" + id + dest;
-
-		log.info("redirectToEventsPinfo: " + url);
-		return "redirect:" + url;
+		return url;
 	}
 
 	@RequestMapping(value = "/afegirNorma", method = RequestMethod.POST)
