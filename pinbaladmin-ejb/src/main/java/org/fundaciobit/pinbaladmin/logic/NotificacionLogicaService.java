@@ -16,8 +16,8 @@ public interface NotificacionLogicaService {
 			+ "org.fundaciobit.pinbaladmin.logic.NotificacionLogicaService";
 
 	/**
-	 * Notifica a los tramitadores sobre una solicitud desestimada por Madrid. NO
-	 * envía email al contacto (mensaje de Madrid suele ser ilegible).
+	 * Registra el rechazo de Madrid para los tramitadores y prepara el borrador de
+	 * enmienda asociado. NO envía email al contacto.
 	 * 
 	 * @param solicitud    La solicitud desestimada
 	 * @param motivoMadrid El mensaje técnico de Madrid
@@ -25,6 +25,12 @@ public interface NotificacionLogicaService {
 	 */
 	void notificarDesestimacionATramitadores(SolicitudJPA solicitud, String motivoMadrid, String tipoProceso)
 			throws I18NException;
+
+	/**
+	 * Crea el borrador completo de enmienda y envía al solicitante las instrucciones
+	 * y el enlace para presentarla.
+	 */
+	void notificarEsmenaAContacto(SolicitudJPA solicitud, String comentariSolicitant) throws I18NException;
 
 	/**
 	 * Notifica al contacto que su solicitud ha sido autorizada. ENVÍA email al

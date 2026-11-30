@@ -8,6 +8,7 @@ import org.fundaciobit.pinbaladmin.commons.utils.Configuracio;
 import org.fundaciobit.pinbaladmin.commons.utils.Constants;
 import org.fundaciobit.pinbaladmin.model.entity.Contacte;
 import org.fundaciobit.pinbaladmin.persistence.EventJPA;
+import org.fundaciobit.pinbaladmin.persistence.ModificacioSolicitudJPA;
 import org.fundaciobit.pinbaladmin.persistence.SolicitudJPA;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,6 +37,9 @@ public class NotificacionLogicaEJB implements NotificacionLogicaService {
 	@EJB(mappedName = ContacteLogicaService.JNDI_NAME)
 	protected ContacteLogicaService contacteLogicaEjb;
 
+	@EJB(mappedName = ModificacioSolicitudLogicaService.JNDI_NAME)
+	protected ModificacioSolicitudLogicaService modificacioSolicitudLogicaEjb;
+
 	// ========================================================================
 	// MÉTODOS PÚBLICOS - Notificaciones específicas del flujo PREALTAS
 	// ========================================================================
@@ -47,10 +51,16 @@ public class NotificacionLogicaEJB implements NotificacionLogicaService {
 		String asunto = String.format("DESESTIMACIÓ des de Madrid: PROCÉS %s PROCEDIMENT %s", tipoProceso,
 				solicitud.getProcedimentCodi());
 
-		String mensaje = generarMensajeDesestimacionParaTramitadores(solicitud, motivoMadrid, tipoProceso);
-
 		log.info("Notificando desestimación a tramitadores (PRIVADO): solicitud={}, tipo={}", 
 				solicitud.getSolicitudID(), tipoProceso);
+
+		String instruccions = motivoMadrid == null || motivoMadrid.trim().isEmpty()
+				? "(Sense motiu especificat)"
+				: motivoMadrid;
+		ModificacioSolicitudJPA esmena = modificacioSolicitudLogicaEjb
+				.obtenirOCrearEsmenaSolicitud(solicitud, instruccions);
+		String mensaje = generarMensajeDesestimacionParaTramitadores(solicitud, motivoMadrid, tipoProceso,
+				esmena.getModsoliID());
 
 		// Tipo TRAMITADOR_PRIVAT = mensaje PRIVADO (solo tramitadores)
 		// Es una notificación de Madrid hacia nosotros, NO del contacto
@@ -59,6 +69,52 @@ public class NotificacionLogicaEJB implements NotificacionLogicaService {
 				asunto, mensaje, 
 				true // Marcar como no leído para llamar atención
 		);
+	}
+
+	@Override
+	public void notificarEsmenaAContacto(SolicitudJPA solicitud, String comentariSolicitant)
+			throws I18NException {
+		if (solicitud == null) {
+			throw new I18NException("genapp.comodi", "No s'ha trobat la sol·licitud per enviar l'esmena.");
+		}
+		if (comentariSolicitant == null || comentariSolicitant.trim().isEmpty()) {
+			throw new I18NException("genapp.comodi", "Cal indicar les modificacions que ha de fer el sol·licitant.");
+		}
+		String destinatari = null;
+		String emailDestinatari = null;
+
+		//Obtenim les dades del contacte sol·licitant de la solicitud per enviar l'esmena
+		Long contacteSolicitantID = solicitud.getContacteSolicitantID();
+
+		if (contacteSolicitantID != null) {
+			Contacte contacte = contacteLogicaEjb.findByPrimaryKey(contacteSolicitantID);
+			if (contacte != null) {
+				String nomContacte = obtenerNombreCompleto(contacte);
+				if (nomContacte != null && !nomContacte.trim().isEmpty()) {
+					destinatari = nomContacte;
+				}
+				if (contacte.getMail() != null && !contacte.getMail().trim().isEmpty()) {
+					emailDestinatari = contacte.getMail();
+				}
+			}
+		}
+
+		if (emailDestinatari == null || emailDestinatari.trim().isEmpty()) {
+			String msg = "El sol·licitant no té una adreça de correu electrònic associada. "
+					+ "No es pot enviar l'esmena automàticament. "
+					+ "Si us plau, contacteu amb el sol·licitant per informar-lo de les modificacions necessàries.";
+			throw new I18NException("genapp.comodi", msg);
+		}
+		if (destinatari == null || destinatari.trim().isEmpty()) {
+			destinatari = "Sol·licitant";
+		}
+
+		String asunto = "Esmena de la sol·licitud del procediment " + solicitud.getProcedimentCodi();
+		ModificacioSolicitudJPA esmena = modificacioSolicitudLogicaEjb
+				.obtenirOCrearEsmenaSolicitud(solicitud, comentariSolicitant);
+		String mensaje = generarMensajeEsmena(solicitud, comentariSolicitant, esmena.getModsoliID());
+		crearEventoPublicoConEmail(solicitud, Constants.SISTEMA_PINBALADMIN, destinatari, emailDestinatari,
+				asunto, mensaje);
 	}
 
 	@Override
@@ -305,39 +361,45 @@ public class NotificacionLogicaEJB implements NotificacionLogicaService {
 	// ========================================================================
 
 	/**
-	 * Genera el mensaje HTML para una desestimación.
+	 * Genera el mensaje HTML con las instrucciones indicadas por el tramitador.
 	 */
-	private String generarMensajeDesestimacion(SolicitudJPA solicitud, String motivoMadrid) {
-		String respostaMadrid = (motivoMadrid != null) ? motivoMadrid : "";
-		respostaMadrid = respostaMadrid.replace("\n", "<br>");
-
-		String urlEsmena = generarURLEsmena(solicitud);
-
-		String missatge = "<div style=\"margin: .5rem;\">" + "Bon dia,<br>" + "<br>"
-				+ "Des de la Plataforma Estatal d'Interoperabilitat (PID) han DESESTIMAT la sol·liciud d'autorització del procediment amb codi "
-				+ solicitud.getProcedimentCodi() + " . <br>" + "<br>" + "Ens indiquen el següent motiu:"
-				+ "<div style=\"margin: 1rem 2rem;font-style: italic;\">" + respostaMadrid + "</div>"
-				+ "Per poder tramitar aquesta esmena, podeu accedir al segënt enllaç:<br>"
-				+ "<button style=\"background-color: #4CAF50; border: none; color: white; padding: 12px 24px; "
-				+ "font-size: 16px; margin: 1rem 2rem; border-radius: 4px; cursor: pointer;\">\n" + "<a href='"
-				+ urlEsmena + "' style=\"color: white; text-decoration: none;\">Esmenar solicitud</a>\n" + "</button>"
+	private String generarMensajeEsmena(SolicitudJPA solicitud, String comentariSolicitant, Long modsoliID) {
+		String comentariHtml = escaparHtml(comentariSolicitant.trim())
+				.replace("\r\n", "\n").replace("\r", "\n").replace("\n", "<br>");
+		String urlEsmena = generarURLEsmena(solicitud, modsoliID);
+		String urlEsmenaHtml = escaparHtml(urlEsmena);
+		return "<div style=\"margin: .5rem;\">Bon dia,<br><br>"
+				+ "Per poder continuar tramitant la sol·licitud del procediment amb codi "
+				+ escaparHtml(solicitud.getProcedimentCodi())
+				+ ", us demanam que feu les modificacions següents:<br><br>"
+				+ "<div style=\"margin: 1rem 2rem;\">" + comentariHtml + "</div><br>"
+				+ "Podeu accedir al tràmit d'esmena mitjançant el següent enllaç:<br>"
+				+ "<a href=\"" + urlEsmenaHtml + "\" style=\"display: inline-block; background-color: #4CAF50; "
+				+ "border: none; color: #ffffff; padding: 12px 24px; font-size: 16px; margin: 1rem 2rem; "
+				+ "border-radius: 4px; text-decoration: none;\">Presentar esmena</a><br><br>"
+				+ "Si el botó no funciona, podeu accedir al tràmit des d'aquest enllaç:<br>"
+				+ "<a href=\"" + urlEsmenaHtml + "\">" + urlEsmenaHtml + "</a><br><br>"
 				+ "</div>";
+	}
 
-		return missatge;
+	private String escaparHtml(String valor) {
+		return valor == null ? "" : valor.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+				.replace("\"", "&quot;").replace("'", "&#39;");
 	}
 
 	/**
 	 * Genera el mensaje HTML para una desestimación dirigido a TRAMITADORES.
 	 * Incluye información técnica y deja claro que es una notificación interna.
 	 */
-	private String generarMensajeDesestimacionParaTramitadores(SolicitudJPA solicitud, String motivoMadrid, String tipoProceso) {
+	private String generarMensajeDesestimacionParaTramitadores(SolicitudJPA solicitud, String motivoMadrid,
+			String tipoProceso, Long modsoliID) {
 		String respostaMadrid = (motivoMadrid != null) ? motivoMadrid : "(Sense motiu especificat)";
-		respostaMadrid = respostaMadrid.replace("\n", "<br>");
+		respostaMadrid = escaparHtml(respostaMadrid).replace("\r\n", "\n").replace("\r", "\n").replace("\n", "<br>");
 		
-		String urlEsmena = generarURLEsmena(solicitud);
+		String urlEsmena = escaparHtml(generarURLEsmena(solicitud, modsoliID));
 
 		Long contacteID = solicitud.getContacteSolicitantID();
-		Contacte solicitant = contacteLogicaEjb.findByPrimaryKey(contacteID);
+		Contacte solicitant = contacteID == null ? null : contacteLogicaEjb.findByPrimaryKey(contacteID);
 		
 		
 		
@@ -348,7 +410,11 @@ public class NotificacionLogicaEJB implements NotificacionLogicaService {
 				+ "• <strong>Tipus de procés:</strong> " + tipoProceso + "<br>"
 				+ "• <strong>Procediment:</strong> " + solicitud.getProcedimentCodi() + "<br>"
 				+ "• <strong>ID Sol·licitud:</strong> " + solicitud.getSolicitudID() + "<br>"
-				+ "• <strong>Contacte:</strong> " + (solicitant.getNombrecompleto() != null ? solicitant.getNombrecompleto() : "N/D") + "<br>"
+				+ "• <strong>Contacte:</strong> "
+				+ (solicitant != null && solicitant.getNombrecompleto() != null
+						? escaparHtml(solicitant.getNombrecompleto())
+						: "N/D")
+				+ "<br>"
 				+ "</div><br>"
 				+ "<strong>Motiu de la desestimació:</strong><br>"
 				+ "<div style=\"margin: 0.5rem 1rem; padding: 0.5rem; background-color: #f8f9fa; border-left: 3px solid #dc3545; font-style: italic;\">"
@@ -373,10 +439,28 @@ public class NotificacionLogicaEJB implements NotificacionLogicaService {
 	/**
 	 * Genera la URL para esmenar una solicitud.
 	 */
-	private String generarURLEsmena(SolicitudJPA solicitud) {
+	private String generarURLEsmena(SolicitudJPA solicitud, Long modsoliID) {
 		String url = Configuracio.getAppBackUrl() + "/public/esmenarSolicitud/tramitEsmena/"
-				+ solicitud.getSolicitudID();
+				+ solicitud.getSolicitudID() + "?modsoliID=" + modsoliID;
 		return url;
+	}
+
+	private String obtenerNombreCompleto(Contacte contacte) {
+		String nombreCompleto = contacte.getNombrecompleto();
+		if (nombreCompleto != null && !nombreCompleto.trim().isEmpty()) {
+			return nombreCompleto.trim();
+		}
+
+		StringBuilder nombre = new StringBuilder();
+		for (String parte : new String[] { contacte.getNom(), contacte.getLlinatge1(), contacte.getLlinatge2() }) {
+			if (parte != null && !parte.trim().isEmpty()) {
+				if (nombre.length() > 0) {
+					nombre.append(' ');
+				}
+				nombre.append(parte.trim());
+			}
+		}
+		return nombre.toString();
 	}
 
 	/**
