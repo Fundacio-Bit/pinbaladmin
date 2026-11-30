@@ -895,7 +895,7 @@ public class EntitatOperadorController extends EntitatController {
 			String codiUsuari = PinbalClientConnection.getDefaultConnection().username;
 			String codiEntitat = entitat.getCodiPinbal();
 
-			log.info("      Autoritzant usuari al procediment...");
+			log.info("      Autoritzant usuari al procediment..." + codiUsuari + " a l'entitat: " + codiEntitat);
 
 			List<ProcedimentServei> procedimentServei = new ArrayList<ProcedimentServei>();
 

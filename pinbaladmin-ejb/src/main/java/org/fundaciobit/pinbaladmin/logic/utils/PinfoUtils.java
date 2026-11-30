@@ -254,10 +254,11 @@ public final class PinfoUtils {
 		private List<ServeiBasic> serveisPinbalEntitat;
 
 		public PinbalContext(String entitatCif) throws I18NException {
+			boolean isProduccio = true;
 
 			this.entitatCif = entitatCif;
 			
-			PinbalClientConnection c = PinbalClientConnection.getDefaultConnection();
+			PinbalClientConnection c = PinbalClientConnection.getConnection(isProduccio);
 			final LogLevel logLevel = LogLevel.INFO;
 
 			ServeiClient serveiClient = new ServeiClient(c.baseUrl, c.username, c.password, logLevel);

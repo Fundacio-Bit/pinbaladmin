@@ -2,6 +2,7 @@ package org.fundaciobit.pinbaladmin.logic.utils.pinbalutils;
 
 import java.sql.Timestamp;
 import java.util.List;
+import java.util.Objects;
 
 import javax.ejb.Stateless;
 
@@ -40,6 +41,7 @@ public class PinbalUtilsConsultaLogicaEJB extends PinbalUtilsCommon implements P
 			throws I18NException {
 		
 		SolicitudJPA solicitud = solicitudLogicaEjb.findByPrimaryKey(soliID);
+		Long estatAnterior = solicitud.getEstatSolicitud();
 		Retorno retorno = null;
 		
 	    try {
@@ -52,8 +54,10 @@ public class PinbalUtilsConsultaLogicaEJB extends PinbalUtilsCommon implements P
 	    	InfoMadridJPA infoMad = this.procesarRetornoPinbal(retorno, titular, solicitud);
 	        log.info("Respuesta procesada. InfoMad: " + solicitud.getInfomadridid());
 	        
-	        // 3. Informar al contacto si hay cambios.
-	        this.informarContacteCanvisEstat(solicitud, infoMad);
+	        // 3. Informar solo cuando cambia el estado, no en cada consulta repetida.
+	        if (estatAnterior != solicitud.getEstatSolicitud()) {
+	            this.informarContacteCanvisEstat(solicitud, infoMad);
+	        }
 	        
 	        
 	    } catch (Throwable e) {

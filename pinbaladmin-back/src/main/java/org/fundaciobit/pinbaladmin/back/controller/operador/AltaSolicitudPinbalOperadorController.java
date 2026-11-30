@@ -512,6 +512,10 @@ public class AltaSolicitudPinbalOperadorController {
     		nif = "43120476F";
     		fullName = "Toni Trobat Obrador";
     		break;
+		case "u98809":
+			nif = "41539704W";
+			fullName = "María Estefanía Tello Pérez";
+			break;
 		default:
 			nif = "00000000T";
 			fullName = "Usuari Anonim 00000000T";

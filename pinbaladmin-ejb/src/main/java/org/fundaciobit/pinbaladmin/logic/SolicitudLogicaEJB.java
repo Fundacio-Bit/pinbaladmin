@@ -1113,6 +1113,8 @@ public class SolicitudLogicaEJB extends SolicitudEJB implements SolicitudLogicaS
 				p.setCodiSia(procedimentAPinbal.getCodiSia());
 				p.setValorCampAutomatizado(procedimentAPinbal.getValorCampAutomatizado());
 
+
+				log.info("Actualitzant procediment " + solicitud.getProcedimentCodi() + " a PINBAL amb ID: " + idSolicitudPinbal);
 				procedimentClient.updateProcediment(idSolicitudPinbal, p);
 				log.info("Procediment " + solicitud.getProcedimentCodi() + " actualizado en PINBAL.");
 			}
@@ -1206,6 +1208,10 @@ public class SolicitudLogicaEJB extends SolicitudEJB implements SolicitudLogicaS
 		try {
 			es.caib.pinbal.client.procediments.Procediment p = client.getProcediment(procedimentCodi, entitatCodi);
 			log.info("Procediment " + procedimentCodi + " encontrado en PINBAL para la entidad " + entitatCodi);
+			log.info("Procediment PINBAL: \n");
+			log.info(p == null ? "null" : p.toString());
+			
+			log.info("ID Procediment PINBAL: " + p.getId());
 			return p;
 		} catch (RuntimeException e) {
 			if (e.getMessage() != null && e.getMessage().contains("Recurs no trobat")) {
@@ -1221,8 +1227,13 @@ public class SolicitudLogicaEJB extends SolicitudEJB implements SolicitudLogicaS
 	}
 
 	private ProcedimentClient createProcedimentClient(boolean produccio) {
-		return new ProcedimentClient(Configuracio.getApiPinbalClientUrl(produccio), Configuracio.getApiPinbalClientUsername(produccio),
-				Configuracio.getApiPinbalClientPassword(produccio), LogLevel.INFO);
+		String url = Configuracio.getApiPinbalClientUrl(produccio);
+		String username = Configuracio.getApiPinbalClientUsername(produccio);
+		String password = Configuracio.getApiPinbalClientPassword(produccio);
+		
+		log.info("Creant ProcedimentClient amb URL: " + url + ", username: " + username + ", produccio: " + produccio);
+		
+		return new ProcedimentClient(url, username, password, LogLevel.INFO);
 	}
 
 	private es.caib.pinbal.client.procediments.Procediment buildProcedimentPinbal(SolicitudJPA solicitud,
@@ -1262,9 +1273,13 @@ public class SolicitudLogicaEJB extends SolicitudEJB implements SolicitudLogicaS
         
         List<es.caib.pinbal.client.recobriment.v2.Entitat> entitats;
 		try {
+			log.info("Obteniendo listado de entidades de PINBAL...");
 			entitats = clientRecobriment.getEntitats();
+			log.info("Listado de entidades obtenido. Total: " + entitats.size());
 		} catch (IOException e) {
-			throw new IllegalStateException("Error obteniendo el listado de entidades de PINBAL", e);
+			String msg = "Error obteniendo el listado de entidades de PINBAL. " + e.getMessage();
+			log.error(msg, e);
+			throw new IllegalStateException(msg, e);
 			
 		}
         

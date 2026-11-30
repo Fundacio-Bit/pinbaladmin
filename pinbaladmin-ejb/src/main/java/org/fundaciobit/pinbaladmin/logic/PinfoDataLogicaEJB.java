@@ -470,6 +470,7 @@ public class PinfoDataLogicaEJB extends PinfoDataEJB implements PinfoDataLogicaS
 
 		for (UsuariData usuari : dades.getUsuaris()) {
 			try {
+				log.info("Processant usuari " + usuari.getUsuariCodi() + " amb " + usuari.getProcediments().size() + " procediments.");
 				processarUsuari(usuari, pinbal, ctx);
 				ctx.incrementarUsuarisOK();
 
@@ -499,11 +500,11 @@ public class PinfoDataLogicaEJB extends PinfoDataEJB implements PinfoDataLogicaS
 		List<ProcedimentServei> permisos = new ArrayList<>();
 		
 		for (ProcedimentData procedimentData : usuari.getProcediments()) {
-
+			log.info("Procesant procediment " + procedimentData.getCodi() + " per usuari " + codiUsuari);
 			ctx.logTecnic("│  ├─ PROCEDIMENT: " + procedimentData.getCodi());
 
 			Procediment procediment = obtenirProcedimentPinbalCache(procedimentData.getCodi(), pinbal);
-
+			log.info("Procediment " + procedimentData.getCodi() + " obtingut de Pinbal: " + (procediment != null));
 			if (procediment == null) {
 				ctx.logTecnic("│  │  ✗ Procediment no existeix");
 				ctx.logTramitador("S'ha detectat un procediment no vàlid i s'ha ignorat.");
@@ -774,7 +775,7 @@ public class PinfoDataLogicaEJB extends PinfoDataEJB implements PinfoDataLogicaS
 	}
 
 	private void assignarPermisosPinbal(String codiUsuari,
-			List<ProcedimentServei> procedimentServeiList, PinbalContext pinbal) {
+			List<ProcedimentServei> procedimentServeiList, PinbalContext pinbal) throws I18NException {
 
 		if (procedimentServeiList.isEmpty()) {
 			return;
@@ -784,9 +785,22 @@ public class PinfoDataLogicaEJB extends PinfoDataEJB implements PinfoDataLogicaS
 		PermisosServei permisosServei = new PermisosServei(codiUsuari, entitatCif, procedimentServeiList);
 
 		try {
+			
+			log.info("Permisos que s'assignaran");
+			log.info(permisosServei.toString());
+			
 			pinbal.getUsuariClient().grantPermissions(codiUsuari, permisosServei);
+//			UsuariClient usuariClient = pinbal.getUsuariClient();
+//			
+//			usuariClient.grantPermissions(codiUsuari, permisosServei);
+			
+			log.info("Permisos assignats correctament a usuari " + codiUsuari);
+			
+			
 		} catch (Exception e) {
-			throw new RuntimeException("Error assignant permisos a usuari " + codiUsuari, e);
+			String msg = "Error assignant permisos a usuari " + codiUsuari + ": " + e.getMessage();
+			log.error(msg, e);
+			throw new I18NException(e, msg);
 		}
 	}
 
