@@ -1,0 +1,1 @@
+compile.bat -pl apialtapeticions,pinbaladmin-ear -Denforcer.skip=true
