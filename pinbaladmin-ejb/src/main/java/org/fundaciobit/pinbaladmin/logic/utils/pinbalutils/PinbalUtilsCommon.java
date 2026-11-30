@@ -258,55 +258,55 @@ public abstract class PinbalUtilsCommon {
 		return 0;
 	}
 
-	public String generarMissatgeEsmena(SolicitudJPA solicitud, String respostaMadrid) {
-
-//		InfoMadridJPA infoMad = infoMadridLogicaEjb.findByPrimaryKey(solicitud.getInfomadridid());
-
-//		String respostaMadrid = infoMad.getMissatge();
-		respostaMadrid = respostaMadrid.replace("\n", "<br>");
-//		String missatge = "Bon dia, <br> desde el Ministeri ens han DESESTIMAT la solicitud amb codi "
-//				+ solicitud.getProcedimentCodi() + " .<br>" + "El missatge rebut és el següent: <br><br><i>" + respostaMadrid
-//				+ "</i><br><br>" + "Per poder tramitar aquesta esmena, si us plau, accedeixi al següent enllaç: "
-//				+ "<a href='" + generarUrlEsmena(solicitud) + "'>" + "esmenar solicitud</a>" + "<br><br>" + 
-//				"Salutacions.";
-
-		String missatge = "<div style=\"margin: .5rem;\">" +
-
-				"Bon dia,<br>" + "<br>"
-				+ "Des de la Plataforma Estatal d'Interoperabilitat (PID) han DESESTIMAT la sol·liciud d'autorització del procediment amb codi "
-				+ solicitud.getProcedimentCodi() + " . <br>" + "<br>" + "Ens indiquen el següent motiu:" +
-
-				"<div style=\"margin: 1rem 2rem;font-style: italic;\">" + respostaMadrid + "</div>" +
-
-				"Per poder tramitar aquesta esmena, podeu accedir al segënt enllaç:<br>" +
-
-				"<button style=\"background-color: #4CAF50; /* Green */\n" + "  border: none;\n" + "  color: white;\n"
-				+ "  padding: 12px 24px;\n" +
-
-				" font-size: 16px;\n" + "  margin: 1rem 2rem;\n" + "  border-radius: 4px;\n" + "  cursor: pointer;\">\n"
-				+ "<a href='" + generarUrlEsmena(solicitud)
-				+ "' style=\"color: white; text-decoration: none;\">Esmenar solicitud</a>\n" +
-
-				"</button>" +
-
-				"</div>";
-
-//		String missatge = "La seva sol·licitud amb codi " + solicitud.getProcedimentCodi()
-//				+ " necessita esmenes. Per tramitar aquesta esmena, si us plau, accedeixi al següent enllaç: "
-//				+ "<a href='" + generarUrlEsmena(solicitud) + "'>" + "esmenar solicitud</a>";
-
-		return missatge;
-	}
-
-	private String generarUrlEsmena(SolicitudJPA solicitud) {
-
-		// http://ptrias:8080/pinbaladmin/public/esmenarSolicitud/tramitEsmena/39990
-
-		String url = Configuracio.getAppBackUrl() + "/public/esmenarSolicitud/tramitEsmena/"
-				+ solicitud.getSolicitudID();
-
-		return url;
-	}
+//	public String generarMissatgeEsmena(SolicitudJPA solicitud, String respostaMadrid) {
+//
+////		InfoMadridJPA infoMad = infoMadridLogicaEjb.findByPrimaryKey(solicitud.getInfomadridid());
+//
+////		String respostaMadrid = infoMad.getMissatge();
+//		respostaMadrid = respostaMadrid.replace("\n", "<br>");
+////		String missatge = "Bon dia, <br> desde el Ministeri ens han DESESTIMAT la solicitud amb codi "
+////				+ solicitud.getProcedimentCodi() + " .<br>" + "El missatge rebut és el següent: <br><br><i>" + respostaMadrid
+////				+ "</i><br><br>" + "Per poder tramitar aquesta esmena, si us plau, accedeixi al següent enllaç: "
+////				+ "<a href='" + generarUrlEsmena(solicitud) + "'>" + "esmenar solicitud</a>" + "<br><br>" + 
+////				"Salutacions.";
+//
+//		String missatge = "<div style=\"margin: .5rem;\">" +
+//
+//				"Bon dia,<br>" + "<br>"
+//				+ "Des de la Plataforma Estatal d'Interoperabilitat (PID) han DESESTIMAT la sol·liciud d'autorització del procediment amb codi "
+//				+ solicitud.getProcedimentCodi() + " . <br>" + "<br>" + "Ens indiquen el següent motiu:" +
+//
+//				"<div style=\"margin: 1rem 2rem;font-style: italic;\">" + respostaMadrid + "</div>" +
+//
+//				"Per poder tramitar aquesta esmena, podeu accedir al segënt enllaç:<br>" +
+//
+//				"<button style=\"background-color: #4CAF50; /* Green */\n" + "  border: none;\n" + "  color: white;\n"
+//				+ "  padding: 12px 24px;\n" +
+//
+//				" font-size: 16px;\n" + "  margin: 1rem 2rem;\n" + "  border-radius: 4px;\n" + "  cursor: pointer;\">\n"
+//				+ "<a href='" + generarUrlEsmena(solicitud)
+//				+ "' style=\"color: white; text-decoration: none;\">Esmenar solicitud</a>\n" +
+//
+//				"</button>" +
+//
+//				"</div>";
+//
+////		String missatge = "La seva sol·licitud amb codi " + solicitud.getProcedimentCodi()
+////				+ " necessita esmenes. Per tramitar aquesta esmena, si us plau, accedeixi al següent enllaç: "
+////				+ "<a href='" + generarUrlEsmena(solicitud) + "'>" + "esmenar solicitud</a>";
+//
+//		return missatge;
+//	}
+//
+//	private String generarUrlEsmena(SolicitudJPA solicitud) {
+//
+//		// http://ptrias:8080/pinbaladmin/public/esmenarSolicitud/tramitEsmena/39990
+//
+//		String url = Configuracio.getAppBackUrl() + "/public/esmenarSolicitud/tramitEsmena/"
+//				+ solicitud.getSolicitudID();
+//
+//		return url;
+//	}
 
 	/**
 	 * Envía un mensaje relacionado con una solicitud.
