@@ -33,6 +33,7 @@ import org.fundaciobit.pinbaladmin.commons.utils.Constants;
 import org.fundaciobit.pinbaladmin.ejb.OperadorService;
 import org.fundaciobit.pinbaladmin.logic.ContacteLogicaService;
 import org.fundaciobit.pinbaladmin.logic.InfoMadridLogicaService;
+import org.fundaciobit.pinbaladmin.logic.ModificacioSolicitudLogicaService;
 import org.fundaciobit.pinbaladmin.logic.OrganLogicaService;
 import org.fundaciobit.pinbaladmin.logic.SolicitudLogicaService;
 import org.fundaciobit.pinbaladmin.logic.utils.ParserFormulariXML;
@@ -43,6 +44,7 @@ import org.fundaciobit.pinbaladmin.model.entity.Operador;
 import org.fundaciobit.pinbaladmin.model.entity.Organ;
 import org.fundaciobit.pinbaladmin.model.entity.Solicitud;
 import org.fundaciobit.pinbaladmin.model.fields.ContacteFields;
+import org.fundaciobit.pinbaladmin.model.fields.ModificacioSolicitudFields;
 import org.fundaciobit.pinbaladmin.model.fields.SolicitudFields;
 import org.fundaciobit.pinbaladmin.persistence.SolicitudJPA;
 import org.fundaciobit.pluginsib.userinformation.IUserInformationPlugin;
@@ -83,6 +85,9 @@ public class SolicitudActivaAdminController extends SolicitudController {
 
     @EJB(mappedName = SolicitudLogicaService.JNDI_NAME)
     protected SolicitudLogicaService solicitudLogicaEjb;
+    
+    @EJB(mappedName = ModificacioSolicitudLogicaService.JNDI_NAME)
+    protected ModificacioSolicitudLogicaService modificacioSolicitudLogicaEjb;
 
     @EJB(mappedName = OperadorService.JNDI_NAME)
     protected OperadorService operadorEjb;
@@ -444,6 +449,8 @@ public class SolicitudActivaAdminController extends SolicitudController {
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
 
+        
+        
         response.getWriter().print(new Gson().toJson(result));
     }
     
@@ -471,6 +478,14 @@ public class SolicitudActivaAdminController extends SolicitudController {
                 updateSoliContacte(SolicitudFields.CONTACTETECNICID, id, masterId);
                 updateSoliContacte(SolicitudFields.CONTACTEGESTAUTID, id, masterId);
 
+                //Falta reevisar que en las Modificaciones no haya referencias a contactos.
+                // Vamos a hacer un updateModifContacte.
+                updateModifContacte(ModificacioSolicitudFields.CONTACTETITULARID, id, masterId);
+                updateModifContacte(ModificacioSolicitudFields.CONTACTEAUDITORIAID, id, masterId);
+                updateModifContacte(ModificacioSolicitudFields.CONTACTESOLICITANTID, id, masterId);
+                updateModifContacte(ModificacioSolicitudFields.CONTACTETECNICID, id, masterId);
+                updateModifContacte(ModificacioSolicitudFields.CONTACTEGESTAUTID, id, masterId);
+                
                 contacteLogicaEjb.delete(id);
             }
         }
@@ -655,6 +670,17 @@ public class SolicitudActivaAdminController extends SolicitudController {
 		log.info("UPDATE pad_solicitud SET " + field.getSqlName() + " = " + contacteIDNuevo + " WHERE " + field.getSqlName() + " = " + contacteIDAnterior);
 		try {
 			solicitudLogicaEjb.update(field, contacteIDNuevo, field.equal(contacteIDAnterior));
+		} catch (I18NException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	
+	private void updateModifContacte(LongField field, Long contacteIDAnterior, Long contacteIDNuevo) {
+		log.info("UPDATE pad_mod_solicitud SET " + field.getSqlName() + " = " + contacteIDNuevo + " WHERE "
+				+ field.getSqlName() + " = " + contacteIDAnterior);
+		try {
+			modificacioSolicitudLogicaEjb.update(field, contacteIDNuevo, field.equal(contacteIDAnterior));
 		} catch (I18NException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
