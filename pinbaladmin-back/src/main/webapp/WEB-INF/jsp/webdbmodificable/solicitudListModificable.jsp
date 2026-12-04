@@ -691,6 +691,29 @@
   </div>
 </div>
 
+<div id="modalComparacionContactos" class="modal fade">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5>Comparación con UserInformation</h5>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+			<div class="modal-body">
+				<div id="estadoComparacionContactos" class="alert alert-info" role="status">
+					Consultando los contactos en UserInformation. Puede tardar; el informe aparecerá aquí al finalizar.
+				</div>
+				<textarea id="resultadoComparacionContactos" class="form-control" rows="18" readonly style="display: none;"></textarea>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-primary" onclick="copiarComparacionContactos()">Copiar texto</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+			</div>
+		</div>
+	</div>
+</div>
+
 <script type="text/javascript">
 
 let grupos = [];
@@ -734,6 +757,63 @@ function iniciarFusiones() {
     });
 }
 
+function compararContactosUserInformation() {
+    $('#resultadoComparacionContactos').val('');
+    $('#resultadoComparacionContactos').hide();
+    $('#estadoComparacionContactos')
+        .removeClass('alert-danger alert-success')
+        .addClass('alert-info')
+        .text('Consultando los contactos en UserInformation. Puede tardar; el informe aparecerá aquí al finalizar.');
+    $('#modalComparacionContactos').modal('show');
+
+    var url = contextPath + '/admin/solicitudactiva/contactos/comparar-userinformation';
+    console.info('Iniciando comparación de contactos. Solicitando informe a ' + url);
+    $.ajax({
+        url: url,
+        method: 'GET',
+        dataType: 'text',
+        beforeSend: function() {
+            console.info('Petición de comparación enviada al servidor.');
+        },
+        success: function(informe) {
+            if (!informe) {
+                $('#estadoComparacionContactos')
+                    .removeClass('alert-info')
+                    .addClass('alert-danger')
+                    .text('El servidor respondió correctamente, pero el informe está vacío.');
+                console.error('La comparación de contactos devolvió un informe vacío.');
+                return;
+            }
+            $('#resultadoComparacionContactos').val(informe);
+            $('#resultadoComparacionContactos').show();
+            $('#estadoComparacionContactos')
+                .removeClass('alert-info')
+                .addClass('alert-success')
+                .text('Comparación completada. El informe no modifica ningún dato.');
+            console.info('Comparación completada; caracteres recibidos: ' + informe.length);
+        },
+        error: function(xhr, status, error) {
+            var detalle = xhr.status
+                ? 'HTTP ' + xhr.status + (xhr.statusText ? ' - ' + xhr.statusText : '')
+                : 'No se recibió respuesta del servidor; revisa la conexión o si la petición sigue en curso.';
+            console.error('Error comparando contactos con UserInformation:', status, error, xhr.status);
+            $('#estadoComparacionContactos')
+                .removeClass('alert-info')
+                .addClass('alert-danger')
+                .text('No se pudo generar la comparación. ' + detalle);
+        }
+    });
+}
+
+function copiarComparacionContactos() {
+    var campo = document.getElementById('resultadoComparacionContactos');
+    campo.focus();
+    campo.select();
+    if (!document.execCommand('copy')) {
+        alert('No se pudo copiar automáticamente. Selecciona y copia el texto manualmente.');
+    }
+}
+
 function mostrarGrupo() {
 
     if (current >= grupos.length) {
@@ -746,11 +826,34 @@ function mostrarGrupo() {
 
     console.log("Mostrando grupo:");
     console.log(grupoActual);
+    console.log("Datos de UserInformation del grupo:");
+    console.log(grupoActual.userInformationStatus, grupoActual.userInformation);
 
     let html = '';
 
     html += '<h4>Duplicados (' + (current + 1) + ' de ' + grupos.length + ')</h4>';
-    html += '<p><b>' + grupoActual.nif + '</b> - ' + grupoActual.mail + '</p>';
+    html += '<p><b>NIF:</b> ' + grupoActual.nif + '</p>';
+    html += '<h5>Información del plugin UserInformation</h5>';
+    html += '<p>' + escaparHtml(grupoActual.userInformationStatus || 'Sin estado de consulta') + '</p>';
+
+    if (grupoActual.userInformation && typeof grupoActual.userInformation === 'object') {
+        const camposUserInformation = Object.keys(grupoActual.userInformation);
+        if (camposUserInformation.length > 0) {
+            html += '<table class="table table-sm table-bordered"><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody>';
+            camposUserInformation.forEach(function(campo) {
+                const valor = grupoActual.userInformation[campo];
+                const valorVisible = valor === null || valor === undefined
+                    ? '(vacío)'
+                    : (typeof valor === 'object' ? JSON.stringify(valor) : String(valor));
+                html += '<tr><th>' + escaparHtml(campo) + '</th><td>' + escaparHtml(valorVisible) + '</td></tr>';
+            });
+            html += '</tbody></table>';
+        } else {
+            html += '<p>UserInformation no devolvió campos.</p>';
+        }
+    } else {
+        html += '<p>No hay datos de UserInformation disponibles para este NIF.</p>';
+    }
 
     html += '<table class="table table-bordered table-hover">';
     html += '<thead>';
@@ -760,6 +863,7 @@ function mostrarGrupo() {
     html += '<th>Nombre</th>';
     html += '<th>Apellido 1</th>';
     html += '<th>Apellido 2</th>';
+    html += '<th>Email</th>';
     html += '<th>Teléfono</th>';
     html += '<th>Cargo</th>';
     html += '<th>Username</th>';
@@ -786,6 +890,7 @@ function mostrarGrupo() {
         html += '<td>' + (c.nom || '') + '</td>';
         html += '<td>' + (c.llinatge1 || '') + '</td>';
         html += '<td>' + (c.llinatge2 || '') + '</td>';
+        html += '<td>' + $('<div>').text(c.mail || '').html() + '</td>';
         html += '<td>' + (c.telefon || '') + '</td>';
         html += '<td>' + (c.carrec || '') + '</td>';
         html += '<td>' + (c.username || '') + '</td>';
@@ -799,6 +904,10 @@ function mostrarGrupo() {
     html += '</table>';
 
     $('#listaContactos').html(html);
+}
+
+function escaparHtml(valor) {
+    return $('<div>').text(valor == null ? '' : String(valor)).html();
 }
 
 function seleccionar(id) {
@@ -902,8 +1011,6 @@ function mostrarResumen() {
     pendientes.forEach(g => {
         html += '<li>'
              + g.nif
-             + ' - '
-             + g.mail
              + ' ('
              + g.contactos.length
              + ' contactos)'

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
@@ -58,6 +59,7 @@ import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonElement;
 
 /**
  * Controlador de administración para Solicitudes Activas.
@@ -261,6 +263,12 @@ public class SolicitudActivaAdminController extends SolicitudController {
             .addAdditionalButton(new AdditionalButton(IconUtils.ICON_CHECK,"solicitud.admin.actualizar.contactos",
                     "javascript:iniciarFusiones()", AdditionalButtonStyle.INFO));
 
+            solicitudFilterForm.addAdditionalButton(new AdditionalButton(
+                    "fas fa-address-card",
+                    "solicitud.admin.comparar.contactos.userinformation",
+                    "javascript:compararContactosUserInformation()",
+                    AdditionalButtonStyle.INFO));
+
             
             solicitudFilterForm.setOrderBy(SolicitudFields.DATAINICI.fullName);
             solicitudFilterForm.setOrderAsc(false);
@@ -308,18 +316,22 @@ public class SolicitudActivaAdminController extends SolicitudController {
     public class ContacteDuplicatGroup {
 
         private String nif;
-        private String mail;
         private List<ContacteDTO> contactos;
+        private String userInformationStatus;
+        private JsonElement userInformation;
 
-        public ContacteDuplicatGroup(String nif, String mail, List<ContacteDTO> contactos) {
+        public ContacteDuplicatGroup(String nif, List<ContacteDTO> contactos, String userInformationStatus,
+                JsonElement userInformation) {
             this.nif = nif;
-            this.mail = mail;
             this.contactos = contactos;
+            this.userInformationStatus = userInformationStatus;
+            this.userInformation = userInformation;
         }
 
         public String getNif() { return nif; }
-        public String getMail() { return mail; }
         public List<ContacteDTO> getContactos() { return contactos; }
+        public String getUserInformationStatus() { return userInformationStatus; }
+        public JsonElement getUserInformation() { return userInformation; }
     }
     
     public class FusionContacteDTO {
@@ -395,14 +407,14 @@ public class SolicitudActivaAdminController extends SolicitudController {
         
 		List<Contacte> contactes = contacteLogicaEjb.select(orderBy);
 
-        Map<String, List<ContacteDTO>> grups = new HashMap<>();
+        Map<String, List<ContacteDTO>> grups = new LinkedHashMap<>();
 
         for (Contacte c : contactes) {
 
-            if (c.getNif() == null || c.getMail() == null)
+            if (c.getNif() == null || c.getNif().trim().isEmpty())
                 continue;
 
-            String key = c.getNif().trim().toUpperCase() + "|" + c.getMail().trim().toLowerCase();
+            String key = c.getNif().trim().toUpperCase();
 
             Long contacteID = c.getContacteID();
             
@@ -429,21 +441,59 @@ public class SolicitudActivaAdminController extends SolicitudController {
             grups.computeIfAbsent(key, k -> new ArrayList<>()).add(dto);
         }
 
-        List<ContacteDuplicatGroup> result = new ArrayList<>();
+        List<ContacteDuplicatGroup> grupsDuplicats = new ArrayList<>();
 
         for (Map.Entry<String, List<ContacteDTO>> e : grups.entrySet()) {
 
             if (e.getValue().size() > 1) {
-                String[] parts = e.getKey().split("\\|");
-
-                result.add(new ContacteDuplicatGroup(
-                    parts[0],
-                    parts[1],
-                    e.getValue()
-                ));
-                
-                log.info("Encontrados " + e.getValue().size() + " contactos con NIF " + parts[0] + " y mail " + parts[1]);
+                grupsDuplicats.add(new ContacteDuplicatGroup(e.getKey(), e.getValue(), null, null));
+                log.info("Encontrados " + e.getValue().size() + " contactos con NIF " + e.getKey());
             }
+        }
+
+        List<ContacteDuplicatGroup> result = new ArrayList<>();
+        IUserInformationPlugin plugin = null;
+        try {
+            if (!grupsDuplicats.isEmpty()) {
+                plugin = PinbalAdminPluginsManager.getUserInformationPluginInstance(false,
+                        TipusPluginUserInfo.SOFFID);
+            }
+        } catch (Exception e) {
+            log.error("No se pudo inicializar el plugin UserInformation al cargar contactos duplicados", e);
+        }
+
+        Map<String, JsonElement> userInformationPorNif = new HashMap<>();
+        Set<String> nifsConsultados = new HashSet<>();
+        for (ContacteDuplicatGroup grup : grupsDuplicats) {
+            String nifNormalitzat = grup.getNif().trim().toUpperCase();
+            String estadoConsulta;
+            JsonElement datosUserInformation = null;
+
+            if (plugin == null) {
+                estadoConsulta = "No se pudo inicializar el plugin UserInformation";
+            } else if (nifsConsultados.contains(nifNormalitzat)) {
+                datosUserInformation = userInformationPorNif.get(nifNormalitzat);
+                estadoConsulta = datosUserInformation == null ? "No encontrado en UserInformation"
+                        : "Encontrado en UserInformation";
+            } else {
+                nifsConsultados.add(nifNormalitzat);
+                try {
+                    UserInfo userInfo = plugin.getUserInfoByAdministrationID(grup.getNif());
+                    if (userInfo == null) {
+                        estadoConsulta = "No encontrado en UserInformation";
+                    } else {
+                        datosUserInformation = new Gson().toJsonTree(userInfo);
+                        userInformationPorNif.put(nifNormalitzat, datosUserInformation);
+                        estadoConsulta = "Encontrado en UserInformation";
+                    }
+                } catch (Exception e) {
+                    estadoConsulta = "Error consultando UserInformation";
+                    log.error("Error consultando UserInformation para el NIF " + grup.getNif(), e);
+                }
+            }
+
+            result.add(new ContacteDuplicatGroup(grup.getNif(), grup.getContactos(), estadoConsulta,
+                    datosUserInformation));
         }
 
         response.setContentType("application/json");
@@ -452,6 +502,96 @@ public class SolicitudActivaAdminController extends SolicitudController {
         
         
         response.getWriter().print(new Gson().toJson(result));
+    }
+
+    @RequestMapping(value = "/contactos/comparar-userinformation", method = RequestMethod.GET)
+    public void compararContactosUserInformation(HttpServletResponse response) throws Exception {
+        log.info("Inicio de comparación de contactos con UserInformation");
+
+        IUserInformationPlugin plugin = PinbalAdminPluginsManager.getUserInformationPluginInstance(false,
+                TipusPluginUserInfo.SOFFID);
+        log.info("Plugin UserInformation inicializado; obteniendo contactos");
+        List<Contacte> contactes = contacteLogicaEjb.select(new OrderBy(ContacteFields.NIF));
+        log.info("Contactos cargados para comparar: " + contactes.size());
+        Map<String, UserInfo> userInfoPorNif = new HashMap<>();
+        Set<String> nifsConError = new HashSet<>();
+        List<Map<String, Object>> comparaciones = new ArrayList<>();
+        int contactosProcesados = 0;
+        int consultasUserInformation = 0;
+        int erroresConsulta = 0;
+
+        for (Contacte contacte : contactes) {
+            contactosProcesados++;
+            Map<String, Object> comparacion = new LinkedHashMap<>();
+            comparacion.put("contacteID", contacte.getContacteID());
+            Map<String, Object> datosContactos = new LinkedHashMap<>();
+            datosContactos.put("nif", contacte.getNif());
+            datosContactos.put("nom", contacte.getNom());
+            datosContactos.put("llinatge1", contacte.getLlinatge1());
+            datosContactos.put("llinatge2", contacte.getLlinatge2());
+            datosContactos.put("carrec", contacte.getCarrec());
+            datosContactos.put("telefon", contacte.getTelefon());
+            datosContactos.put("mail", contacte.getMail());
+            datosContactos.put("username", contacte.getUsername());
+            datosContactos.put("nombrecompleto", contacte.getNombrecompleto());
+            comparacion.put("datosEnContactos", datosContactos);
+
+            String nif = contacte.getNif() == null ? "" : contacte.getNif().trim();
+            if (nif.isEmpty()) {
+                comparacion.put("estadoConsulta", "sin NIF; no se puede buscar en UserInformation");
+                comparacion.put("datosUserInformation", null);
+            } else {
+                String claveNif = nif.toUpperCase();
+                if (!userInfoPorNif.containsKey(claveNif) && !nifsConError.contains(claveNif)) {
+                    consultasUserInformation++;
+                    if (consultasUserInformation == 1 || consultasUserInformation % 25 == 0) {
+                        log.info("Consultas UserInformation iniciadas: " + consultasUserInformation
+                                + "; contactos procesados: " + contactosProcesados + "/" + contactes.size());
+                    }
+                    try {
+                        userInfoPorNif.put(claveNif, plugin.getUserInfoByAdministrationID(nif));
+                    } catch (Exception e) {
+                        nifsConError.add(claveNif);
+                        erroresConsulta++;
+                        log.error("Error consultando UserInformation para el contacto "
+                                + contacte.getContacteID(), e);
+                    }
+                }
+
+                if (nifsConError.contains(claveNif)) {
+                    comparacion.put("estadoConsulta", "error consultando UserInformation; revisar logs");
+                    comparacion.put("datosUserInformation", null);
+                } else {
+                    UserInfo userInfo = userInfoPorNif.get(claveNif);
+                    if (userInfo == null) {
+                        comparacion.put("estadoConsulta", "no encontrado en UserInformation");
+                        comparacion.put("datosUserInformation", null);
+                    } else {
+                        comparacion.put("estadoConsulta", "encontrado");
+                        comparacion.put("datosUserInformation", new Gson().toJsonTree(userInfo));
+                    }
+                }
+            }
+            comparaciones.add(comparacion);
+        }
+
+        log.info("Comparación finalizada: " + contactosProcesados + " contactos, "
+                + consultasUserInformation + " consultas a UserInformation y " + erroresConsulta + " errores.");
+
+        StringBuilder informe = new StringBuilder();
+        informe.append("Analiza estos contactos para recomendar qué registro de la tabla de contactos debería conservarse como maestro en cada grupo de duplicados. ")
+                .append("Compara los datos de la tabla con UserInformation campo por campo: nif con administrationID, nom con name, llinatge1 con surname1, ")
+                .append("llinatge2 con surname2, nombrecompleto con fullName, mail con email, telefon con phoneNumber y username con username. ")
+                .append("No supongas que los valores de una fuente son siempre mejores. ")
+                .append("Agrupa únicamente contactos que parezcan corresponder a la misma persona, recomienda como maestro un contacteID existente y justifica brevemente la decisión. ")
+                .append("No ejecutes ni describas cambios automáticos. Si la identidad es dudosa, indícalo y no recomiendes fusionar. ")
+                .append("carrec solo existe en la tabla de contactos. Los estados de consulta fallida o sin NIF no equivalen a que el usuario no exista. ")
+                .append("Contactos incluidos: ").append(contactes.size()).append(".\n\n")
+                .append(new Gson().toJson(comparaciones));
+
+        response.setContentType("text/plain");
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().print(informe.toString());
     }
     
     @RequestMapping(value = "/contactes/fusionar", method = RequestMethod.POST)
