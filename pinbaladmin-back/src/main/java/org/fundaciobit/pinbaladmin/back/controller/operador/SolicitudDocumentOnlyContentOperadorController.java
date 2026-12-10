@@ -83,17 +83,22 @@ public class SolicitudDocumentOnlyContentOperadorController extends SolicitudDoc
     public DocumentForm getDocumentForm(DocumentJPA _jpa, boolean __isView, HttpServletRequest request,
             ModelAndView mav) throws I18NException {
 
-        DocumentForm  form = super.getDocumentForm(_jpa, __isView, request, mav);
-        
+        DocumentForm form = super.getDocumentForm(_jpa, __isView, request, mav);
+
         if (!__isView && !form.isNou()) {
+
+            mav.addObject("editandoDocumento", true);
+            form.setAttachedAdditionalJspCode(true);
+            
             if (form.getDocument().getFitxerFirmatID() == null) {
                 TENIM_FIRMAT = false;
-            }else {
+            } else {
                 TENIM_FIRMAT = true;
             }
         }
+
         return form;
-    }    
+    }
     
     @Override
 	public String getRedirectWhenModified(HttpServletRequest request, DocumentForm docForm, Throwable __e) {
