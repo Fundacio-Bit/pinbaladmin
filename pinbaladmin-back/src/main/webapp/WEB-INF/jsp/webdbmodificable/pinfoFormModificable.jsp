@@ -48,6 +48,20 @@
 	</script>
 </c:if>
 
+
+<c:if test="${pinfo.estat != 0}">
+	<%-- Cambios esteticos en pinfo Form cuando ya esta creado --%>
+	<style>
+td[id*="columnlabelid"] {
+	width: 10rem;
+}
+
+textarea {
+    min-height: 300px;
+	resize: vertical;
+}
+</style>
+
 <%-- ============================================================================
      VISUALIZACIÓN ANTERIOR (comentada para referencia futura)
      Esta estructura mostraba los permisos repetidos para cada usuario
